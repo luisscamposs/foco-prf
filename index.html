@@ -389,6 +389,20 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
 .card:nth-child(5n+4) { background-image: radial-gradient(ellipse 55% 110% at 100% 100%, var(--gl), transparent 70%); }
 .card:nth-child(5n+5) { background-image: radial-gradient(circle at 85% 50%, var(--gl) 0, transparent 110px), radial-gradient(circle at 8% 15%, var(--gl2) 0, transparent 70px), radial-gradient(circle at 30% 90%, var(--gl2) 0, transparent 50px); }
 
+.sq { display: grid; grid-template-columns: 24px 1fr 108px 32px; gap: 6px; align-items: center; margin: 6px 0; padding: 6px; background: var(--bg); border-radius: 8px; }
+.sq select, .sq input, .cr input { width: 100%; min-width: 0; }
+.sq input.o { grid-column: 2 / -1; }
+.cr { display: grid; grid-template-columns: 1fr 74px 74px 32px; gap: 6px; align-items: center; margin: 6px 0; }
+.sk { background: var(--bg); border: 1px solid var(--bd); border-radius: 8px; padding: 8px 10px; }
+.sk small { display: block; color: var(--mt); font-size: 11.5px; }
+.sk b { display: block; font-size: 17px; }
+.sk em { font-style: normal; font-size: 11.5px; }
+.sb { position: relative; display: flex; align-items: flex-end; gap: 6px; height: 100px; margin: 10px 0 4px; }
+.sb > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-size: 10.5px; line-height: 14px; color: var(--mt); }
+.sb i { display: block; width: 100%; max-width: 34px; border-radius: 4px 4px 0 0; background: var(--ac); opacity: .85; }
+.sb .mk { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--ok); pointer-events: none; height: 0; }
+.ql { max-height: 240px; overflow: auto; font-size: 12.5px; margin-top: 6px; }
+
 /* Modals, floating timer, fullscreen focus */
 #md {
   position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
@@ -603,6 +617,7 @@ function normalizeState() {
   if (!Array.isArray(S.ses)) S.ses = [];
   if (!Array.isArray(S.rev)) S.rev = [];
   if (!Array.isArray(S.sim)) S.sim = [];
+  if (!S.simMeta || typeof S.simMeta != 'object') S.simMeta = { sim: {}, red: {} };
   S.subs.forEach(s => {
     if (!Array.isArray(s.tp)) s.tp = [];
     s.tp.forEach(t => {
@@ -1099,7 +1114,7 @@ function svQ() {
 const qs = (sid, tid) => S.ses.filter(x => x.sid == sid && (!tid || x.tid == tid)).reduce((a, x) => [a[0] + x.ok, a[1] + x.er], [0, 0]);
 const rw = (n, [o, r], ck, ind) => {
   const T = o + r, p = T ? Math.round(o / T * 100) : null;
-  return `<tr ${ck ? `onclick="${ck}" style="cursor:pointer"` : ''}><td style="padding-left:${ind ? 24 : 8}px">${e(n)}</td><td>${o}</td><td>${r}</td><td style="width:38%">${p == null ? '<span class="mt">—</span>' : bar(p, p < 60 ? 'bad' : p < 75 ? 'wr' : 'ok') + p + '%'}</td></tr>`;
+  return `<tr ${ck ? `onclick="${ck}" style="cursor:pointer"` : ''}><td style="padding-left:${ind === 2 ? 44 : ind ? 24 : 8}px">${e(n)}</td><td>${o}</td><td>${r}</td><td style="width:38%">${p == null ? '<span class="mt">—</span>' : bar(p, p < 60 ? 'bad' : p < 75 ? 'wr' : 'ok') + p + '%'}</td></tr>`;
 };
 
 /* ===== EDITAL PRF ===== */
@@ -1227,10 +1242,10 @@ function P() {
     let h = rw((op ? '▾ ' : '▸ ') + s.name, qs(s.id), `PD['${s.id}']=!PD['${s.id}'];render()`, false);
     if (op) {
       s.tp.forEach(tp => {
-        h += rw('• ' + tp.name, qs(s.id, tp.id), '', true);
-        (tp.sub || []).forEach(st => {
-          h += rw('↳ ' + st.name, qs(s.id, st.id), '', true);
-        });
+        const subs = tp.sub || [], hs = subs.length > 0, to = !!PT[tp.id];
+        const tq = hs ? subs.reduce((a, st) => { const q = qs(s.id, st.id); return [a[0] + q[0], a[1] + q[1]]; }, qs(s.id, tp.id)) : qs(s.id, tp.id);
+        h += rw((hs ? (to ? '▾ ' : '▸ ') : '• ') + tp.name, tq, hs ? `PT['${tp.id}']=!PT['${tp.id}'];render()` : '', true);
+        if (hs && to) subs.forEach(st => { h += rw('↳ ' + st.name, qs(s.id, st.id), '', 2); });
       });
     }
     return h;
@@ -1238,8 +1253,114 @@ function P() {
   return hd2('📊', 'Desempenho', 'Acompanhe sua evolução e onde focar mais energia.', `<span class="chip ac">${fH(sum(() => 1))}</span><span class="chip ok">✔ ${ok}</span><span class="chip bd2">✖ ${er}</span>`, ring(p, p + '%', 'de acerto', p < 60 ? 'var(--bad)' : p < 75 ? 'var(--wr)' : 'var(--ok)')) +
   `<div class="grid">${[['Hoje', x => x.date == t], ['Semana', x => x.date >= wk()], ['Mês', x => x.date.slice(0, 7) == m], ['Total', () => 1]].map(([n, f]) => `<div class="card"><div class="mt">${n}</div><div class="k">${fH(sum(f))}</div></div>`).join('')}</div>
   <div class="card"><b>Distribuição de tempo por matéria</b>${pieHtml}</div>
-  <div class="card"><div class="row"><b class="gr">Questões por disciplina</b><span class="mt">Clique na matéria para mostrar/recolher tópicos</span></div><table><tr><th>Matéria / Tópico</th><th>✔</th><th>✖</th><th>Aproveit.</th></tr>${qRows}</table></div>`;
+  <div class="card"><div class="row"><b class="gr">Questões por disciplina</b><span class="mt">Clique na matéria ou no tópico para mostrar/recolher</span></div><table><tr><th>Matéria / Tópico</th><th>✔</th><th>✖</th><th>Aproveit.</th></tr>${qRows}</table></div>` + simCard('sim') + simCard('red');
 }
+
+/* ===== SIMULADOS E REDAÇÕES ===== */
+let SD = null, SOK = {}, PT = {};
+const dfmt = d => String(d || '').split('-').reverse().join('/');
+const fmtN = n => (Math.round(n * 10) / 10).toString().replace('.', ',');
+const spct = x => (x.nota != null && x.max) ? x.nota / x.max * 100 : null;
+const sNota = x => x.nota == null ? '—' : fmtN(x.nota) + (x.max ? '/' + fmtN(x.max) + ' (' + Math.round(spct(x)) + '%)' : '');
+const setMeta = (t, k, v) => { S.simMeta = S.simMeta || { sim: {}, red: {} }; (S.simMeta[t] = S.simMeta[t] || {})[k] = v === '' ? null : +v; save(); render(); };
+function simCard(type) {
+  const red = type == 'red', ttl = red ? '✍️ Redações' : '📝 Simulados';
+  const L = S.sim.filter(x => x.type == type).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.ts || 0) - (b.ts || 0));
+  const W = L.filter(x => spct(x) != null);
+  const mt = (S.simMeta && S.simMeta[type]) || {}, mp = mt.v != null && mt.max ? mt.v / mt.max * 100 : null;
+  const last = W[W.length - 1], prev = W[W.length - 2];
+  const best = W.reduce((a, x) => !a || spct(x) > spct(a) ? x : a, null);
+  const avg = W.length ? W.reduce((a, x) => a + spct(x), 0) / W.length : null;
+  let lastTx = '—', lastSub = '';
+  if (last) {
+    lastTx = sNota(last);
+    const parts = [];
+    if (prev) { const d = spct(last) - spct(prev); parts.push(`<span style="color:var(--${d >= 0 ? 'ok' : 'bad'})">${d >= 0 ? '▲ +' : '▼ '}${fmtN(d)} pts % vs anterior</span>`); }
+    if (mp != null) { const g = mp - spct(last); parts.push(g > 0 ? `faltam ${fmtN(g / 100 * mt.max)} pts p/ a meta` : '<span style="color:var(--ok)">meta batida!</span>'); }
+    lastSub = parts.join(' · ');
+  }
+  const bars = W.slice(-10).map(x => `<div title="${e(x.name)} · ${sNota(x)}"><span>${Math.round(spct(x))}</span><i style="height:${Math.max(3, Math.round(spct(x) * 0.6))}px"></i><span>${x.date.slice(8)}/${x.date.slice(5, 7)}</span></div>`).join('');
+  const chart = W.length > 1 ? `<div class="sb">${bars}${mp != null ? `<div class="mk" style="bottom:${14 + Math.round(Math.min(100, mp) * 0.6)}px" title="Meta"></div>` : ''}</div><div class="mt" style="font-size:11px">Evolução (% da nota máxima)${mp != null ? ' · tracejado = meta' : ''}</div>` : '';
+  const rows = L.slice().reverse().map(x => {
+    const o = !!SOK[x.id], det = red ? `${x.lin ? x.lin + ' linhas' : ''}` : `✔${x.ok || 0} ✖${x.er || 0} ▢${x.bl || 0}`;
+    return `<div style="border-top:1px solid var(--bd);padding:8px 0"><div class="row" style="margin:0"><div class="gr" style="cursor:pointer" onclick="SOK['${x.id}']=!SOK['${x.id}'];render()"><b>${o ? '▾' : '▸'} ${e(x.name)}</b> <span class="mt">· ${dfmt(x.date)}${x.banca ? ' · ' + e(x.banca) : ''}</span></div><span class="chip ac">${sNota(x)}</span><button class="b sm" onclick="openSim('${type}','${x.id}')">✎</button><button class="b x sm" onclick="askDelSim('${x.id}')">✕</button></div><div class="mt">${[det, x.min ? x.min + ' min' : ''].filter(Boolean).join(' · ')}</div>${o ? simDetail(x) : ''}</div>`;
+  }).join('') || `<p class="mt">Nenhum${red ? 'a redação registrada' : ' simulado registrado'} ainda.</p>`;
+  const kv = (l, v, sb) => `<div class="sk"><small>${l}</small><b>${v}</b><em class="mt">${sb || ''}</em></div>`;
+  return `<div class="card"><div class="row"><b class="gr">${ttl}</b><button class="b g sm" onclick="openSim('${type}')">+ Registrar</button></div>
+  <div class="row"><span class="mt">Meta de nota</span><input type="number" step="any" min="0" value="${mt.v ?? ''}" placeholder="ex.: 80" style="width:84px" onchange="setMeta('${type}','v',this.value)"><span class="mt">de</span><input type="number" step="any" min="0" value="${mt.max ?? ''}" placeholder="máx." style="width:84px" onchange="setMeta('${type}','max',this.value)">${mp != null ? `<span class="mt">(${Math.round(mp)}%)</span>` : ''}</div>
+  <div class="grid">${kv('Última nota', lastTx, lastSub)}${kv('Melhor nota', best ? sNota(best) : '—', best ? e(best.name) : '')}${kv('Média', avg != null ? Math.round(avg) + '%' : '—', W.length ? 'em ' + W.length + ' nota(s)' : '')}${kv('Realizados', L.length, '')}</div>${chart}${rows}</div>`;
+}
+function simDetail(x) {
+  let h = '';
+  const qq = x.qs || [];
+  if (qq.length) {
+    const by = {};
+    qq.forEach(q => { const b = by[q.m] = by[q.m] || [0, 0, 0]; b[q.r == 'c' ? 0 : q.r == 'e' ? 1 : 2]++; });
+    h += `<table style="margin-top:6px"><tr><th>Matéria</th><th>✔</th><th>✖</th><th>▢</th><th>Aprov.</th></tr>${Object.entries(by).map(([m, [c, er, b]]) => `<tr><td>${e(sub(m)?.name || '(removida)')}</td><td>${c}</td><td>${er}</td><td>${b}</td><td>${Math.round(c / (c + er + b) * 100)}%</td></tr>`).join('')}</table>`;
+    h += `<div class="ql">${qq.map((q, i) => `<div style="padding:2px 0">${q.r == 'c' ? '✔' : q.r == 'e' ? '✖' : '▢'} <b>${i + 1}</b> · ${e(sub(q.m)?.name || '(removida)')}${q.o ? ' · <span class="mt">' + e(q.o) + '</span>' : ''}</div>`).join('')}</div>`;
+  }
+  if ((x.crit || []).length) h += `<div style="margin-top:6px">${x.crit.map(c => `<div class="mt">• ${e(c.n || 'Critério')}: <b style="color:var(--tx)">${c.v == null ? '—' : fmtN(c.v)}${c.max ? '/' + fmtN(c.max) : ''}</b></div>`).join('')}</div>`;
+  if (x.obs) h += `<div style="margin-top:6px;white-space:pre-wrap">${e(x.obs)}</div>`;
+  return h ? `<div style="margin-top:4px">${h}</div>` : '';
+}
+function openSim(type, id) {
+  const r = id ? S.sim.find(x => x.id == id) : null, red = type == 'red';
+  SD = { type, id: r ? r.id : null, qs: r ? JSON.parse(JSON.stringify(r.qs || [])) : [], crit: r ? JSON.parse(JSON.stringify(r.crit || [])) : [] };
+  const v = (k, d = '') => r && r[k] != null ? e(r[k]) : d;
+  mo(`<h3 style="margin:0">${r ? 'Editar' : 'Registrar'} ${red ? 'redação' : 'simulado'}</h3>
+  <label>${red ? 'Tema / título' : 'Nome do simulado'}</label><input id="s_n" value="${v('name')}" placeholder="${red ? 'Ex.: Redação 03 — Segurança viária' : 'Ex.: Simulado 05 — Cebraspe'}">
+  <div class="row"><div class="gr"><label>Data</label><input id="s_d" type="date" value="${r ? r.date : today()}"></div><div class="gr"><label>Tempo (min)</label><input id="s_t" type="number" min="0" value="${v('min')}"></div></div>
+  <div class="row"><div class="gr"><label>Nota obtida</label><input id="s_nota" type="number" step="any" min="0" value="${v('nota')}"></div><div class="gr"><label>Nota máxima</label><input id="s_max" type="number" step="any" min="0" value="${v('max')}"></div></div>
+  <label>Banca / origem (opcional)</label><input id="s_b" value="${v('banca')}">
+  ${red ? `<div class="row"><div class="gr"><label>Nº de linhas</label><input id="s_lin" type="number" min="0" value="${v('lin')}"></div></div><label>Critérios avaliados (opcional — se a nota ficar vazia, uso a soma)</label><div id="s_cl"></div><div class="row"><button class="b sm" onclick="scAdd()">+ Critério</button></div>`
+  : `<div class="row"><div class="gr"><label>Certas</label><input id="s_ok" type="number" min="0" value="${v('ok', 0)}"></div><div class="gr"><label>Erradas</label><input id="s_er" type="number" min="0" value="${v('er', 0)}"></div><div class="gr"><label>Em branco</label><input id="s_bl" type="number" min="0" value="${v('bl', 0)}"></div></div><label>Detalhe de cada questão (opcional)</label><div id="s_qsum" class="mt"></div><div id="s_ql"></div><div class="row"><button class="b sm" onclick="sqAdd(1)">+ Questão</button><button class="b sm" onclick="sqAdd(10)">+ 10 questões</button></div>`}
+  <label>Observações</label><textarea id="s_o" style="width:100%;height:64px" placeholder="Pontos a melhorar, impressões...">${r ? e(r.obs || '') : ''}</textarea>
+  <div class="row"><button class="b g" onclick="svSim()">Salvar</button><button class="b" onclick="cl()">Cancelar</button></div>`);
+  red ? scRender() : sqRender();
+}
+function sqRender() {
+  const box = $('#s_ql'); if (!box) return;
+  box.innerHTML = SD.qs.map((q, i) => `<div class="sq"><span class="mt">${i + 1}</span><select onchange="SD.qs[${i}].m=this.value">${sOpts(q.m)}</select><select onchange="SD.qs[${i}].r=this.value;sqSum()"><option value="c" ${q.r == 'c' ? 'selected' : ''}>✔ Certa</option><option value="e" ${q.r == 'e' ? 'selected' : ''}>✖ Errada</option><option value="b" ${q.r == 'b' ? 'selected' : ''}>▢ Em branco</option></select><button class="b x sm" onclick="SD.qs.splice(${i},1);sqRender()">✕</button><input class="o" value="${e(q.o || '')}" placeholder="Tópico / motivo do erro" oninput="SD.qs[${i}].o=this.value"></div>`).join('');
+  sqSum();
+}
+function sqSum() {
+  const n = SD.qs.length, c = SD.qs.filter(q => q.r == 'c').length, er = SD.qs.filter(q => q.r == 'e').length, b = n - c - er;
+  const sm = $('#s_qsum'); if (sm) sm.textContent = n ? `${n} questões · ✔ ${c} · ✖ ${er} · ▢ ${b} (os totais abaixo seguem a lista)` : '';
+  ['ok', 'er', 'bl'].forEach((k, i) => { const inp = $('#s_' + k); if (!inp) return; if (n) { inp.value = [c, er, b][i]; inp.readOnly = true; } else inp.readOnly = false; });
+}
+function sqAdd(n) {
+  const m = SD.qs.length ? SD.qs[SD.qs.length - 1].m : S.subs[0]?.id;
+  for (let i = 0; i < n; i++) SD.qs.push({ m, r: 'c', o: '' });
+  sqRender();
+}
+function scRender() {
+  const box = $('#s_cl'); if (!box) return;
+  box.innerHTML = SD.crit.map((c, i) => `<div class="cr"><input value="${e(c.n || '')}" placeholder="Ex.: Domínio da norma culta" oninput="SD.crit[${i}].n=this.value"><input type="number" step="any" min="0" value="${c.v ?? ''}" placeholder="nota" oninput="SD.crit[${i}].v=this.value===''?null:+this.value"><input type="number" step="any" min="0" value="${c.max ?? ''}" placeholder="máx." oninput="SD.crit[${i}].max=this.value===''?null:+this.value"><button class="b x sm" onclick="SD.crit.splice(${i},1);scRender()">✕</button></div>`).join('');
+}
+const scAdd = () => { SD.crit.push({ n: '', v: null, max: null }); scRender(); };
+function svSim() {
+  const type = SD.type, red = type == 'red', num = id => { const x = $(id); return !x || x.value === '' ? null : +x.value; };
+  const old = SD.id ? S.sim.find(x => x.id == SD.id) : null;
+  let nota = num('#s_nota'), max = num('#s_max');
+  const crit = SD.crit.filter(c => (c.n || '').trim() || c.v != null);
+  if (red && crit.length) {
+    if (nota == null) nota = crit.reduce((a, c) => a + (+c.v || 0), 0);
+    if (max == null) { const m = crit.reduce((a, c) => a + (+c.max || 0), 0); max = m || null; }
+  }
+  let ok = num('#s_ok') || 0, er = num('#s_er') || 0, bl = num('#s_bl') || 0;
+  if (!red && SD.qs.length) { ok = SD.qs.filter(q => q.r == 'c').length; er = SD.qs.filter(q => q.r == 'e').length; bl = SD.qs.length - ok - er; }
+  const dt = $('#s_d').value || today();
+  const rec = {
+    id: old ? old.id : U(), type, date: dt, ts: old ? old.ts : Date.now(),
+    name: $('#s_n').value.trim() || ((red ? 'Redação ' : 'Simulado ') + (S.sim.filter(x => x.type == type).length + (old ? 0 : 1))),
+    banca: $('#s_b').value.trim(), min: num('#s_t'), nota, max, obs: $('#s_o').value.trim(),
+    ok: red ? 0 : ok, er: red ? 0 : er, bl: red ? 0 : bl, qs: red ? [] : SD.qs.slice(), crit: red ? crit : [], lin: red ? num('#s_lin') : null
+  };
+  if (old) S.sim[S.sim.indexOf(old)] = rec; else S.sim.push(rec);
+  save(); cl(); render(); toast(red ? 'Redação registrada' : 'Simulado registrado');
+}
+const askDelSim = id => cf('Remover este registro?', `delSim('${id}')`);
+const delSim = id => { S.sim = S.sim.filter(x => x.id != id); save(); render(); };
 
 /* ===== HISTÓRICO ===== */
 const hcm = d => { let { y, m } = S.hcal; m += d; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.hcal = { y, m }; save(); render(); };
@@ -1250,11 +1371,11 @@ function H() {
   let c = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<i>${x}</i>`).join('') + '<span></span>'.repeat(f);
   for (let d = 1; d <= nd; d++) {
     const k = `${y}-${pad(m + 1)}-${pad(d)}`, ds = S.ses.filter(x => x.date == k), sec = ds.reduce((a, x) => a + x.sec, 0);
-    c += `<button class="dy c2 ${ds.length ? 'has' : ''} ${k == S.hday ? 'sel' : ''} ${k == today() ? 'td' : ''}" onclick="S.hday='${k}';save();render()">${d}${ds.length ? `<span class="dot">${sec ? fH(sec) : 'Q'}</span>` : ''}</button>`;
+    c += `<button class="dy c2 ${ds.length ? 'has' : ''} ${k == S.hday ? 'sel' : ''} ${k == today() ? 'td' : ''}" onclick="S.hday='${k}';save();render()">${d}${ds.length ? `<span class="dot">● ${ds.length}</span>` : ''}</button>`;
   }
   const daySes = S.ses.filter(x => x.date == S.hday);
   const dSec = daySes.reduce((a, x) => a + x.sec, 0), dOk = daySes.reduce((a, x) => a + x.ok, 0), dEr = daySes.reduce((a, x) => a + x.er, 0);
-  return hd2('🕘', 'Histórico', 'Registro completo das suas sessões de estudo.', `<span class="chip ac">${S.ses.length} registros</span><span class="chip">${fH(sum(() => 1))} no total</span>`) +
+  return hd2('🕘', 'Histórico', 'Registro completo das suas sessões de estudo.', `<span class="chip ac">${S.ses.filter(x => x.date == today()).length} hoje</span><span class="chip">${fH(sum(() => 1))} no total</span>`, `<div class="cd"><b>${S.ses.length}</b><span class="mt">${S.ses.length == 1 ? 'sessão feita' : 'sessões feitas'}</span></div>`) +
   `<div class="card"><div class="row"><button class="b sm" onclick="hcm(-1)">◀</button><b class="gr" style="text-align:center">${new Date(y, m, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</b><button class="b sm" onclick="hcm(1)">▶</button></div><div class="cal">${c}</div></div>
   <div class="card"><div class="row"><b class="gr">${new Date(S.hday + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="chip ac">${fH(dSec)}</span><span class="chip ok">✔ ${dOk}</span><span class="chip bd2">✖ ${dEr}</span></div>${daySes.length ? daySes.map(x => `<div class="mt" style="padding:4px 0;border-top:1px solid var(--bd)"><i class="dt" style="background:${sc(x.sid)}"></i><b style="color:var(--tx)">${e(sub(x.sid)?.name || '(removida)')}</b> · ${e(tpcLabel(x.sid, x.tid))} · ${x.q ? 'só questões' : fH(x.sec)} · ✔${x.ok} ✖${x.er}${x.obs ? ' · ' + e(x.obs) : ''}</div>`).join('') : '<div class="mt">Nenhum estudo registrado nesta data.</div>'}</div>` +
   `<div class="row"><button class="b g" onclick="openFin({sid:S.subs[0]?.id,min:60})">+ Adicionar sessão</button></div>` +
@@ -1269,6 +1390,7 @@ function M() {
   return hd2('🧰', 'Ferramentas', 'Backup dos dados e configurações.', '') +
   `<div class="card"><div class="mt">COR DA PLATAFORMA</div><div class="row" style="margin-top:8px">${accs.map(([k, n, c]) => `<button class="acc-btn ${curA == k ? 'on' : ''}" onclick="setAccent('${k}')"><span class="acc-dot" style="background:${c}"></span>${n}</button>`).join('')}</div></div>
   <div class="card"><div class="mt">BACKUP E RESTAURAÇÃO</div><p class="mt">Os dados ficam salvos localmente e no Firebase (quando você está logado).</p><button class="b g" onclick="bkp()">Backup / Restaurar</button></div>
+  <div class="card"><div class="mt">IMPORTAR EDITAL</div><p class="mt">Importe matérias, tópicos e subtópicos de uma vez. Baixe o modelo, peça para uma IA converter o seu edital naquele formato e importe o resultado.</p><div class="row"><button class="b g" onclick="impEdital()">⬆ Importar edital</button><button class="b" onclick="dlFile('modelo-edital-prf.txt', MODEL_TXT)">⬇ Modelo (.txt)</button><button class="b" onclick="dlFile('modelo-edital-prf.json', MODEL_JSON, 'application/json')">⬇ Modelo (.json)</button></div></div>
   <div class="card"><div class="mt">POMODORO</div><div class="row"><span>Foco de</span><input type="number" min="0" value="${S.pomo || 0}" style="width:76px" onchange="S.pomo=+this.value||0;save()"><span class="mt">min (0 = desligado).</span></div></div>`;
 }
 function bkp() {
@@ -1280,6 +1402,121 @@ function rst() {
     if (!o.subs || !o.cyc) throw 0;
     S = o; normalizeState(); save(); cl(); render(); ui(); toast('Backup restaurado!');
   } catch (x) { toast('Backup inválido.'); }
+}
+
+/* ===== IMPORTAR EDITAL ===== */
+const MODEL_TXT = `# MODELO DE IMPORTAÇÃO DE EDITAL — Comando PRF
+#
+# INSTRUÇÕES PARA A IA: converta o edital que eu enviar para EXATAMENTE este formato.
+# - Uma linha por item, sem numeração e sem marcadores.
+# - "MATÉRIA:" inicia uma matéria; "TÓPICO:" é um tópico da matéria acima; "SUBTÓPICO:" é um subtópico do tópico acima.
+# - Indente com 2 espaços por nível, como no exemplo.
+# - Mantenha o texto do edital, sem inventar itens e sem repetir matérias, tópicos ou subtópicos.
+# - Se um tópico não tiver subtópicos, não escreva linhas SUBTÓPICO para ele.
+# - Linhas que começam com # são comentários (apague-os na resposta).
+# - Entregue somente o resultado, dentro de um bloco de código de texto puro.
+#
+# EXEMPLO:
+
+MATÉRIA: Língua Portuguesa
+  TÓPICO: Compreensão e interpretação de textos
+    SUBTÓPICO: Tipologia textual
+    SUBTÓPICO: Gêneros textuais
+  TÓPICO: Ortografia oficial
+MATÉRIA: Direito Constitucional
+  TÓPICO: Direitos e garantias fundamentais
+    SUBTÓPICO: Direitos individuais e coletivos
+    SUBTÓPICO: Direitos sociais
+  TÓPICO: Organização do Estado
+`;
+const MODEL_JSON = JSON.stringify({
+  _instrucoes: ['Converta o edital enviado para este formato JSON, mantendo as chaves exatamente como no exemplo.', 'Cada matéria tem uma lista de tópicos; cada tópico tem uma lista de subtópicos (pode ser vazia).', 'Não invente itens, não repita nomes e entregue somente o JSON, dentro de um bloco de código.'],
+  materias: [
+    { nome: 'Língua Portuguesa', topicos: [{ nome: 'Compreensão e interpretação de textos', subtopicos: ['Tipologia textual', 'Gêneros textuais'] }, { nome: 'Ortografia oficial', subtopicos: [] }] },
+    { nome: 'Direito Constitucional', topicos: [{ nome: 'Direitos e garantias fundamentais', subtopicos: ['Direitos individuais e coletivos', 'Direitos sociais'] }, { nome: 'Organização do Estado', subtopicos: [] }] }
+  ]
+}, null, 2);
+function dlFile(name, text, mime) {
+  try {
+    const b = new Blob(['\uFEFF' + text], { type: (mime || 'text/plain') + ';charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    toast('Modelo baixado');
+  } catch (x) { toast('Não foi possível baixar o arquivo.'); }
+}
+function parseEdital(raw) {
+  const txt = String(raw || '').replace(/^\uFEFF/, '').trim();
+  if (!txt) throw 'Nada para importar: escolha um arquivo ou cole o conteúdo.';
+  const nm = v => String(v == null ? '' : (typeof v == 'object' ? (v.nome || v.name || v.titulo || '') : v)).trim();
+  const out = [];
+  if (/^[\[{]/.test(txt)) {
+    let j; try { j = JSON.parse(txt); } catch (x) { throw 'JSON inválido: ' + x.message; }
+    const ms = Array.isArray(j) ? j : (j.materias || j['matérias'] || j.disciplinas || j.subjects || []);
+    if (!Array.isArray(ms)) throw 'Não encontrei a lista "materias" no JSON.';
+    ms.forEach(m => {
+      const n = nm(m); if (!n) return;
+      const tl = m.topicos || m['tópicos'] || m.topics || [];
+      out.push({ n, t: (Array.isArray(tl) ? tl : []).map(t => { const sl = t.subtopicos || t['subtópicos'] || t.subtopics || []; return { n: nm(t), s: (Array.isArray(sl) ? sl : []).map(nm).filter(Boolean) }; }).filter(t => t.n) });
+    });
+  } else {
+    let cm = null, ct = null;
+    txt.split(/\r?\n/).forEach((ln, i) => {
+      const l = ln.normalize('NFC').trim().replace(/^[-*•]\s+/, '');
+      if (!l || l[0] == '#' || l.startsWith('//')) return;
+      let k;
+      if ((k = l.match(/^(?:mat[eé]ria|disciplina)\s*:\s*(.+)$/i))) { cm = { n: k[1].trim(), t: [] }; out.push(cm); ct = null; }
+      else if ((k = l.match(/^subt[óo]pico\s*:\s*(.+)$/i))) { if (!ct) throw `Linha ${i + 1}: SUBTÓPICO sem um TÓPICO acima.`; ct.s.push(k[1].trim()); }
+      else if ((k = l.match(/^t[óo]pico\s*:\s*(.+)$/i))) { if (!cm) throw `Linha ${i + 1}: TÓPICO sem uma MATÉRIA acima.`; ct = { n: k[1].trim(), s: [] }; cm.t.push(ct); }
+      else throw `Linha ${i + 1}: não entendi "${l.slice(0, 50)}". Use MATÉRIA:, TÓPICO: ou SUBTÓPICO:.`;
+    });
+  }
+  if (!out.length) throw 'Nenhuma matéria encontrada.';
+  return out;
+}
+function mergeEdital(subs, cyc, data) {
+  const nr = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const c = { m: 0, t: 0, s: 0 };
+  data.forEach(m => {
+    let sb = subs.find(x => nr(x.name) == nr(m.n));
+    if (!sb) { sb = { id: U(), name: m.n, tp: [] }; subs.push(sb); cyc.push({ sid: sb.id, min: 90 }); c.m++; }
+    m.t.forEach(t => {
+      let tp = sb.tp.find(x => nr(x.name) == nr(t.n));
+      if (!tp) { tp = { id: U(), name: t.n, done: false, sub: [] }; sb.tp.push(tp); c.t++; }
+      if (!Array.isArray(tp.sub)) tp.sub = [];
+      t.s.forEach(n => { if (!tp.sub.find(x => nr(x.name) == nr(n))) { tp.sub.push({ id: U(), name: n, done: false }); c.s++; } });
+    });
+  });
+  return c;
+}
+function impEdital() {
+  mo(`<h3 style="margin:0">⬆ Importar edital</h3>
+  <p class="mt">Escolha o arquivo (.txt ou .json) no formato do modelo, ou cole o conteúdo abaixo. Nada é apagado: o que já existe é mantido e só o que faltar é adicionado.</p>
+  <input id="imp_f" type="file" accept=".txt,.json,.md,text/plain,application/json" onchange="impFile(this)">
+  <textarea id="imp_t" style="width:100%;height:150px;margin-top:8px" placeholder="MATÉRIA: Língua Portuguesa&#10;  TÓPICO: Ortografia oficial&#10;    SUBTÓPICO: Acentuação gráfica" oninput="impPv()"></textarea>
+  <div id="imp_pv" class="mt" style="margin:6px 0"></div>
+  <div class="row"><button class="b g" id="imp_go" onclick="impGo()" disabled>Importar</button><button class="b" onclick="cl()">Cancelar</button></div>`);
+}
+function impFile(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { $('#imp_t').value = String(r.result || ''); impPv(); };
+  r.onerror = () => toast('Não consegui ler o arquivo.');
+  r.readAsText(f, 'utf-8');
+}
+function impPv() {
+  const pv = $('#imp_pv'), go = $('#imp_go'), t = $('#imp_t').value;
+  if (!t.trim()) { pv.textContent = ''; go.disabled = true; return; }
+  try {
+    const d = parseEdital(t), c = mergeEdital(JSON.parse(JSON.stringify(S.subs)), [], d), n = c.m + c.t + c.s;
+    pv.innerHTML = `Encontrei <b>${d.length}</b> matéria(s). Serão adicionadas: <b>${c.m}</b> matéria(s) nova(s), <b>${c.t}</b> tópico(s) e <b>${c.s}</b> subtópico(s).${n ? '' : ' Tudo isso já existe no seu edital.'}`;
+    go.disabled = !n;
+  } catch (x) { pv.innerHTML = `<span style="color:var(--bad)">${e(String(x && x.message ? x.message : x))}</span>`; go.disabled = true; }
+}
+function impGo() {
+  try {
+    const c = mergeEdital(S.subs, S.cyc, parseEdital($('#imp_t').value));
+    save(); cl(); render(); toast(`Importado: ${c.m} matéria(s), ${c.t} tópico(s), ${c.s} subtópico(s)`);
+  } catch (x) { toast(String(x && x.message ? x.message : x)); }
 }
 
 /* ===== INICIALIZAÇÃO ===== */
