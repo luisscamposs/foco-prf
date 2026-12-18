@@ -1235,3 +1235,75 @@ ui();
 </script>
 </body>
 </html>
+<!-- SDKs compat do Firebase (antes do seu script principal) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAqqIsiX60T9Qtxd7IvBR3-ScSAmo7QaxY",
+    authDomain: "foco-prf-34662.firebaseapp.com",
+    projectId: "foco-prf-34662",
+    storageBucket: "foco-prf-34662.firebasestorage.app",
+    messagingSenderId: "555693466132",
+    appId: "1:555693466132:web:0a972589ffb9be73ebbd01",
+    measurementId: "G-XYK9GFJX0R"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+</script>// Login com E-mail e senha
+async function loginComEmail(email, senha) {
+  const cred = await auth.signInWithEmailAndPassword(email, senha);
+  return cred.user;
+}
+
+// Cadastro com E-mail e senha
+async function cadastrarComEmail(email, senha) {
+  const cred = await auth.createUserWithEmailAndPassword(email, senha);
+  return cred.user;
+}
+
+// Login com Google
+async function loginComGoogle() {
+  const provider = new firebase.auth.GoogleAuthProvider();
+  const cred = await auth.signInWithPopup(provider);
+  return cred.user;
+}
+
+// Salvar dados do usuário na nuvem (Firestore)
+async function salvarNaNuvem(dadosDoUsuario) {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  await db.collection("users").doc(user.uid).set(
+    {
+      ...dadosDoUsuario,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    },
+    { merge: true }
+  );
+}
+
+// Carregar dados do usuário da nuvem ao logar
+async function carregarDaNuvem() {
+  const user = auth.currentUser;
+  if (!user) return null;
+
+  const snap = await db.collection("users").doc(user.uid).get();
+  return snap.exists ? snap.data() : null;
+}
+
+// Observar estado de autenticação
+auth.onAuthStateChanged(async (user) => {
+  if (user) {
+    const dadosNuvem = await carregarDaNuvem();
+    console.log("Logado como:", user.email, "UID:", user.uid);
+    // Aqui você aplica `dadosNuvem` na sua interface / localStorage
+  } else {
+    console.log("Usuário deslogado");
+  }
+});
