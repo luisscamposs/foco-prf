@@ -413,6 +413,55 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
   :root[data-nav=left] nav button { width: 100%; text-align: left; }
 }
 
+.emp { text-align: center; padding: 14px 8px; }
+.emp i { font-style: normal; font-size: 34px; display: block; line-height: 1.2; }
+.emp b { display: block; margin-top: 4px; }
+.emp p { margin: 4px auto 10px; color: var(--mt); font-size: 12.5px; max-width: 340px; }
+@keyframes fin { from { opacity: 0; transform: translateY(10px); } }
+@keyframes gw { from { width: 0; } }
+@keyframes gh { from { height: 0; } }
+@keyframes rgd { from { stroke-dasharray: 0 264; } }
+#mn.anim > * { animation: fin .45s ease backwards; }
+#mn.anim > *:nth-child(2) { animation-delay: .04s; }
+#mn.anim > *:nth-child(3) { animation-delay: .08s; }
+#mn.anim > *:nth-child(4) { animation-delay: .12s; }
+#mn.anim > *:nth-child(5) { animation-delay: .16s; }
+#mn.anim > *:nth-child(6) { animation-delay: .2s; }
+#mn.anim > *:nth-child(7) { animation-delay: .24s; }
+#mn.anim > *:nth-child(n+8) { animation-delay: .28s; }
+#mn.anim .bar i, #mn.anim .xpbar i { animation: gw .9s ease backwards .15s; }
+#mn.anim .wk i, #mn.anim .sb i { animation: gh .8s ease backwards .15s; }
+#mn.anim .rg svg circle:nth-child(2) { animation: rgd 1s ease backwards .15s; }
+@media (prefers-reduced-motion: reduce) { #mn.anim, #mn.anim * { animation: none !important; } }
+#rp { position: fixed; inset: 0; z-index: 50; display: none; background: #fff; color: #1f2328; overflow: auto; padding: 16px; font: 13px/1.5 'Inter', system-ui, sans-serif; }
+#rp * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+#rp .rp-page { max-width: 820px; margin: 0 auto; }
+#rp .rp-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; background: #fff; padding: 6px 0 10px; border-bottom: 1px solid #d0d7de; margin-bottom: 14px; }
+#rp .b { background: #eaeef3; color: #1f2328; border: 1px solid #d0d7de; }
+#rp .b.g { background: #2c6e49; color: #fff; border-color: #2c6e49; }
+#rp select { background: #fff; color: #1f2328; border: 1px solid #d0d7de; width: auto; }
+#rp h1 { font-size: 20px; margin: 0 0 2px; color: #1f2328; }
+#rp h3 { font-size: 14px; margin: 18px 0 6px; color: #1f2328; border-bottom: 2px solid #c9a227; padding-bottom: 3px; }
+#rp .rp-sub { color: #59636e; font-size: 12px; }
+#rp .rp-k { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+#rp .rp-k div { border: 1px solid #d0d7de; border-radius: 8px; padding: 8px 10px; }
+#rp .rp-k small { display: block; color: #59636e; font-size: 11px; }
+#rp .rp-k b { font-size: 18px; }
+#rp table { width: 100%; border-collapse: collapse; font-size: 12px; }
+#rp th, #rp td { border-bottom: 1px solid #d0d7de; padding: 4px 6px; text-align: left; color: #1f2328; }
+#rp th { color: #59636e; font-weight: 600; }
+#rp .rp-b { height: 8px; background: #eaeef3; border-radius: 4px; min-width: 80px; }
+#rp .rp-b i { display: block; height: 100%; border-radius: 4px; }
+@media (max-width: 600px) { #rp .rp-k { grid-template-columns: repeat(2, 1fr); } }
+@media print {
+  body > *:not(#rp) { display: none !important; }
+  body { background: #fff !important; padding-left: 0 !important; }
+  body::before { display: none !important; }
+  #rp { position: static; display: block !important; padding: 0; overflow: visible; }
+  #rp .rp-bar { display: none; }
+  #rp h3, #rp table, #rp .rp-k { break-inside: avoid; }
+}
+
 /* Modals, floating timer, fullscreen focus */
 #md {
   position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
@@ -505,6 +554,7 @@ li.ov { outline: 1px dashed var(--ac); }
 <div id="fs"></div>
 <div id="md" onclick="if(event.target==this)cl()"><div id="mc"></div></div>
 <div id="ts"></div>
+<div id="rp"></div>
 
 <script>
 window.addEventListener('error', function(ev) {
@@ -818,20 +868,23 @@ const tOpts = (sid, sel) => {
 const sOpts = sel => S.subs.map(s => `<option value="${s.id}" ${s.id == sel ? 'selected' : ''}>${e(s.name)}</option>`).join('');
 const rt = (a, b) => $('#' + b).innerHTML = tOpts($('#' + a).value);
 function toast(m) { const t = $('#ts'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2200); }
-function mo(h) { $('#mc').innerHTML = h; $('#md').style.display = 'flex'; }
+function mo(h) { $('#mc').style.width = ''; $('#mc').innerHTML = h; $('#md').style.display = 'flex'; }
 function cl() { $('#md').style.display = 'none'; }
 const cf = (m, c) => mo(`<p>${m}</p><div class="row"><button class="b r" onclick="cl();${c}">Confirmar</button><button class="b" onclick="cl()">Voltar</button></div>`);
 
 const TABS = [['v', 'Visão Geral'], ['c', 'Ciclo'], ['e', 'Edital PRF'], ['r', 'Revisões'], ['p', 'Desempenho'], ['h', 'Histórico'], ['m', 'Mais']];
+let RT = null;
 const go = t => { S.tab = t; save(); render(); };
 function render() {
   document.body.dataset.tab = S.tab;
   $('#nv').innerHTML = TABS.map(([k, n]) => `<button class="${S.tab == k ? 'on' : ''}" onclick="go('${k}')">${n}</button>`).join('');
+  const chg = RT !== S.tab; RT = S.tab; $('#mn').classList.toggle('anim', chg);
   try {
     $('#mn').innerHTML = { v: V, c: C, e: E, r: R, p: P, h: H, m: M }[S.tab]();
   } catch (x) {
     $('#mn').innerHTML = `<div class="card"><b>Erro ao montar esta tela</b><p class="mt">${e(String((x && x.message) || x))}</p><div class="row"><button class="b" onclick="S.tab='v';save();render()">Ir para Visão Geral</button></div></div>`;
   }
+  if (chg) cu();
 }
 
 /* ===== CRONÔMETRO ===== */
@@ -900,7 +953,7 @@ function svF() {
 /* ===== VISÃO GERAL ===== */
 const QT = ['Disciplina vence o talento quando o talento não tem disciplina.', 'Cada hora de estudo hoje é um quilômetro a menos até a farda.', 'Você não precisa ser perfeito, precisa ser constante.', 'A aprovação é construída nos dias em que dá preguiça.', 'Um tópico por vez. Uma sessão por vez. Uma vitória por vez.', 'Quem estuda hoje patrulha amanhã.'];
 const RK = [[0, 'Recruta', '🔰'], [10, 'Cadete', '🎖️'], [30, 'Aspirante', '⭐'], [70, 'Agente', '🛡️'], [130, 'Inspetor', '🏅'], [220, 'Comissário', '👑']];
-const sx = v => { S.exam = v; save(); render(); }, sg = v => { S.goal = Math.max(15, +v || 180); save(); render(); };
+const sg = v => { S.goal = Math.max(15, +v || 180); save(); render(); };
 function ring(p, tx, sb, c) {
   const L = 2 * Math.PI * 42;
   return `<div class="rg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" style="fill:none;stroke:var(--bd);stroke-width:8"/><circle cx="50" cy="50" r="42" style="fill:none;stroke:${c || 'var(--ac)'};stroke-width:8;stroke-linecap:round" stroke-dasharray="${L * Math.max(0, Math.min(100, p)) / 100} ${L}" transform="rotate(-90 50 50)"/></svg><div><b>${tx}</b><small>${sb}</small></div></div>`;
@@ -916,7 +969,6 @@ function V() {
   const isRest = (S.rest || []).includes(t);
   const achs = getAchievements(th, ok, sk, dn, ed.length, S.ses.length);
   const tg2 = S.cyc.reduce((a, c) => a + c.min * 60, 0), dn2 = cdone();
-  const dl = S.exam ? Math.ceil((new Date(S.exam + 'T00:00') - Date.now()) / 864e5) : null;
   const nx = nxt(), pr = S.rev.filter(r => r.date <= t && !r.done);
   const wkd = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = dk(d); return [d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''), sum(x => x.date == k)]; });
   const mx = Math.max(1, ...wkd.map(x => x[1]));
@@ -936,7 +988,6 @@ function V() {
     <div class="xpbar"><i style="width:${xpPct}%"></i></div>
     <div class="mt" style="font-size:11.5px;margin-top:4px">${xpPct}/100 XP para o Nível ${lvl + 1}${nr ? ` · Próxima patente (${nr[1]}) em ${Math.max(0, nr[0] - th).toFixed(1)}h` : ''}</div>
   </div>
-  <div class="cd">${dl != null ? (dl >= 0 ? `<b>${dl}</b><span class="mt">dias para a prova</span>` : '<b>🏁</b><span class="mt">prova realizada</span>') : '<b>—</b><span class="mt">data da prova</span>'}<input type="date" value="${S.exam || ''}" onchange="sx(this.value)" style="margin-top:8px;font-size:12px"></div>
   <div class="stripe"></div></div>
   ${proj()}${wkg()}
   <div class="card"><div class="row"><div class="mt gr">CONQUISTAS</div><span class="chip ac">${achs.filter(a => a[3]).length}/${achs.length} desbloqueadas</span></div><div class="ach-grid">${achs.map(([ic, ti, ds, ok2]) => `<div class="ach ${ok2 ? 'on' : ''}"><span class="ach-ic">${ic}</span><div><b>${ti}</b><small>${ds}</small></div></div>`).join('')}</div></div>
@@ -980,6 +1031,7 @@ function C() {
   return `${hdC()}<div class="row"><button class="b ${v == 'l' ? 'on' : ''}" onclick="cvw('l')">☰ Lista</button><button class="b ${v == 'o' ? 'on' : ''}" onclick="cvw('o')">Órbita</button><span class="gr"></span><button class="b" onclick="cf('Redistribuir os tempos do ciclo por peso e desempenho?','smart()')">Sugerir tempos</button><button class="b" onclick="cf('Reiniciar o ciclo? O histórico é mantido.','S.from=Date.now();save();render()')">↻ Reiniciar ciclo</button></div>` + (v == 'o' ? orbit(nx) : lista()) + `<div class="card"><div class="mt">ADICIONAR AO CICLO</div><div class="row"><select id="acs" class="gr">${S.subs.map(s => `<option value="${s.id}">${e(s.name)}</option>`).join('')}</select><input type="number" id="acm" min="5" step="5" value="90" style="width:72px"><span class="mt">min</span><button class="b" onclick="if($('#acs').value){S.cyc.push({sid:$('#acs').value,min:+$('#acm').value||90});save();render()}">+ Adicionar</button></div><div class="row"><input id="cn" class="gr" placeholder="Criar nova matéria e adicionar ao ciclo"><button class="b g" onclick="addNew()">+ Criar</button></div></div>`;
 }
 function lista() {
+  if (!S.cyc.length) return `<div class="card">${emp('🔄', 'Seu ciclo está vazio', 'Adicione matérias ao ciclo logo abaixo para começar a estudar.')}</div>`;
   return S.cyc.map((c, i) => {
     const s = sub(c.sid); if (!s) return '';
     const sec = cs(c), st = stat(c), p = sec / (c.min * 60) * 100;
@@ -988,7 +1040,7 @@ function lista() {
 }
 function orbit(nx) {
   const n = S.cyc.length, oi = S.cyc[S.oi] && sub(S.cyc[S.oi].sid) ? S.oi : Math.max(0, S.cyc.indexOf(nx)), o = S.cyc[oi];
-  if (!o) return '<p class="mt">Adicione matérias ao ciclo.</p>';
+  if (!o) return `<div class="card">${emp('🔄', 'Seu ciclo está vazio', 'Adicione matérias ao ciclo logo abaixo para começar a estudar.')}</div>`;
   const tg = S.cyc.reduce((a, c) => a + c.min * 60, 0), p = tg ? Math.round(cdone() / tg * 100) : 0;
   let h = '';
   S.cyc.forEach((c, k) => {
@@ -1131,15 +1183,18 @@ const rw = (n, [o, r], ck, ind) => {
 function E() {
   const ed = allEditalItems(), dn = ed.filter(x => x.done).length, p = ed.length ? Math.round(dn / ed.length * 100) : 0;
   return hd2('📋', 'Edital Verticalizado — PRF', 'Organize matérias, tópicos e subtópicos.', `<span class="chip ok">${dn} estudados</span><span class="chip">${ed.length - dn} restantes</span>`, ring(p, p + '%', 'do edital', 'var(--ok)')) +
-  `<div class="row"><input id="ns" placeholder="Nova matéria" class="gr"><button class="b" onclick="addS()">+ Matéria</button></div>` +
-  S.subs.map(s => {
-    const it = subItems(s), d = it.filter(t => t.done).length, n = it.length, o = S.eo == s.id;
+  `<div class="row"><input id="ns" placeholder="Nova matéria" class="gr"><button class="b" onclick="addS()">+ Matéria</button></div><div class="row"><input id="eq" class="gr" placeholder="🔍 Buscar matéria, tópico ou subtópico" value="${e(EQ)}" oninput="liveQ(this,'EQ')"></div>` +
+  (S.subs.map(s => {
+    const eqn = nrm(EQ), mS = !eqn || nrm(s.name).includes(eqn);
+    const tpf = mS ? s.tp : s.tp.filter(t => nrm(t.name).includes(eqn) || (t.sub || []).some(st => nrm(st.name).includes(eqn)));
+    if (eqn && !mS && !tpf.length) return '';
+    const it = subItems(s), d = it.filter(t => t.done).length, n = it.length, o = eqn ? true : S.eo == s.id;
     return `<div class="card" style="border-left:3px solid ${sc(s.id)}">
       <div class="hd" onclick="S.eo=${o ? 'null' : `'${s.id}'`};render()">
         <b class="gr">${o ? '▾' : '▸'} ${e(s.name)}</b><span class="mt">${d}/${n}</span>${bar(n ? d / n * 100 : 0, d == n && n ? 'ok' : '', d == n && n ? '' : sc(s.id))}
       </div>
-      ${o ? `<ul>${s.tp.map(t => {
-        const hasSub = t.sub && t.sub.length, op = !!TO[t.id];
+      ${o ? `<ul>${tpf.map(t => {
+        const hasSub = t.sub && t.sub.length, tm = !eqn || mS || nrm(t.name).includes(eqn), op = !!TO[t.id] || (eqn && !tm);
         return `<li>
           <span class="gr tp-toggle" onclick="TO['${t.id}']=!TO['${t.id}'];render()">
             <span class="tp-arrow">${hasSub ? (op ? '▾' : '▸') : '•'}</span>
@@ -1149,7 +1204,7 @@ function E() {
           <button class="b sm" onclick="addSub('${s.id}','${t.id}')" title="Adicionar subtópico">+ Sub</button>
           <button class="b sm" onclick="startT('${s.id}','${t.id}')">▶</button>
           <button class="b x sm" onclick="dT('${s.id}','${t.id}')">✕</button>
-          ${op && hasSub ? `<div class="sublist">${t.sub.map(st => `<div class="subitem">
+          ${op && hasSub ? `<div class="sublist">${t.sub.filter(st => tm || nrm(st.name).includes(eqn)).map(st => `<div class="subitem">
             <span class="gr">${st.th ? '✅ ' : '↳ '}${e(st.name)}</span>
             ${[['th', 'Teoria'], ['rv', 'Revisão'], ['qs', 'Questões']].map(([k, lb]) => `<label class="ck"><input type="checkbox" ${st[k] ? 'checked' : ''} onchange="tk('${s.id}','${st.id}','${k}')">${lb}</label>`).join('')}
             <button class="b sm" onclick="startT('${s.id}','${st.id}')">▶</button>
@@ -1164,7 +1219,7 @@ function E() {
         <button class="b r sm" onclick="cf('Excluir a matéria e seus tópicos?','dS(\\'${s.id}\\')')">Excluir</button>
       </div>` : ''}
     </div>`;
-  }).join('');
+  }).join('') || emp(EQ ? '🔍' : '📋', EQ ? 'Nada encontrado' : 'Seu edital está vazio', EQ ? 'Tente outro termo de busca.' : 'Adicione matérias acima ou importe um edital completo na guia Mais.'));
 }
 function addS() { const n = $('#ns').value.trim(); if (!n) return; const s = { id: U(), name: n, tp: [] }; S.subs.push(s); S.cyc.push({ sid: s.id, min: 90 }); S.eo = s.id; save(); render(); }
 function addT(sid) { const n = $('#nt').value.trim(); if (!n) return; sub(sid).tp.push({ id: U(), name: n, done: false, sub: [] }); save(); render(); }
@@ -1194,7 +1249,7 @@ function R() {
   const L = S.rev.filter(r => r.date == S.day);
   return hd2('📅', 'Revisões', 'Revisar na hora certa transforma estudo em memória.', `<span class="chip ${at ? 'bd2' : ''}">${at} atrasadas</span><span class="chip ac">${hj} hoje</span>`, `<div class="cd"><b>${at + hj}</b><span class="mt">para revisar</span></div>`) +
   `<div class="card"><div class="row"><button class="b sm" onclick="cm(-1)">◀</button><b class="gr" style="text-align:center">${new Date(y, m, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</b><button class="b sm" onclick="cm(1)">▶</button></div><div class="cal">${c}</div></div>
-  <div class="card"><b>${new Date(S.day + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</b><ul>${L.map(r => `<li><span class="chip ${r.done ? 'ok' : ''}" onclick="rv('${r.id}')">${r.done ? 'Revisada' : 'Pendente'}</span><span class="gr"><i class="dt" style="background:${sc(r.sid)}"></i>${e(sub(r.sid)?.name)} <span class="mt">· ${e(tpcLabel(r.sid, r.tid))}</span></span>${r.done ? '' : `<button class="b g sm" onclick="startT('${r.sid}',${r.tid ? `'${r.tid}'` : 'null'},'${r.id}')">▶ Revisar</button>`}<button class="b x sm" onclick="S.rev=S.rev.filter(x=>x.id!='${r.id}');save();render()">✕</button></li>`).join('') || '<li class="mt">Nenhuma revisão neste dia.</li>'}</ul>
+  <div class="card"><b>${new Date(S.day + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</b><ul>${L.map(r => `<li><span class="chip ${r.done ? 'ok' : ''}" onclick="rv('${r.id}')">${r.done ? 'Revisada' : 'Pendente'}</span><span class="gr"><i class="dt" style="background:${sc(r.sid)}"></i>${e(sub(r.sid)?.name)} <span class="mt">· ${e(tpcLabel(r.sid, r.tid))}</span></span>${r.done ? '' : `<button class="b g sm" onclick="startT('${r.sid}',${r.tid ? `'${r.tid}'` : 'null'},'${r.id}')">▶ Revisar</button>`}<button class="b x sm" onclick="S.rev=S.rev.filter(x=>x.id!='${r.id}');save();render()">✕</button></li>`).join('') || `<li style="justify-content:center">${emp('🌿', 'Nenhuma revisão neste dia', 'As revisões são agendadas automaticamente quando você registra uma sessão.')}</li>`}</ul>
   <div class="row"><select id="r_s" onchange="rt('r_s','r_t')">${sOpts(S.subs[0]?.id)}</select><select id="r_t">${tOpts(S.subs[0]?.id)}</select><button class="b sm" onclick="addR()">+ Revisão</button></div></div>`;
 }
 const cm = d => { let { y, m } = S.cal; m += d; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.cal = { y, m }; save(); render(); };
@@ -1231,7 +1286,7 @@ function P() {
   const rows = S.subs.map(s => ({ id: s.id, name: s.name, sec: sum(x => x.sid == s.id), col: sc(s.id) })).filter(x => x.sec > 0);
   PIE_DATA = rows;
   const tot = rows.reduce((a, x) => a + x.sec, 0);
-  let pieHtml = '<p class="mt" style="text-align:center">Registre sessões de estudo para exibir o gráfico de pizza.</p>';
+  let pieHtml = emp('🥧', 'Sem dados de tempo ainda', 'Registre sessões de estudo para ver a distribuição por matéria.');
   if (tot > 0) {
     let ang = -Math.PI / 2;
     const slices = rows.map((r, i) => {
@@ -1251,7 +1306,7 @@ function P() {
   const pvw = S.pv == 'l' ? 'l' : 'p';
   const listHtml = tot > 0
     ? [...rows].sort((a, b) => b.sec - a.sec).map(r => { const pc = r.sec / tot * 100; return `<div style="margin:8px 0"><div class="row" style="margin:0 0 3px"><i class="dt" style="background:${r.col}"></i><b class="gr">${e(r.name)}</b><span class="mt">${fH(r.sec)} · ${Math.round(pc)}%</span></div>${bar(pc, '', r.col)}</div>`; }).join('') + `<div class="mt" style="margin-top:8px;text-align:right">Total: ${fH(tot)}</div>`
-    : '<p class="mt" style="text-align:center">Registre sessões de estudo para exibir a distribuição.</p>';
+    : emp('🥧', 'Sem dados de tempo ainda', 'Registre sessões de estudo para ver a distribuição por matéria.');
   const qRows = S.subs.map(s => {
     const op = !!PD[s.id];
     let h = rw((op ? '▾ ' : '▸ ') + s.name, qs(s.id), `PD['${s.id}']=!PD['${s.id}'];render()`, false);
@@ -1265,8 +1320,9 @@ function P() {
     }
     return h;
   }).join('');
-  return hd2('📊', 'Desempenho', 'Acompanhe sua evolução e onde focar mais energia.', `<span class="chip ac">${fH(sum(() => 1))}</span><span class="chip ok">✔ ${ok}</span><span class="chip bd2">✖ ${er}</span>`, ring(p, p + '%', 'de acerto', p < 60 ? 'var(--bad)' : p < 75 ? 'var(--wr)' : 'var(--ok)')) +
+  return hd2('📊', 'Desempenho', 'Acompanhe sua evolução e onde focar mais energia.', `<span class="chip ac">${fH(sum(() => 1))}</span><span class="chip ok">✔ ${ok}</span><span class="chip bd2">✖ ${er}</span><button class="b sm" onclick="openReport()">📄 Relatório</button>`, ring(p, p + '%', 'de acerto', p < 60 ? 'var(--bad)' : p < 75 ? 'var(--wr)' : 'var(--ok)')) +
   `<div class="grid">${[['Hoje', x => x.date == t], ['Semana', x => x.date >= wk()], ['Mês', x => x.date.slice(0, 7) == m], ['Total', () => 1]].map(([n, f]) => `<div class="card"><div class="mt">${n}</div><div class="k">${fH(sum(f))}</div></div>`).join('')}</div>
+  ${weakCard()}
   <div class="card"><div class="row"><b class="gr">Distribuição de tempo por matéria</b><button class="b sm ${pvw == 'p' ? 'on' : ''}" onclick="setPv('p')">🥧 Pizza</button><button class="b sm ${pvw == 'l' ? 'on' : ''}" onclick="setPv('l')">☰ Lista</button></div>${pvw == 'l' ? listHtml : pieHtml}</div>
   <div class="card"><div class="row"><b class="gr">Questões por disciplina</b><span class="mt">Clique na matéria ou no tópico para mostrar/recolher</span></div><table><tr><th>Matéria / Tópico</th><th>✔</th><th>✖</th><th>Aproveit.</th></tr>${qRows}</table></div>` + simCard('sim') + simCard('red');
 }
@@ -1290,7 +1346,7 @@ function simCard(type) {
   if (last) {
     lastTx = sNota(last);
     const parts = [];
-    if (prev) { const d = spct(last) - spct(prev); parts.push(`<span style="color:var(--${d >= 0 ? 'ok' : 'bad'})">${d >= 0 ? '▲ +' : '▼ '}${fmtN(d)} pts % vs anterior</span>`); }
+    if (prev) { const d = spct(last) - spct(prev); parts.push(`<span style="color:var(--${d >= 0 ? 'ok' : 'bad'})">${d >= 0 ? '▲ +' : '▼ '}${fmtN(d)} p.p. vs anterior</span>`); }
     if (mp != null) { const g = mp - spct(last); parts.push(g > 0 ? `faltam ${fmtN(g / 100 * mt.max)} pts p/ a meta` : '<span style="color:var(--ok)">meta batida!</span>'); }
     lastSub = parts.join(' · ');
   }
@@ -1299,7 +1355,7 @@ function simCard(type) {
   const rows = L.slice().reverse().map(x => {
     const o = !!SOK[x.id], det = red ? `${x.lin ? x.lin + ' linhas' : ''}` : `✔${x.ok || 0} ✖${x.er || 0} ▢${x.bl || 0}`;
     return `<div style="border-top:1px solid var(--bd);padding:8px 0"><div class="row" style="margin:0"><div class="gr" style="cursor:pointer" onclick="SOK['${x.id}']=!SOK['${x.id}'];render()"><b>${o ? '▾' : '▸'} ${e(x.name)}</b> <span class="mt">· ${dfmt(x.date)}${x.banca ? ' · ' + e(x.banca) : ''}</span></div><span class="chip ac">${sNota(x)}</span><button class="b sm" onclick="openSim('${type}','${x.id}')">✎</button><button class="b x sm" onclick="askDelSim('${x.id}')">✕</button></div><div class="mt">${[det, x.min ? x.min + ' min' : ''].filter(Boolean).join(' · ')}</div>${o ? simDetail(x) : ''}</div>`;
-  }).join('') || `<p class="mt">Nenhum${red ? 'a redação registrada' : ' simulado registrado'} ainda.</p>`;
+  }).join('') || emp(red ? '✍️' : '📝', red ? 'Nenhuma redação ainda' : 'Nenhum simulado ainda', red ? 'Registre sua primeira redação para acompanhar nota e evolução.' : 'Registre seu primeiro simulado para acompanhar nota, acertos por matéria e evolução.', '+ Registrar', `openSim('${type}')`);
   let aggHtml = '';
   if (!red) {
     const agg = {}; L.forEach(x => Object.entries(simBy(x)).forEach(([k, a]) => { const t = agg[k] = agg[k] || [0, 0, 0]; t[0] += a[0]; t[1] += a[1]; t[2] += a[2]; }));
@@ -1310,7 +1366,7 @@ function simCard(type) {
     }
   }
   const kv = (l, v, sb) => `<div class="sk"><small>${l}</small><b>${v}</b><em class="mt">${sb || ''}</em></div>`;
-  return `<div class="card"><div class="row"><b class="gr">${ttl}</b><button class="b g sm" onclick="openSim('${type}')">+ Registrar</button></div>
+  return `<div class="card"><div class="row"><b class="gr">${ttl}</b>${red ? '' : '<button class="b sm" onclick="cmpSim()">⚖ Comparar</button>'}<button class="b g sm" onclick="openSim('${type}')">+ Registrar</button></div>
   <div class="row"><span class="mt">Meta de nota</span><input type="number" step="any" min="0" value="${mt.v ?? ''}" placeholder="ex.: 80" style="width:84px" onchange="setMeta('${type}','v',this.value)"><span class="mt">de</span><input type="number" step="any" min="0" value="${mt.max ?? ''}" placeholder="máx." style="width:84px" onchange="setMeta('${type}','max',this.value)">${mp != null ? `<span class="mt">(${Math.round(mp)}%)</span>` : ''}</div>
   <div class="grid">${kv('Última nota', lastTx, lastSub)}${kv('Melhor nota', best ? sNota(best) : '—', best ? e(best.name) : '')}${kv('Média', avg != null ? Math.round(avg) + '%' : '—', W.length ? 'em ' + W.length + ' nota(s)' : '')}${kv('Realizados', L.length, '')}</div>${chart}${aggHtml}${rows}</div>`;
 }
@@ -1427,9 +1483,9 @@ function H() {
   const dSec = daySes.reduce((a, x) => a + x.sec, 0), dOk = daySes.reduce((a, x) => a + x.ok, 0), dEr = daySes.reduce((a, x) => a + x.er, 0);
   return hd2('🕘', 'Histórico', 'Registro completo das suas sessões de estudo.', `<span class="chip ac">${S.ses.filter(x => x.date == today()).length} hoje</span><span class="chip">${fH(sum(() => 1))} no total</span>`, `<div class="cd"><b>${S.ses.length}</b><span class="mt">${S.ses.length == 1 ? 'sessão feita' : 'sessões feitas'}</span></div>`) +
   `<div class="card"><div class="row"><button class="b sm" onclick="hcm(-1)">◀</button><b class="gr" style="text-align:center">${new Date(y, m, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</b><button class="b sm" onclick="hcm(1)">▶</button></div><div class="cal">${c}</div></div>
-  <div class="card"><div class="row"><b class="gr">${new Date(S.hday + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="chip ac">${fH(dSec)}</span><span class="chip ok">✔ ${dOk}</span><span class="chip bd2">✖ ${dEr}</span></div>${daySes.length ? daySes.map(x => `<div class="mt" style="padding:4px 0;border-top:1px solid var(--bd)"><i class="dt" style="background:${sc(x.sid)}"></i><b style="color:var(--tx)">${e(sub(x.sid)?.name || '(removida)')}</b> · ${e(tpcLabel(x.sid, x.tid))} · ${x.q ? 'só questões' : fH(x.sec)} · ✔${x.ok} ✖${x.er}${x.obs ? ' · ' + e(x.obs) : ''}</div>`).join('') : '<div class="mt">Nenhum estudo registrado nesta data.</div>'}</div>` +
+  <div class="card"><div class="row"><b class="gr">${new Date(S.hday + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="chip ac">${fH(dSec)}</span><span class="chip ok">✔ ${dOk}</span><span class="chip bd2">✖ ${dEr}</span></div>${daySes.length ? daySes.map(x => `<div class="mt" style="padding:4px 0;border-top:1px solid var(--bd)"><i class="dt" style="background:${sc(x.sid)}"></i><b style="color:var(--tx)">${e(sub(x.sid)?.name || '(removida)')}</b> · ${e(tpcLabel(x.sid, x.tid))} · ${x.q ? 'só questões' : fH(x.sec)} · ✔${x.ok} ✖${x.er}${x.obs ? ' · ' + e(x.obs) : ''}</div>`).join('') : emp('📭', 'Sem estudo neste dia', 'Escolha outro dia no calendário ou registre uma sessão.')}</div>` +
   `<div class="row"><button class="b g" onclick="openFin({sid:S.subs[0]?.id,min:60})">+ Adicionar sessão</button></div>` +
-  (S.ses.slice().sort((a, b) => b.ts - a.ts).map(x => `<div class="card" style="border-left:3px solid ${sc(x.sid)}"><div class="row"><b class="gr">${e(sub(x.sid)?.name || '(removida)')}</b><span class="mt">${x.date.split('-').reverse().join('/')}</span><button class="b x sm" onclick="cf('Remover esta sessão?','S.ses=S.ses.filter(y=>y.id!=\\'${x.id}\\');save();render()')">✕</button></div><div class="mt">${e(tpcLabel(x.sid, x.tid))} · ${x.q ? 'só questões' : fH(x.sec)} · ✔${x.ok} ✖${x.er}${x.df && DL[x.df] ? ' · ' + DL[x.df] : ''}${x.fc ? ' · Flashcard' : ''}</div>${x.obs ? `<div style="margin-top:6px;white-space:pre-wrap">${e(x.obs)}</div>` : ''}</div>`).join('') || '<p class="mt">Nenhuma sessão registrada ainda.</p>');
+  histFilter() + (hFiltered().sort((a, b) => b.ts - a.ts).map(x => `<div class="card" style="border-left:3px solid ${sc(x.sid)}"><div class="row"><b class="gr">${e(sub(x.sid)?.name || '(removida)')}</b><span class="mt">${x.date.split('-').reverse().join('/')}</span><button class="b x sm" onclick="cf('Remover esta sessão?','S.ses=S.ses.filter(y=>y.id!=\\'${x.id}\\');save();render()')">✕</button></div><div class="mt">${e(tpcLabel(x.sid, x.tid))} · ${x.q ? 'só questões' : fH(x.sec)} · ✔${x.ok} ✖${x.er}${x.df && DL[x.df] ? ' · ' + DL[x.df] : ''}${x.fc ? ' · Flashcard' : ''}</div>${x.obs ? `<div style="margin-top:6px;white-space:pre-wrap">${e(x.obs)}</div>` : ''}</div>`).join('') || `<div class="card">${S.ses.length ? emp('🔍', 'Nada encontrado', 'Nenhuma sessão combina com esses filtros.') : emp('🕘', 'Nenhuma sessão ainda', 'Suas sessões de estudo aparecem aqui assim que você registrar a primeira.')}</div>`);
 }
 
 /* ===== MAIS / BACKUP ===== */
@@ -1454,6 +1510,129 @@ function rst() {
     if (!o.subs || !o.cyc) throw 0;
     S = o; normalizeState(); save(); cl(); render(); ui(); toast('Backup restaurado!');
   } catch (x) { toast('Backup inválido.'); }
+}
+
+/* ===== EXTRAS: busca, constância, pontos fracos, comparação e relatório ===== */
+let EQ = '', HF = { sid: '', per: 'all', q: '' }, RP = { per: 'm' };
+const nrm = x => String(x == null ? '' : x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const emp = (ic, ti, tx, bt, oc) => `<div class="emp"><i>${ic}</i><b>${ti}</b><p>${tx}</p>${bt ? `<button class="b g sm" onclick="${oc}">${bt}</button>` : ''}</div>`;
+function liveQ(el, key) {
+  const p = el.selectionStart;
+  if (key == 'EQ') EQ = el.value; else HF.q = el.value;
+  render();
+  const n = $('#' + el.id); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (x) {} }
+}
+function cu() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('#mn .cd b, #mn .rg b, #mn .sun b').forEach(n => {
+    const m = n.textContent.trim().match(/^(\d+)(%?)$/); if (!m) return;
+    const to = +m[1], sf = m[2]; if (to < 1) return;
+    const t0 = performance.now(), D = 700;
+    const step = t => { const k = Math.min(1, (t - t0) / D); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + sf; if (k < 1) requestAnimationFrame(step); };
+    n.textContent = '0' + sf; requestAnimationFrame(step);
+  });
+}
+/* Filtros do histórico */
+function hFiltered() {
+  const q = nrm(HF.q), now = Date.now();
+  const lim = HF.per == '7' ? dk(now - 6 * 864e5) : HF.per == '30' ? dk(now - 29 * 864e5) : '';
+  return S.ses.filter(x => (!HF.sid || x.sid == HF.sid)
+    && (HF.per == 'm' ? x.date.slice(0, 7) == today().slice(0, 7) : (!lim || x.date >= lim))
+    && (!q || nrm([sub(x.sid)?.name, tpcLabel(x.sid, x.tid), x.obs].join(' ')).includes(q)));
+}
+function histFilter() {
+  if (!S.ses.length) return '';
+  return `<div class="card"><div class="row"><select onchange="HF.sid=this.value;render()"><option value="">Todas as matérias</option>${S.subs.map(s => `<option value="${s.id}" ${HF.sid == s.id ? 'selected' : ''}>${e(s.name)}</option>`).join('')}</select><select onchange="HF.per=this.value;render()">${[['all', 'Todo o período'], ['7', 'Últimos 7 dias'], ['30', 'Últimos 30 dias'], ['m', 'Este mês']].map(([k, n]) => `<option value="${k}" ${HF.per == k ? 'selected' : ''}>${n}</option>`).join('')}</select><input id="hq" class="gr" placeholder="🔍 Buscar em tópicos e observações" value="${e(HF.q)}" oninput="liveQ(this,'HQ')" style="min-width:160px"><span class="mt">${hFiltered().length} de ${S.ses.length}</span></div></div>`;
+}
+/* Pontos fracos */
+function weakList(min) {
+  const out = [];
+  S.subs.forEach(s => s.tp.forEach(tp => {
+    const subs = tp.sub || [], own = qs(s.id, tp.id);
+    if (subs.length) {
+      if (own[0] + own[1] >= min) out.push({ sid: s.id, tid: tp.id, label: s.name + ' → ' + tp.name, ok: own[0], er: own[1] });
+      subs.forEach(st => { const q = qs(s.id, st.id); if (q[0] + q[1] >= min) out.push({ sid: s.id, tid: st.id, label: s.name + ' → ' + tp.name + ' → ' + st.name, ok: q[0], er: q[1] }); });
+    } else if (own[0] + own[1] >= min) out.push({ sid: s.id, tid: tp.id, label: s.name + ' → ' + tp.name, ok: own[0], er: own[1] });
+  }));
+  out.forEach(x => { x.pct = Math.round(x.ok / (x.ok + x.er) * 100); });
+  return out.sort((a, b) => a.pct - b.pct || b.er - a.er);
+}
+function weakMat(min) {
+  const agg = {};
+  S.sim.filter(x => x.type == 'sim').forEach(x => Object.entries(simBy(x)).forEach(([k, a]) => { const t = agg[k] = agg[k] || [0, 0, 0]; t[0] += a[0]; t[1] += a[1]; t[2] += a[2]; }));
+  return Object.entries(agg).map(([sid, a]) => ({ sid, ok: a[0], er: a[1], bl: a[2], tot: a[0] + a[1] + a[2], pct: Math.round(a[0] / ((a[0] + a[1] + a[2]) || 1) * 100) })).filter(x => sub(x.sid) && x.tot >= min).sort((a, b) => a.pct - b.pct);
+}
+function weakCard() {
+  const wl = weakList(5), wm = weakMat(5), tw = wl.filter(x => x.pct < 80).slice(0, 5), mw = wm.filter(x => x.pct < 80).slice(0, 3);
+  let body;
+  if (!wl.length && !wm.length) body = emp('🎯', 'Ainda sem dados suficientes', 'Registre ao menos 5 questões em um tópico (ou um simulado com acertos por matéria) e eu aponto onde focar.');
+  else if (!tw.length && !mw.length) body = emp('✅', 'Nenhum ponto fraco por enquanto', 'Seus tópicos com 5+ questões estão com 80% ou mais. Continue assim!');
+  else body = tw.map(x => `<div class="row" style="margin:6px 0"><i class="dt" style="background:${sc(x.sid)}"></i><span class="gr">${e(x.label)}<br><span class="mt">✔${x.ok} ✖${x.er}</span></span><span class="chip ${x.pct < 60 ? 'bd2' : 'ac'}">${x.pct}%</span><button class="b g sm" onclick="startT('${x.sid}','${x.tid}')">▶ Estudar</button></div>`).join('')
+    + (mw.length ? `<div class="mt" style="margin-top:10px">MATÉRIAS MAIS FRACAS NOS SIMULADOS</div>` + mw.map(x => `<div class="row" style="margin:6px 0"><i class="dt" style="background:${sc(x.sid)}"></i><span class="gr">${e(sub(x.sid).name)}<br><span class="mt">✔${x.ok} ✖${x.er} ▢${x.bl}</span></span><span class="chip ${x.pct < 60 ? 'bd2' : 'ac'}">${x.pct}%</span><button class="b g sm" onclick="startT('${x.sid}',null)">▶ Estudar</button></div>`).join('') : '');
+  return `<div class="card"><div class="row"><b class="gr">🎯 Foque nestes tópicos</b><span class="mt">abaixo de 80% · mín. 5 questões</span></div>${body}</div>`;
+}
+/* Comparar simulados */
+function cmpSim() {
+  const L = S.sim.filter(x => x.type == 'sim').sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.ts || 0) - (b.ts || 0));
+  if (L.length < 2) return toast('Registre pelo menos 2 simulados para comparar.');
+  const opt = id => L.map(x => `<option value="${x.id}" ${x.id == id ? 'selected' : ''}>${e(x.name)} · ${dfmt(x.date)}</option>`).join('');
+  mo(`<h3 style="margin:0">⚖ Comparar simulados</h3><div class="row"><select id="cp_a" class="gr" onchange="cmpDraw()">${opt(L[L.length - 2].id)}</select><span class="mt">×</span><select id="cp_b" class="gr" onchange="cmpDraw()">${opt(L[L.length - 1].id)}</select></div><div id="cp_out" style="overflow-x:auto"></div><div class="row"><button class="b" onclick="cl()">Fechar</button></div>`);
+  $('#mc').style.width = 'min(680px, 100%)';
+  cmpDraw();
+}
+function cmpDraw() {
+  const A = S.sim.find(x => x.id == $('#cp_a').value), B = S.sim.find(x => x.id == $('#cp_b').value), out = $('#cp_out');
+  if (!A || !B) { out.innerHTML = ''; return; }
+  const dl = (d, up, sf) => d == null ? '—' : d == 0 ? '<span class="mt">=</span>' : `<span style="color:var(--${(d > 0) == up ? 'ok' : 'bad'})">${d > 0 ? '▲ +' : '▼ '}${fmtN(d)}${sf || ''}</span>`;
+  const tot = x => (x.ok || 0) + (x.er || 0) + (x.bl || 0), ap = x => tot(x) ? x.ok / tot(x) * 100 : null;
+  const rw2 = (l, a, b, d) => `<tr><td>${l}</td><td>${a}</td><td>${b}</td><td>${d}</td></tr>`;
+  const df = (a, b) => a == null || b == null ? null : b - a;
+  let h = rw2('Nota', sNota(A), sNota(B), dl(df(spct(A), spct(B)), true, ' p.p.'));
+  h += rw2('Aproveitamento', ap(A) == null ? '—' : Math.round(ap(A)) + '%', ap(B) == null ? '—' : Math.round(ap(B)) + '%', dl(df(ap(A), ap(B)), true, ' p.p.'));
+  h += rw2('✔ Certas', A.ok || 0, B.ok || 0, dl((B.ok || 0) - (A.ok || 0), true));
+  h += rw2('✖ Erradas', A.er || 0, B.er || 0, dl((B.er || 0) - (A.er || 0), false));
+  h += rw2('▢ Em branco', A.bl || 0, B.bl || 0, dl((B.bl || 0) - (A.bl || 0), false));
+  h += rw2('Tempo (min)', A.min ?? '—', B.min ?? '—', dl(df(A.min, B.min), false));
+  const ba = simBy(A), bb = simBy(B), ks = [...new Set([...Object.keys(ba), ...Object.keys(bb)])].filter(k => sub(k));
+  const cell = a => a ? `${a[0]}✔ ${a[1]}✖ ${a[2]}▢ · ${Math.round(a[0] / ((a[0] + a[1] + a[2]) || 1) * 100)}%` : '—';
+  const pc = a => a ? a[0] / ((a[0] + a[1] + a[2]) || 1) * 100 : null;
+  const mh = ks.map(k => rw2(`<i class="dt" style="background:${sc(k)}"></i>${e(sub(k).name)}`, cell(ba[k]), cell(bb[k]), dl(df(pc(ba[k]), pc(bb[k])), true, ' p.p.'))).join('');
+  out.innerHTML = `<table style="margin-top:8px"><tr><th></th><th>${e(A.name)}<br><span class="mt">${dfmt(A.date)}</span></th><th>${e(B.name)}<br><span class="mt">${dfmt(B.date)}</span></th><th>Δ</th></tr>${h}${ks.length ? `<tr><th colspan="4" style="padding-top:12px">POR MATÉRIA</th></tr>${mh}` : ''}</table>${ks.length ? '' : '<p class="mt">Registre os acertos por matéria nos simulados para comparar matéria por matéria.</p>'}`;
+}
+/* Relatório (imprimir / salvar PDF) */
+const RPL = { w: 'Semana atual', 7: 'Últimos 7 dias', m: 'Mês atual', 30: 'Últimos 30 dias', all: 'Todo o período' };
+function repRange(per) {
+  const t = today();
+  if (per == 'w') return [wk(), t];
+  if (per == '7') return [dk(Date.now() - 6 * 864e5), t];
+  if (per == '30') return [dk(Date.now() - 29 * 864e5), t];
+  if (per == 'm') return [t.slice(0, 7) + '-01', t];
+  return ['0000-00-00', t];
+}
+function openReport() { $('#rp').style.display = 'block'; rpDraw(); }
+function closeReport() { $('#rp').style.display = 'none'; }
+function printReport() { try { window.print(); } catch (x) { toast('Não foi possível abrir a impressão.'); } }
+function rpDraw() {
+  const [a, b] = repRange(RP.per), ses = S.ses.filter(x => x.date >= a && x.date <= b);
+  const sec = ses.reduce((t, x) => t + x.sec, 0), ok = ses.reduce((t, x) => t + x.ok, 0), er = ses.reduce((t, x) => t + x.er, 0);
+  const days = new Set(ses.map(x => x.date)).size, pct = ok + er ? Math.round(ok / (ok + er) * 100) : null;
+  const rows = S.subs.map(s => { const l = ses.filter(x => x.sid == s.id); return { s, sec: l.reduce((t, x) => t + x.sec, 0), ok: l.reduce((t, x) => t + x.ok, 0), er: l.reduce((t, x) => t + x.er, 0) }; }).filter(r => r.sec || r.ok || r.er);
+  const mx = Math.max(1, ...rows.map(r => r.sec));
+  const sm = S.sim.filter(x => x.date >= a && x.date <= b).sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0);
+  const rv = S.rev.filter(r => r.date >= a && r.date <= b), rvD = rv.filter(r => r.done).length, rvL = rv.filter(r => !r.done && r.date < today()).length;
+  const wl = weakList(5).filter(x => x.pct < 80).slice(0, 5), wm = weakMat(5).filter(x => x.pct < 80).slice(0, 3);
+  const lim = ses.slice().sort((x, y) => y.ts - x.ts).slice(0, 80);
+  const per = a == '0000-00-00' ? 'Todo o período' : dfmt(a) + ' a ' + dfmt(b);
+  const tb = (hd, body) => `<table><tr>${hd.map(x => `<th>${x}</th>`).join('')}</tr>${body}</table>`;
+  $('#rp').innerHTML = `<div class="rp-page"><div class="rp-bar"><b>📄 Relatório de estudos</b><select onchange="RP.per=this.value;rpDraw()">${Object.entries(RPL).map(([k, n]) => `<option value="${k}" ${RP.per == k ? 'selected' : ''}>${n}</option>`).join('')}</select><span style="flex:1"></span><button class="b g" onclick="printReport()">🖨 Imprimir / Salvar PDF</button><button class="b" onclick="closeReport()">Fechar</button></div>
+  <h1>Relatório de estudos — PRF</h1><div class="rp-sub">luis.camposs · ${RPL[RP.per]} (${per}) · gerado em ${new Date().toLocaleDateString('pt-BR')}</div>
+  <div class="rp-k"><div><small>Tempo estudado</small><b>${fH(sec)}</b></div><div><small>Dias com estudo</small><b>${days}</b></div><div><small>Sessões</small><b>${ses.length}</b></div><div><small>Aproveitamento</small><b>${pct == null ? '—' : pct + '%'}</b><small>✔${ok} ✖${er}</small></div></div>
+  <h3>Tempo por matéria</h3>${rows.length ? tb(['Matéria', 'Tempo', ''], rows.slice().sort((x, y) => y.sec - x.sec).map(r => `<tr><td>${e(r.s.name)}</td><td>${fH(r.sec)}</td><td style="width:40%"><div class="rp-b"><i style="width:${r.sec / mx * 100}%;background:${sc(r.s.id)}"></i></div></td></tr>`).join('')) : '<p class="rp-sub">Sem sessões neste período.</p>'}
+  <h3>Questões por matéria</h3>${rows.some(r => r.ok + r.er) ? tb(['Matéria', '✔', '✖', 'Aproveitamento'], rows.filter(r => r.ok + r.er).map(r => `<tr><td>${e(r.s.name)}</td><td>${r.ok}</td><td>${r.er}</td><td>${Math.round(r.ok / (r.ok + r.er) * 100)}%</td></tr>`).join('')) : '<p class="rp-sub">Nenhuma questão registrada neste período.</p>'}
+  <h3>Simulados e redações</h3>${sm.length ? tb(['Data', 'Tipo', 'Nome', 'Nota', '✔ ✖ ▢'], sm.map(x => `<tr><td>${dfmt(x.date)}</td><td>${x.type == 'red' ? 'Redação' : 'Simulado'}</td><td>${e(x.name)}</td><td>${sNota(x)}</td><td>${x.type == 'red' ? '—' : `${x.ok || 0} ${x.er || 0} ${x.bl || 0}`}</td></tr>`).join('')) : '<p class="rp-sub">Nenhum registro neste período.</p>'}
+  <h3>Revisões</h3><p>${rvD} concluída(s) · ${rv.length - rvD} pendente(s)${rvL ? ` · <b>${rvL} atrasada(s)</b>` : ''} no período.</p>
+  <h3>Pontos a reforçar</h3>${wl.length || wm.length ? tb(['Item', 'Aproveitamento'], wl.map(x => `<tr><td>${e(x.label)}</td><td>${x.pct}% (✔${x.ok} ✖${x.er})</td></tr>`).join('') + wm.map(x => `<tr><td>${e(sub(x.sid).name)} <span class="rp-sub">(simulados)</span></td><td>${x.pct}% (✔${x.ok} ✖${x.er} ▢${x.bl})</td></tr>`).join('')) : '<p class="rp-sub">Nenhum ponto fraco identificado (mín. 5 questões por item).</p>'}
+  <h3>Sessões do período</h3>${lim.length ? tb(['Data', 'Matéria', 'Tópico', 'Tempo', '✔', '✖'], lim.map(x => `<tr><td>${dfmt(x.date)}</td><td>${e(sub(x.sid)?.name || '(removida)')}</td><td>${e(tpcLabel(x.sid, x.tid))}</td><td>${x.q ? 'questões' : fH(x.sec)}</td><td>${x.ok}</td><td>${x.er}</td></tr>`).join('')) + (ses.length > lim.length ? `<p class="rp-sub">Mostrando as ${lim.length} mais recentes de ${ses.length}.</p>` : '') : '<p class="rp-sub">Sem sessões neste período.</p>'}</div>`;
 }
 
 /* ===== IMPORTAR EDITAL ===== */
