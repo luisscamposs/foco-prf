@@ -390,9 +390,9 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
 .card:nth-child(5n+5) { background-image: radial-gradient(circle at 85% 50%, var(--gl) 0, transparent 110px), radial-gradient(circle at 8% 15%, var(--gl2) 0, transparent 70px), radial-gradient(circle at 30% 90%, var(--gl2) 0, transparent 50px); }
 
 .sq { display: grid; grid-template-columns: 24px 1fr 108px 32px; gap: 6px; align-items: center; margin: 6px 0; padding: 6px; background: var(--bg); border-radius: 8px; }
-.sq select, .sq input, .cr input { width: 100%; min-width: 0; }
+.sq select, .sq input, .crt input { width: 100%; min-width: 0; }
 .sq input.o { grid-column: 2 / -1; }
-.cr { display: grid; grid-template-columns: 1fr 74px 74px 32px; gap: 6px; align-items: center; margin: 6px 0; }
+.crt { display: grid; grid-template-columns: 1fr 74px 74px 32px; gap: 6px; align-items: center; margin: 6px 0; }
 .sk { background: var(--bg); border: 1px solid var(--bd); border-radius: 8px; padding: 8px 10px; }
 .sk small { display: block; color: var(--mt); font-size: 11.5px; }
 .sk b { display: block; font-size: 17px; }
@@ -402,6 +402,16 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
 .sb i { display: block; width: 100%; max-width: 34px; border-radius: 4px 4px 0 0; background: var(--ac); opacity: .85; }
 .sb .mk { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--ok); pointer-events: none; height: 0; }
 .ql { max-height: 240px; overflow: auto; font-size: 12.5px; margin-top: 6px; }
+
+.sm4 { display: grid; grid-template-columns: 1fr 62px 62px 62px; gap: 6px; align-items: center; margin: 4px 0; }
+.sm4 span { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm4 input { width: 100%; min-width: 0; }
+#s_ml { max-height: 260px; overflow: auto; }
+@media (min-width: 701px) {
+  :root[data-nav=left] body { padding-left: 176px; }
+  :root[data-nav=left] nav { position: fixed; left: 0; top: 0; bottom: 0; width: 176px; max-width: none; flex-direction: column; gap: 4px; overflow-x: hidden; overflow-y: auto; padding: calc(14px + env(safe-area-inset-top, 0px)) 10px 14px; background: var(--pn); border-right: 1px solid var(--bd); z-index: 9; }
+  :root[data-nav=left] nav button { width: 100%; text-align: left; }
+}
 
 /* Modals, floating timer, fullscreen focus */
 #md {
@@ -466,8 +476,8 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
 .sun b { font-size: clamp(18px, 4.4vw, 28px); font-family: 'JetBrains Mono', monospace; color: var(--ac); }
 .sun small { font-size: 11px; font-weight: 600; color: var(--mt); }
 .nxl { position: absolute; left: 50%; top: 66%; transform: translateX(-50%); font-size: 12px; color: var(--mt); text-align: center; width: 38%; }
-.nd { position: absolute; transform: translate(-50%, -50%); background: none; border: 0; color: var(--tx); cursor: pointer; display: flex; flex-direction: column; align-items: center; width: 84px; font: inherit; z-index: 1; }
-.nd small { font-size: 10px; line-height: 1.2; margin-top: 3px; text-align: center; color: var(--mt); }
+.nd { position: absolute; transform: translate(-50%, -50%); background: none; border: 0; color: var(--tx); cursor: pointer; display: flex; flex-direction: column; align-items: center; width: 42px; height: 42px; padding: 0; font: inherit; z-index: 1; }
+.nd small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 84px; font-size: 10px; line-height: 1.2; margin-top: 3px; text-align: center; color: var(--mt); }
 .cr { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; transition: transform .15s; }
 .cr b { width: 32px; height: 32px; border-radius: 50%; background: var(--pn); display: grid; place-items: center; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
 .nd:hover .cr, .nd.sl .cr { transform: scale(1.14); }
@@ -1193,6 +1203,7 @@ function addR() { S.rev.push({ id: U(), date: S.day, sid: $('#r_s').value, tid: 
 
 /* ===== DESEMPENHO ===== */
 let PD = {}, PIE_DATA = [];
+const setPv = v => { S.pv = v; save(); render(); };
 function pieHover(idx) {
   const r = PIE_DATA[idx];
   if (!r) return;
@@ -1237,6 +1248,10 @@ function P() {
     }).join('');
     pieHtml = `<div class="pie-wrap"><svg id="pieSvg" class="pie-svg" viewBox="0 0 200 200">${slices}<circle cx="100" cy="100" r="36" fill="var(--pn)"/><text x="100" y="98" class="pie-center" fill="var(--tx)" font-size="13" font-weight="700">${fH(tot)}</text><text x="100" y="112" class="pie-center" fill="var(--mt)" font-size="8">TOTAL</text></svg></div><div id="pieDet" class="pie-det"><span class="mt">Passe o mouse em uma fatia para ver matéria e horas.</span></div>`;
   }
+  const pvw = S.pv == 'l' ? 'l' : 'p';
+  const listHtml = tot > 0
+    ? [...rows].sort((a, b) => b.sec - a.sec).map(r => { const pc = r.sec / tot * 100; return `<div style="margin:8px 0"><div class="row" style="margin:0 0 3px"><i class="dt" style="background:${r.col}"></i><b class="gr">${e(r.name)}</b><span class="mt">${fH(r.sec)} · ${Math.round(pc)}%</span></div>${bar(pc, '', r.col)}</div>`; }).join('') + `<div class="mt" style="margin-top:8px;text-align:right">Total: ${fH(tot)}</div>`
+    : '<p class="mt" style="text-align:center">Registre sessões de estudo para exibir a distribuição.</p>';
   const qRows = S.subs.map(s => {
     const op = !!PD[s.id];
     let h = rw((op ? '▾ ' : '▸ ') + s.name, qs(s.id), `PD['${s.id}']=!PD['${s.id}'];render()`, false);
@@ -1252,7 +1267,7 @@ function P() {
   }).join('');
   return hd2('📊', 'Desempenho', 'Acompanhe sua evolução e onde focar mais energia.', `<span class="chip ac">${fH(sum(() => 1))}</span><span class="chip ok">✔ ${ok}</span><span class="chip bd2">✖ ${er}</span>`, ring(p, p + '%', 'de acerto', p < 60 ? 'var(--bad)' : p < 75 ? 'var(--wr)' : 'var(--ok)')) +
   `<div class="grid">${[['Hoje', x => x.date == t], ['Semana', x => x.date >= wk()], ['Mês', x => x.date.slice(0, 7) == m], ['Total', () => 1]].map(([n, f]) => `<div class="card"><div class="mt">${n}</div><div class="k">${fH(sum(f))}</div></div>`).join('')}</div>
-  <div class="card"><b>Distribuição de tempo por matéria</b>${pieHtml}</div>
+  <div class="card"><div class="row"><b class="gr">Distribuição de tempo por matéria</b><button class="b sm ${pvw == 'p' ? 'on' : ''}" onclick="setPv('p')">🥧 Pizza</button><button class="b sm ${pvw == 'l' ? 'on' : ''}" onclick="setPv('l')">☰ Lista</button></div>${pvw == 'l' ? listHtml : pieHtml}</div>
   <div class="card"><div class="row"><b class="gr">Questões por disciplina</b><span class="mt">Clique na matéria ou no tópico para mostrar/recolher</span></div><table><tr><th>Matéria / Tópico</th><th>✔</th><th>✖</th><th>Aproveit.</th></tr>${qRows}</table></div>` + simCard('sim') + simCard('red');
 }
 
@@ -1285,18 +1300,34 @@ function simCard(type) {
     const o = !!SOK[x.id], det = red ? `${x.lin ? x.lin + ' linhas' : ''}` : `✔${x.ok || 0} ✖${x.er || 0} ▢${x.bl || 0}`;
     return `<div style="border-top:1px solid var(--bd);padding:8px 0"><div class="row" style="margin:0"><div class="gr" style="cursor:pointer" onclick="SOK['${x.id}']=!SOK['${x.id}'];render()"><b>${o ? '▾' : '▸'} ${e(x.name)}</b> <span class="mt">· ${dfmt(x.date)}${x.banca ? ' · ' + e(x.banca) : ''}</span></div><span class="chip ac">${sNota(x)}</span><button class="b sm" onclick="openSim('${type}','${x.id}')">✎</button><button class="b x sm" onclick="askDelSim('${x.id}')">✕</button></div><div class="mt">${[det, x.min ? x.min + ' min' : ''].filter(Boolean).join(' · ')}</div>${o ? simDetail(x) : ''}</div>`;
   }).join('') || `<p class="mt">Nenhum${red ? 'a redação registrada' : ' simulado registrado'} ainda.</p>`;
+  let aggHtml = '';
+  if (!red) {
+    const agg = {}; L.forEach(x => Object.entries(simBy(x)).forEach(([k, a]) => { const t = agg[k] = agg[k] || [0, 0, 0]; t[0] += a[0]; t[1] += a[1]; t[2] += a[2]; }));
+    const ks = Object.keys(agg);
+    if (ks.length) {
+      const o = !!SOK.agg;
+      aggHtml = `<div style="border-top:1px solid var(--bd);padding:8px 0"><div class="row" style="margin:0;cursor:pointer" onclick="SOK.agg=!SOK.agg;render()"><b class="gr">${o ? '▾' : '▸'} Acertos por matéria (todos os simulados)</b></div>${o ? `<table style="margin-top:6px"><tr><th>Matéria</th><th>✔</th><th>✖</th><th>▢</th><th>Aprov.</th></tr>${ks.map(k => { const [c, er, b] = agg[k], t = c + er + b; return `<tr><td>${e(sub(k)?.name || '(removida)')}</td><td>${c}</td><td>${er}</td><td>${b}</td><td>${t ? Math.round(c / t * 100) : 0}%</td></tr>`; }).join('')}</table>` : ''}</div>`;
+    }
+  }
   const kv = (l, v, sb) => `<div class="sk"><small>${l}</small><b>${v}</b><em class="mt">${sb || ''}</em></div>`;
   return `<div class="card"><div class="row"><b class="gr">${ttl}</b><button class="b g sm" onclick="openSim('${type}')">+ Registrar</button></div>
   <div class="row"><span class="mt">Meta de nota</span><input type="number" step="any" min="0" value="${mt.v ?? ''}" placeholder="ex.: 80" style="width:84px" onchange="setMeta('${type}','v',this.value)"><span class="mt">de</span><input type="number" step="any" min="0" value="${mt.max ?? ''}" placeholder="máx." style="width:84px" onchange="setMeta('${type}','max',this.value)">${mp != null ? `<span class="mt">(${Math.round(mp)}%)</span>` : ''}</div>
-  <div class="grid">${kv('Última nota', lastTx, lastSub)}${kv('Melhor nota', best ? sNota(best) : '—', best ? e(best.name) : '')}${kv('Média', avg != null ? Math.round(avg) + '%' : '—', W.length ? 'em ' + W.length + ' nota(s)' : '')}${kv('Realizados', L.length, '')}</div>${chart}${rows}</div>`;
+  <div class="grid">${kv('Última nota', lastTx, lastSub)}${kv('Melhor nota', best ? sNota(best) : '—', best ? e(best.name) : '')}${kv('Média', avg != null ? Math.round(avg) + '%' : '—', W.length ? 'em ' + W.length + ' nota(s)' : '')}${kv('Realizados', L.length, '')}</div>${chart}${aggHtml}${rows}</div>`;
+}
+function simBy(x) {
+  const by = {};
+  if ((x.qs || []).length) x.qs.forEach(q => { const b = by[q.m] = by[q.m] || [0, 0, 0]; b[q.r == 'c' ? 0 : q.r == 'e' ? 1 : 2]++; });
+  else Object.entries(x.mat || {}).forEach(([k, a]) => { by[k] = a; });
+  return by;
 }
 function simDetail(x) {
   let h = '';
   const qq = x.qs || [];
-  if (qq.length) {
-    const by = {};
-    qq.forEach(q => { const b = by[q.m] = by[q.m] || [0, 0, 0]; b[q.r == 'c' ? 0 : q.r == 'e' ? 1 : 2]++; });
+  const by = simBy(x);
+  if (Object.keys(by).length) {
     h += `<table style="margin-top:6px"><tr><th>Matéria</th><th>✔</th><th>✖</th><th>▢</th><th>Aprov.</th></tr>${Object.entries(by).map(([m, [c, er, b]]) => `<tr><td>${e(sub(m)?.name || '(removida)')}</td><td>${c}</td><td>${er}</td><td>${b}</td><td>${Math.round(c / (c + er + b) * 100)}%</td></tr>`).join('')}</table>`;
+  }
+  if (qq.length) {
     h += `<div class="ql">${qq.map((q, i) => `<div style="padding:2px 0">${q.r == 'c' ? '✔' : q.r == 'e' ? '✖' : '▢'} <b>${i + 1}</b> · ${e(sub(q.m)?.name || '(removida)')}${q.o ? ' · <span class="mt">' + e(q.o) + '</span>' : ''}</div>`).join('')}</div>`;
   }
   if ((x.crit || []).length) h += `<div style="margin-top:6px">${x.crit.map(c => `<div class="mt">• ${e(c.n || 'Critério')}: <b style="color:var(--tx)">${c.v == null ? '—' : fmtN(c.v)}${c.max ? '/' + fmtN(c.max) : ''}</b></div>`).join('')}</div>`;
@@ -1305,7 +1336,7 @@ function simDetail(x) {
 }
 function openSim(type, id) {
   const r = id ? S.sim.find(x => x.id == id) : null, red = type == 'red';
-  SD = { type, id: r ? r.id : null, qs: r ? JSON.parse(JSON.stringify(r.qs || [])) : [], crit: r ? JSON.parse(JSON.stringify(r.crit || [])) : [] };
+  SD = { type, id: r ? r.id : null, qs: r ? JSON.parse(JSON.stringify(r.qs || [])) : [], crit: r ? JSON.parse(JSON.stringify(r.crit || [])) : [], mat: r && r.mat ? Object.fromEntries(Object.entries(r.mat).map(([k, a]) => [k, { ok: a[0], er: a[1], bl: a[2] }])) : {} };
   const v = (k, d = '') => r && r[k] != null ? e(r[k]) : d;
   mo(`<h3 style="margin:0">${r ? 'Editar' : 'Registrar'} ${red ? 'redação' : 'simulado'}</h3>
   <label>${red ? 'Tema / título' : 'Nome do simulado'}</label><input id="s_n" value="${v('name')}" placeholder="${red ? 'Ex.: Redação 03 — Segurança viária' : 'Ex.: Simulado 05 — Cebraspe'}">
@@ -1313,20 +1344,39 @@ function openSim(type, id) {
   <div class="row"><div class="gr"><label>Nota obtida</label><input id="s_nota" type="number" step="any" min="0" value="${v('nota')}"></div><div class="gr"><label>Nota máxima</label><input id="s_max" type="number" step="any" min="0" value="${v('max')}"></div></div>
   <label>Banca / origem (opcional)</label><input id="s_b" value="${v('banca')}">
   ${red ? `<div class="row"><div class="gr"><label>Nº de linhas</label><input id="s_lin" type="number" min="0" value="${v('lin')}"></div></div><label>Critérios avaliados (opcional — se a nota ficar vazia, uso a soma)</label><div id="s_cl"></div><div class="row"><button class="b sm" onclick="scAdd()">+ Critério</button></div>`
-  : `<div class="row"><div class="gr"><label>Certas</label><input id="s_ok" type="number" min="0" value="${v('ok', 0)}"></div><div class="gr"><label>Erradas</label><input id="s_er" type="number" min="0" value="${v('er', 0)}"></div><div class="gr"><label>Em branco</label><input id="s_bl" type="number" min="0" value="${v('bl', 0)}"></div></div><label>Detalhe de cada questão (opcional)</label><div id="s_qsum" class="mt"></div><div id="s_ql"></div><div class="row"><button class="b sm" onclick="sqAdd(1)">+ Questão</button><button class="b sm" onclick="sqAdd(10)">+ 10 questões</button></div>`}
+  : `<div class="row"><div class="gr"><label>Certas</label><input id="s_ok" type="number" min="0" value="${v('ok', 0)}"></div><div class="gr"><label>Erradas</label><input id="s_er" type="number" min="0" value="${v('er', 0)}"></div><div class="gr"><label>Em branco</label><input id="s_bl" type="number" min="0" value="${v('bl', 0)}"></div></div><div id="s_qsum" class="mt" style="margin-top:6px"></div><label>Acertos por matéria (opcional)</label><div id="s_ml"></div><label>Detalhe de cada questão (opcional)</label><div id="s_ql"></div><div class="row"><button class="b sm" onclick="sqAdd(1)">+ Questão</button><button class="b sm" onclick="sqAdd(10)">+ 10 questões</button></div>`}
   <label>Observações</label><textarea id="s_o" style="width:100%;height:64px" placeholder="Pontos a melhorar, impressões...">${r ? e(r.obs || '') : ''}</textarea>
   <div class="row"><button class="b g" onclick="svSim()">Salvar</button><button class="b" onclick="cl()">Cancelar</button></div>`);
   red ? scRender() : sqRender();
 }
 function sqRender() {
   const box = $('#s_ql'); if (!box) return;
-  box.innerHTML = SD.qs.map((q, i) => `<div class="sq"><span class="mt">${i + 1}</span><select onchange="SD.qs[${i}].m=this.value">${sOpts(q.m)}</select><select onchange="SD.qs[${i}].r=this.value;sqSum()"><option value="c" ${q.r == 'c' ? 'selected' : ''}>✔ Certa</option><option value="e" ${q.r == 'e' ? 'selected' : ''}>✖ Errada</option><option value="b" ${q.r == 'b' ? 'selected' : ''}>▢ Em branco</option></select><button class="b x sm" onclick="SD.qs.splice(${i},1);sqRender()">✕</button><input class="o" value="${e(q.o || '')}" placeholder="Tópico / motivo do erro" oninput="SD.qs[${i}].o=this.value"></div>`).join('');
+  box.innerHTML = SD.qs.map((q, i) => `<div class="sq"><span class="mt">${i + 1}</span><select onchange="SD.qs[${i}].m=this.value;sqSum()">${sOpts(q.m)}</select><select onchange="SD.qs[${i}].r=this.value;sqSum()"><option value="c" ${q.r == 'c' ? 'selected' : ''}>✔ Certa</option><option value="e" ${q.r == 'e' ? 'selected' : ''}>✖ Errada</option><option value="b" ${q.r == 'b' ? 'selected' : ''}>▢ Em branco</option></select><button class="b x sm" onclick="SD.qs.splice(${i},1);sqRender()">✕</button><input class="o" value="${e(q.o || '')}" placeholder="Tópico / motivo do erro" oninput="SD.qs[${i}].o=this.value"></div>`).join('');
+  smRender();
   sqSum();
 }
+function matCalc() {
+  const by = {};
+  if (SD.qs.length) { SD.qs.forEach(q => { const b = by[q.m] = by[q.m] || [0, 0, 0]; b[q.r == 'c' ? 0 : q.r == 'e' ? 1 : 2]++; }); return { by, src: 'q' }; }
+  S.subs.forEach(s => { const m = SD.mat[s.id]; if (m && (+m.ok || +m.er || +m.bl)) by[s.id] = [+m.ok || 0, +m.er || 0, +m.bl || 0]; });
+  return { by, src: Object.keys(by).length ? 'm' : '' };
+}
+function smRender() {
+  const box = $('#s_ml'); if (!box) return;
+  const { by, src } = matCalc();
+  box.innerHTML = S.subs.length ? `<div class="sm4 mt" style="font-size:11.5px"><span>Matéria</span><span>✔ certas</span><span>✖ erradas</span><span>▢ branco</span></div>` + S.subs.map(s => {
+    const m = SD.mat[s.id], v = src == 'q' ? (by[s.id] || [0, 0, 0]) : (m ? [m.ok, m.er, m.bl] : ['', '', '']);
+    return `<div class="sm4"><span title="${e(s.name)}"><i class="dt" style="background:${sc(s.id)}"></i>${e(s.name)}</span>${['ok', 'er', 'bl'].map((k, j) => `<input type="number" min="0" id="m_${s.id}_${j}" value="${v[j] ?? ''}" placeholder="0" ${src == 'q' ? 'readonly' : ''} oninput="smSet('${s.id}','${k}',this.value)">`).join('')}</div>`;
+  }).join('') : '<p class="mt">Cadastre matérias no edital.</p>';
+}
+function smSet(sid, k, v) { (SD.mat[sid] = SD.mat[sid] || {})[k] = v === '' ? null : +v; sqSum(); }
 function sqSum() {
-  const n = SD.qs.length, c = SD.qs.filter(q => q.r == 'c').length, er = SD.qs.filter(q => q.r == 'e').length, b = n - c - er;
-  const sm = $('#s_qsum'); if (sm) sm.textContent = n ? `${n} questões · ✔ ${c} · ✖ ${er} · ▢ ${b} (os totais abaixo seguem a lista)` : '';
-  ['ok', 'er', 'bl'].forEach((k, i) => { const inp = $('#s_' + k); if (!inp) return; if (n) { inp.value = [c, er, b][i]; inp.readOnly = true; } else inp.readOnly = false; });
+  const { by, src } = matCalc();
+  let c = 0, er = 0, b = 0; Object.values(by).forEach(a => { c += a[0]; er += a[1]; b += a[2]; });
+  const sm = $('#s_qsum');
+  if (sm) sm.textContent = src == 'q' ? `${SD.qs.length} questões · ✔ ${c} · ✖ ${er} · ▢ ${b} (matérias e totais seguem a lista de questões)` : src == 'm' ? `Somando as matérias: ✔ ${c} · ✖ ${er} · ▢ ${b} (os totais seguem as matérias)` : '';
+  ['ok', 'er', 'bl'].forEach((k, i) => { const inp = $('#s_' + k); if (!inp) return; if (src) { inp.value = [c, er, b][i]; inp.readOnly = true; } else inp.readOnly = false; });
+  if (src == 'q') S.subs.forEach(s => [0, 1, 2].forEach(j => { const inp = $(`#m_${s.id}_${j}`); if (inp) inp.value = (by[s.id] || [0, 0, 0])[j]; }));
 }
 function sqAdd(n) {
   const m = SD.qs.length ? SD.qs[SD.qs.length - 1].m : S.subs[0]?.id;
@@ -1335,7 +1385,7 @@ function sqAdd(n) {
 }
 function scRender() {
   const box = $('#s_cl'); if (!box) return;
-  box.innerHTML = SD.crit.map((c, i) => `<div class="cr"><input value="${e(c.n || '')}" placeholder="Ex.: Domínio da norma culta" oninput="SD.crit[${i}].n=this.value"><input type="number" step="any" min="0" value="${c.v ?? ''}" placeholder="nota" oninput="SD.crit[${i}].v=this.value===''?null:+this.value"><input type="number" step="any" min="0" value="${c.max ?? ''}" placeholder="máx." oninput="SD.crit[${i}].max=this.value===''?null:+this.value"><button class="b x sm" onclick="SD.crit.splice(${i},1);scRender()">✕</button></div>`).join('');
+  box.innerHTML = SD.crit.map((c, i) => `<div class="crt"><input value="${e(c.n || '')}" placeholder="Ex.: Domínio da norma culta" oninput="SD.crit[${i}].n=this.value"><input type="number" step="any" min="0" value="${c.v ?? ''}" placeholder="nota" oninput="SD.crit[${i}].v=this.value===''?null:+this.value"><input type="number" step="any" min="0" value="${c.max ?? ''}" placeholder="máx." oninput="SD.crit[${i}].max=this.value===''?null:+this.value"><button class="b x sm" onclick="SD.crit.splice(${i},1);scRender()">✕</button></div>`).join('');
 }
 const scAdd = () => { SD.crit.push({ n: '', v: null, max: null }); scRender(); };
 function svSim() {
@@ -1347,14 +1397,14 @@ function svSim() {
     if (nota == null) nota = crit.reduce((a, c) => a + (+c.v || 0), 0);
     if (max == null) { const m = crit.reduce((a, c) => a + (+c.max || 0), 0); max = m || null; }
   }
-  let ok = num('#s_ok') || 0, er = num('#s_er') || 0, bl = num('#s_bl') || 0;
-  if (!red && SD.qs.length) { ok = SD.qs.filter(q => q.r == 'c').length; er = SD.qs.filter(q => q.r == 'e').length; bl = SD.qs.length - ok - er; }
+  let ok = num('#s_ok') || 0, er = num('#s_er') || 0, bl = num('#s_bl') || 0, mat = {};
+  if (!red) { const mc = matCalc(); if (mc.src) { ok = er = bl = 0; Object.values(mc.by).forEach(a => { ok += a[0]; er += a[1]; bl += a[2]; }); if (mc.src == 'm') mat = mc.by; } }
   const dt = $('#s_d').value || today();
   const rec = {
     id: old ? old.id : U(), type, date: dt, ts: old ? old.ts : Date.now(),
     name: $('#s_n').value.trim() || ((red ? 'Redação ' : 'Simulado ') + (S.sim.filter(x => x.type == type).length + (old ? 0 : 1))),
     banca: $('#s_b').value.trim(), min: num('#s_t'), nota, max, obs: $('#s_o').value.trim(),
-    ok: red ? 0 : ok, er: red ? 0 : er, bl: red ? 0 : bl, qs: red ? [] : SD.qs.slice(), crit: red ? crit : [], lin: red ? num('#s_lin') : null
+    ok: red ? 0 : ok, er: red ? 0 : er, bl: red ? 0 : bl, mat: red ? {} : mat, qs: red ? [] : SD.qs.slice(), crit: red ? crit : [], lin: red ? num('#s_lin') : null
   };
   if (old) S.sim[S.sim.indexOf(old)] = rec; else S.sim.push(rec);
   save(); cl(); render(); toast(red ? 'Redação registrada' : 'Simulado registrado');
@@ -1383,12 +1433,14 @@ function H() {
 }
 
 /* ===== MAIS / BACKUP ===== */
+const setNav = v => { S.nav = v; if (v == 'left') document.documentElement.dataset.nav = 'left'; else delete document.documentElement.dataset.nav; save(); render(); };
 const setAccent = a => { S.acc = a; if (a === 'orig') delete document.documentElement.dataset.accent; else document.documentElement.dataset.accent = a; save(); render(); };
 function M() {
   const curA = S.acc || 'orig';
   const accs = [['orig', 'Original', '#c9a227'], ['green', 'Verde', '#2ecc71'], ['red', 'Vermelho', '#e74c3c'], ['blue', 'Azul', '#3b82f6'], ['purple', 'Roxo', '#a855f7'], ['orange', 'Laranja', '#f59e0b']];
   return hd2('🧰', 'Ferramentas', 'Backup dos dados e configurações.', '') +
   `<div class="card"><div class="mt">COR DA PLATAFORMA</div><div class="row" style="margin-top:8px">${accs.map(([k, n, c]) => `<button class="acc-btn ${curA == k ? 'on' : ''}" onclick="setAccent('${k}')"><span class="acc-dot" style="background:${c}"></span>${n}</button>`).join('')}</div></div>
+  <div class="card"><div class="mt">POSIÇÃO DAS GUIAS</div><div class="row" style="margin-top:8px"><button class="acc-btn ${S.nav != 'left' ? 'on' : ''}" onclick="setNav('top')">⬆ Parte superior</button><button class="acc-btn ${S.nav == 'left' ? 'on' : ''}" onclick="setNav('left')">◀ Lateral esquerda</button></div><p class="mt" style="margin:8px 0 0">Em telas estreitas (celular) as guias ficam sempre na parte superior.</p></div>
   <div class="card"><div class="mt">BACKUP E RESTAURAÇÃO</div><p class="mt">Os dados ficam salvos localmente e no Firebase (quando você está logado).</p><button class="b g" onclick="bkp()">Backup / Restaurar</button></div>
   <div class="card"><div class="mt">IMPORTAR EDITAL</div><p class="mt">Importe matérias, tópicos e subtópicos de uma vez. Baixe o modelo, peça para uma IA converter o seu edital naquele formato e importe o resultado.</p><div class="row"><button class="b g" onclick="impEdital()">⬆ Importar edital</button><button class="b" onclick="dlFile('modelo-edital-prf.txt', MODEL_TXT)">⬇ Modelo (.txt)</button><button class="b" onclick="dlFile('modelo-edital-prf.json', MODEL_JSON, 'application/json')">⬇ Modelo (.json)</button></div></div>
   <div class="card"><div class="mt">POMODORO</div><div class="row"><span>Foco de</span><input type="number" min="0" value="${S.pomo || 0}" style="width:76px" onchange="S.pomo=+this.value||0;save()"><span class="mt">min (0 = desligado).</span></div></div>`;
@@ -1522,6 +1574,7 @@ function impGo() {
 /* ===== INICIALIZAÇÃO ===== */
 if (S.th) document.documentElement.dataset.theme = S.th;
 if (S.acc && S.acc !== 'orig') document.documentElement.dataset.accent = S.acc;
+if (S.nav === 'left') document.documentElement.dataset.nav = 'left';
 if (!['v', 'c', 'e', 'r', 'p', 'h', 'm'].includes(S.tab)) S.tab = 'v';
 render(); ui(); sst('off');
 </script>
