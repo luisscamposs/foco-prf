@@ -844,10 +844,10 @@ const fT = ms => { const s = Math.floor(ms / 1000); return pad(Math.floor(s / 36
 const bar = (p, c = '', k = '') => `<span class="bar"><i class="${c}" style="width:${Math.min(100, p)}%;${k ? 'background:' + k : ''}"></i></span>`;
 const el = () => S.t ? S.t.acc + (S.t.run ? Date.now() - S.t.st : 0) : 0;
 const cs = a => {
-  if (typeof a == 'string') return sum(x => x.sid == a && x.ts >= S.from);
+  if (typeof a == 'string') return sum(x => x.sid == a && x.ts >= S.from && !x.rv);
   const bl = S.cyc.filter(x => x.sid == a.sid); if (!bl.length) return 0;
   const al = bl.map(() => 0); let j = 0;
-  S.ses.filter(x => x.sid == a.sid && x.ts >= S.from && x.sec > 0).sort((p, q) => p.ts - q.ts).forEach(x => {
+  S.ses.filter(x => x.sid == a.sid && x.ts >= S.from && x.sec > 0 && !x.rv).sort((p, q) => p.ts - q.ts).forEach(x => {
     const cap = bl[j].min * 60, lst = j == bl.length - 1;
     al[j] += x.sec;
     if (!lst && al[j] >= cap) j++;
@@ -939,13 +939,14 @@ function openFin(o) {
     <div class="row"><div class="gr"><label>Questões certas</label><input id="f_ok" type="number" min="0" value="0"></div><div class="gr"><label>Erradas</label><input id="f_er" type="number" min="0" value="0"></div></div>
     <label>Dificuldade</label><div class="row">${[['v', 'Muito fácil'], ['f', 'Fácil'], ['m', 'Médio'], ['d', 'Difícil']].map(([k, n]) => `<button class="b ${k == 'm' ? 'on' : ''}" onclick="DF='${k}';this.parentNode.querySelectorAll('button:not(.fcbtn)').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${n}</button>`).join('')}<button class="b fcbtn" onclick="FCD=!FCD;this.classList.toggle('on')">Flashcard</button></div>
     <label>Observações</label><textarea id="f_o" style="width:100%;height:70px" placeholder="Anotações da sessão..."></textarea>
+    <div class="row"><label style="margin:0"><input type="checkbox" id="f_rv" style="width:auto" ${o.RV ? 'checked' : ''}> Esta sessão é uma revisão (não conta no ciclo)</label></div>
     <div class="row"><label style="margin:0"><input type="checkbox" id="f_r" style="width:auto" checked> Agendar revisões automáticas</label></div>
     <div class="row"><button class="b g" onclick="svF()">Registrar sessão</button><button class="b" onclick="cl()">${FT ? 'Voltar' : 'Cancelar'}</button></div>`);
 }
 function svF() {
   const sid = $('#f_s').value; if (!sid) return toast('Escolha a matéria');
   const tid = $('#f_t').value || null, dt = $('#f_d').value || today();
-  S.ses.push({ id: U(), sid, tid, date: dt, ts: dt == today() ? Date.now() : new Date(dt + 'T12:00:00').getTime(), sec: (+$('#f_m').value || 0) * 60, ok: +$('#f_ok').value || 0, er: +$('#f_er').value || 0, df: DF, fc: FCD, obs: ($('#f_o').value || '').trim() });
+  S.ses.push({ id: U(), sid, tid, date: dt, ts: dt == today() ? Date.now() : new Date(dt + 'T12:00:00').getTime(), sec: (+$('#f_m').value || 0) * 60, ok: +$('#f_ok').value || 0, er: +$('#f_er').value || 0, df: DF, fc: FCD, obs: ($('#f_o').value || '').trim(), rv: $('#f_rv') && $('#f_rv').checked ? 1 : 0 });
   if (tid) { const q = tpc(sid, tid); if (q) { q.done = true; q.th = true; if ((+$('#f_ok').value || 0) + (+$('#f_er').value || 0) > 0) q.qs = true; } }
   if ($('#f_r').checked) schedRev(sid, tid, dt);
   if (!S.cyc.find(c => c.sid == sid)) S.cyc.push({ sid, min: 90 });
@@ -1487,9 +1488,9 @@ function H() {
   const dSec = daySes.reduce((a, x) => a + x.sec, 0), dOk = daySes.reduce((a, x) => a + x.ok, 0), dEr = daySes.reduce((a, x) => a + x.er, 0);
   return hd2('🕘', 'Histórico', 'Registro completo das suas sessões de estudo.', `<span class="chip ac">${S.ses.filter(x => x.date == today()).length} hoje</span><span class="chip">${fH(sum(() => 1))} no total</span>`, `<div class="cd"><b>${S.ses.length}</b><span class="mt">${S.ses.length == 1 ? 'sessão feita' : 'sessões feitas'}</span></div>`) +
   `<div class="card"><div class="row"><button class="b sm" onclick="hcm(-1)">◀</button><b class="gr" style="text-align:center">${new Date(y, m, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</b><button class="b sm" onclick="hcm(1)">▶</button></div><div class="cal">${c}</div></div>
-  <div class="card"><div class="row"><b class="gr">${new Date(S.hday + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="chip ac">${fH(dSec)}</span><span class="chip ok">✔ ${dOk}</span><span class="chip bd2">✖ ${dEr}</span></div>${daySes.length ? daySes.map(x => `<div class="mt" style="padding:4px 0;border-top:1px solid var(--bd)"><i class="dt" style="background:${sc(x.sid)}"></i><b style="color:var(--tx)">${e(sub(x.sid)?.name || '(removida)')}</b> · ${e(tpcLabel(x.sid, x.tid))} · ${x.q ? 'só questões' : fH(x.sec)} · ✔${x.ok} ✖${x.er}${x.obs ? ' · ' + e(x.obs) : ''}</div>`).join('') : emp('📭', 'Sem estudo neste dia', 'Escolha outro dia no calendário ou registre uma sessão.')}</div>` +
+  <div class="card"><div class="row"><b class="gr">${new Date(S.hday + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="chip ac">${fH(dSec)}</span><span class="chip ok">✔ ${dOk}</span><span class="chip bd2">✖ ${dEr}</span></div>${daySes.length ? daySes.map(x => `<div class="mt" style="padding:4px 0;border-top:1px solid var(--bd)"><button class="b sm" style="float:right;margin-left:8px" onclick="editSes('${x.id}')" title="Editar sessão">✎</button><i class="dt" style="background:${sc(x.sid)}"></i><b style="color:var(--tx)">${sn(x)}</b> · ${e(tpcLabel(x.sid, x.tid))} · ${x.q ? 'só questões' : fH(x.sec)} · ✔${x.ok} ✖${x.er}${x.obs ? ' · ' + e(x.obs) : ''}</div>`).join('') : emp('📭', 'Sem estudo neste dia', 'Escolha outro dia no calendário ou registre uma sessão.')}</div>` +
   `<div class="row"><button class="b g" onclick="openFin({sid:S.subs[0]?.id,min:60})">+ Adicionar sessão</button></div>` +
-  histFilter() + (hFiltered().sort((a, b) => b.ts - a.ts).map(x => `<div class="card" style="border-left:3px solid ${sc(x.sid)}"><div class="row"><b class="gr">${e(sub(x.sid)?.name || '(removida)')}</b><span class="mt">${x.date.split('-').reverse().join('/')}</span><button class="b x sm" onclick="cf('Remover esta sessão?','S.ses=S.ses.filter(y=>y.id!=\\'${x.id}\\');save();render()')">✕</button></div><div class="mt">${e(tpcLabel(x.sid, x.tid))} · ${x.q ? 'só questões' : fH(x.sec)} · ✔${x.ok} ✖${x.er}${x.df && DL[x.df] ? ' · ' + DL[x.df] : ''}${x.fc ? ' · Flashcard' : ''}</div>${x.obs ? `<div style="margin-top:6px;white-space:pre-wrap">${e(x.obs)}</div>` : ''}</div>`).join('') || `<div class="card">${S.ses.length ? emp('🔍', 'Nada encontrado', 'Nenhuma sessão combina com esses filtros.') : emp('🕘', 'Nenhuma sessão ainda', 'Suas sessões de estudo aparecem aqui assim que você registrar a primeira.')}</div>`);
+  histFilter() + (hFiltered().sort((a, b) => b.ts - a.ts).map(x => `<div class="card" style="border-left:3px solid ${sc(x.sid)}"><div class="row"><b class="gr">${sn(x)}</b><span class="mt">${x.date.split('-').reverse().join('/')}</span><button class="b sm" onclick="editSes('${x.id}')" title="Editar sessão">✎</button><button class="b x sm" onclick="cf('Remover esta sessão?','S.ses=S.ses.filter(y=>y.id!=\\'${x.id}\\');save();render()')">✕</button></div><div class="mt">${e(tpcLabel(x.sid, x.tid))} · ${x.q ? 'só questões' : fH(x.sec)} · ✔${x.ok} ✖${x.er}${x.df && DL[x.df] ? ' · ' + DL[x.df] : ''}${x.fc ? ' · Flashcard' : ''}</div>${x.obs ? `<div style="margin-top:6px;white-space:pre-wrap">${e(x.obs)}</div>` : ''}</div>`).join('') || `<div class="card">${S.ses.length ? emp('🔍', 'Nada encontrado', 'Nenhuma sessão combina com esses filtros.') : emp('🕘', 'Nenhuma sessão ainda', 'Suas sessões de estudo aparecem aqui assim que você registrar a primeira.')}</div>`);
 }
 
 /* ===== MAIS / BACKUP ===== */
@@ -1517,6 +1518,33 @@ function rst() {
 }
 
 /* ===== EXTRAS: busca, constância, pontos fracos, comparação e relatório ===== */
+const sn = x => e(sub(x.sid)?.name || '(removida)') + (x.rv ? ' - <span style="color:var(--ac)">REVISÃO</span>' : '');
+let EID = null;
+function editSes(id) {
+  const x = S.ses.find(y => y.id == id); if (!x) return;
+  EID = id; DF = x.df || 'm'; FCD = !!x.fc;
+  mo(`<h3 style="margin:0">Editar sessão</h3>
+    <label>Matéria</label><select id="e_s" onchange="rt('e_s','e_t')">${sOpts(x.sid)}</select>
+    <label>Tópico / Subtópico</label><select id="e_t">${tOpts(x.sid, x.tid)}</select>
+    <div class="row"><div class="gr"><label>Data</label><input id="e_d" type="date" value="${x.date}"></div>${x.q ? '' : `<div class="gr"><label>Tempo (min)</label><input id="e_m" type="number" min="0" value="${Math.round(x.sec / 60)}"></div>`}</div>
+    <div class="row"><div class="gr"><label>Questões certas</label><input id="e_ok" type="number" min="0" value="${x.ok || 0}"></div><div class="gr"><label>Erradas</label><input id="e_er" type="number" min="0" value="${x.er || 0}"></div></div>
+    ${x.q ? '' : `<label>Dificuldade</label><div class="row">${[['v', 'Muito fácil'], ['f', 'Fácil'], ['m', 'Médio'], ['d', 'Difícil']].map(([k, n]) => `<button class="b ${k == DF ? 'on' : ''}" onclick="DF='${k}';this.parentNode.querySelectorAll('button:not(.fcbtn)').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${n}</button>`).join('')}<button class="b fcbtn ${FCD ? 'on' : ''}" onclick="FCD=!FCD;this.classList.toggle('on')">Flashcard</button></div>`}
+    <div class="row"><label style="margin:0"><input type="checkbox" id="e_rv" style="width:auto" ${x.rv ? 'checked' : ''}> Esta sessão é uma revisão (não conta no ciclo)</label></div>
+    <label>Observações</label><textarea id="e_o" style="width:100%;height:70px" placeholder="Anotações da sessão...">${e(x.obs || '')}</textarea>
+    <div class="row"><button class="b g" onclick="svE()">Salvar alterações</button><button class="b" onclick="cl()">Cancelar</button></div>`);
+}
+function svE() {
+  const x = S.ses.find(y => y.id == EID); if (!x) return cl();
+  const sid = $('#e_s').value; if (!sid) return toast('Escolha a matéria');
+  const tid = $('#e_t').value || null, dt = $('#e_d').value || x.date, ok = +$('#e_ok').value || 0, er = +$('#e_er').value || 0;
+  const chg = sid != x.sid || tid != (x.tid || null);
+  if (dt != x.date) { x.date = dt; x.ts = dt == today() ? Date.now() : new Date(dt + 'T12:00:00').getTime(); }
+  x.sid = sid; x.tid = tid; x.ok = ok; x.er = er; x.obs = ($('#e_o').value || '').trim(); x.rv = $('#e_rv').checked ? 1 : 0;
+  if (!x.q) { x.sec = (+$('#e_m').value || 0) * 60; x.df = DF; x.fc = FCD; }
+  if (chg && tid) { const q = tpc(sid, tid); if (q) { if (!x.q) { q.done = true; q.th = true; } if (ok + er > 0) q.qs = true; } }
+  if (!S.cyc.find(c => c.sid == sid)) S.cyc.push({ sid, min: 90 });
+  save(); cl(); ui(); render(); toast('Sessão atualizada');
+}
 let NDX = false, ND = null;
 function ndp(ev, k) {
   if (ev.button > 0) return;
@@ -1664,7 +1692,7 @@ function rpDraw() {
   <h3>Simulados e redações</h3>${sm.length ? tb(['Data', 'Tipo', 'Nome', 'Nota', '✔ ✖ ▢'], sm.map(x => `<tr><td>${dfmt(x.date)}</td><td>${x.type == 'red' ? 'Redação' : 'Simulado'}</td><td>${e(x.name)}</td><td>${sNota(x)}</td><td>${x.type == 'red' ? '—' : `${x.ok || 0} ${x.er || 0} ${x.bl || 0}`}</td></tr>`).join('')) : '<p class="rp-sub">Nenhum registro neste período.</p>'}
   <h3>Revisões</h3><p>${rvD} concluída(s) · ${rv.length - rvD} pendente(s)${rvL ? ` · <b>${rvL} atrasada(s)</b>` : ''} no período.</p>
   <h3>Pontos a reforçar</h3>${wl.length || wm.length ? tb(['Item', 'Aproveitamento'], wl.map(x => `<tr><td>${e(x.label)}</td><td>${x.pct}% (✔${x.ok} ✖${x.er})</td></tr>`).join('') + wm.map(x => `<tr><td>${e(sub(x.sid).name)} <span class="rp-sub">(simulados)</span></td><td>${x.pct}% (✔${x.ok} ✖${x.er} ▢${x.bl})</td></tr>`).join('')) : '<p class="rp-sub">Nenhum ponto fraco identificado (mín. 5 questões por item).</p>'}
-  <h3>Sessões do período</h3>${lim.length ? tb(['Data', 'Matéria', 'Tópico', 'Tempo', '✔', '✖'], lim.map(x => `<tr><td>${dfmt(x.date)}</td><td>${e(sub(x.sid)?.name || '(removida)')}</td><td>${e(tpcLabel(x.sid, x.tid))}</td><td>${x.q ? 'questões' : fH(x.sec)}</td><td>${x.ok}</td><td>${x.er}</td></tr>`).join('')) + (ses.length > lim.length ? `<p class="rp-sub">Mostrando as ${lim.length} mais recentes de ${ses.length}.</p>` : '') : '<p class="rp-sub">Sem sessões neste período.</p>'}</div>`;
+  <h3>Sessões do período</h3>${lim.length ? tb(['Data', 'Matéria', 'Tópico', 'Tempo', '✔', '✖'], lim.map(x => `<tr><td>${dfmt(x.date)}</td><td>${e(sub(x.sid)?.name || '(removida)')}${x.rv ? ' - REVISÃO' : ''}</td><td>${e(tpcLabel(x.sid, x.tid))}</td><td>${x.q ? 'questões' : fH(x.sec)}</td><td>${x.ok}</td><td>${x.er}</td></tr>`).join('')) + (ses.length > lim.length ? `<p class="rp-sub">Mostrando as ${lim.length} mais recentes de ${ses.length}.</p>` : '') : '<p class="rp-sub">Sem sessões neste período.</p>'}</div>`;
 }
 
 /* ===== IMPORTAR EDITAL ===== */
