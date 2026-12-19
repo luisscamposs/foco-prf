@@ -364,8 +364,40 @@ li .chip { cursor: pointer; }
 .dts { display: block; line-height: 0; margin-top: 3px; }
 .dts .dt { width: 5px; height: 5px; margin: 0 1px; }
 
-/* Post-its por matéria */
-.note-groups { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+/* Post-its por matéria + editor com prévia real */
+.note-composer {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 12px;
+  margin-top: 10px;
+  align-items: start;
+}
+@media (max-width: 720px) { .note-composer { grid-template-columns: 1fr; } }
+.note-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 8px 8px 0 0;
+  border-bottom: 0;
+}
+.note-composer textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  border-radius: 0 0 8px 8px;
+}
+.note-preview-box {
+  background: var(--bg);
+  border: 1px dashed var(--bd-hi);
+  border-radius: 8px;
+  padding: 10px;
+}
+.note-preview-box .mt { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 11.5px; }
+.note-groups { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
 .note-group {
   background: var(--bg);
   border: 1px solid var(--bd);
@@ -420,6 +452,19 @@ li .chip { cursor: pointer; }
   white-space: pre-wrap;
   word-break: break-word;
   color: var(--tx);
+}
+.postit-body mark {
+  background: color-mix(in srgb, var(--nc, var(--ac)) 34%, transparent);
+  color: var(--tx);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+.postit-body code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 1px 4px;
+  border-radius: 3px;
 }
 
 /* Tables */
@@ -948,6 +993,7 @@ function render() {
   } catch (x) {
     $('#mn').innerHTML = `<div class="card"><b>Erro ao montar esta tela</b><p class="mt">${e(String((x && x.message) || x))}</p><div class="row"><button class="b" onclick="S.tab='v';save();render()">Ir para Visão Geral</button></div></div>`;
   }
+  if (S.tab === 'r') syncNotePreview();
   if (chg) cu();
 }
 
@@ -1302,8 +1348,48 @@ const dT = (s, t) => { sub(s).tp = sub(s).tp.filter(x => x.id != t); save(); ren
 const dSub = (s, t, st) => { const tp = sub(s).tp.find(x => x.id == t); if (tp) tp.sub = tp.sub.filter(x => x.id != st); save(); render(); };
 const dS = id => { S.subs = S.subs.filter(s => s.id != id); S.cyc = S.cyc.filter(c => c.sid != id); save(); render(); };
 
-/* ===== REVISÕES & POST-ITS POR MATÉRIA ===== */
+/* ===== REVISÕES & POST-ITS POR MATÉRIA (COM PRÉVIA E FORMATAÇÃO) ===== */
 let NOTE_FILTER = '';
+function formatNoteHtml(raw) {
+  let s = e(String(raw || ''));
+  s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/==([^=\n]+)==/g, '<mark>$1</mark>');
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+  return s;
+}
+function wrapNoteFmt(open, close) {
+  const ta = $('#n_t');
+  if (!ta) return;
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? ta.value.length;
+  const sel = ta.value.slice(start, end);
+  const sample = sel || 'texto';
+  const next = ta.value.slice(0, start) + open + sample + close + ta.value.slice(end);
+  if (next.length > 240) return toast('Limite de 240 caracteres atingido.');
+  ta.value = next;
+  ta.focus();
+  const cStart = start + open.length;
+  ta.setSelectionRange(cStart, cStart + sample.length);
+  syncNotePreview();
+}
+function syncNotePreview() {
+  const box = $('#n_pv');
+  const ta = $('#n_t');
+  const sel = $('#n_s');
+  const cnt = $('#n_cnt');
+  if (!box || !ta || !sel) return;
+  const sid = sel.value || S.subs[0]?.id;
+  const s = sub(sid);
+  const col = sid ? sc(sid) : 'var(--ac)';
+  const raw = ta.value;
+  box.style.setProperty('--nc', col);
+  const tag = box.querySelector('.postit-tag');
+  const body = box.querySelector('.postit-body');
+  if (tag) tag.textContent = s ? s.name : 'Matéria';
+  if (body) body.innerHTML = raw.trim() ? formatNoteHtml(raw) : '<span class="mt">Prévia do seu post-it em tempo real…</span>';
+  if (cnt) cnt.textContent = raw.length + '/240';
+}
 function addNote() {
   const sid = $('#n_s')?.value || S.subs[0]?.id;
   const txt = ($('#n_t')?.value || '').trim();
@@ -1318,6 +1404,7 @@ function delNote(id) {
 }
 function notesCard() {
   const notes = Array.isArray(S.notes) ? S.notes : [];
+  const defaultSid = NOTE_FILTER || S.subs[0]?.id;
   const orderedSubs = [...S.subs.filter(s => !NOTE_FILTER || s.id == NOTE_FILTER)];
   const groups = orderedSubs.map(s => {
     const list = notes.filter(n => n.sid == s.id);
@@ -1334,7 +1421,7 @@ function notesCard() {
           <span class="postit-tag" title="${e(s.name)}">${e(s.name)}</span>
           <button class="b x sm" style="margin-left:auto;padding:1px 5px" onclick="delNote('${n.id}')" title="Excluir post-it">✕</button>
         </div>
-        <div class="postit-body">${e(n.text)}</div>
+        <div class="postit-body">${formatNoteHtml(n.text)}</div>
       </div>`).join('')}</div>
     </div>`;
   }).filter(Boolean).join('');
@@ -1348,7 +1435,7 @@ function notesCard() {
           <span class="postit-tag">Sem matéria</span>
           <button class="b x sm" style="margin-left:auto;padding:1px 5px" onclick="delNote('${n.id}')" title="Excluir post-it">✕</button>
         </div>
-        <div class="postit-body">${e(n.text)}</div>
+        <div class="postit-body">${formatNoteHtml(n.text)}</div>
       </div>`).join('')}</div>
     </div>`
     : '';
@@ -1362,10 +1449,30 @@ function notesCard() {
         ${S.subs.map(s => `<option value="${s.id}" ${NOTE_FILTER == s.id ? 'selected' : ''}>${e(s.name)}</option>`).join('')}
       </select>
     </div>
-    <div class="row" style="margin-top:8px">
-      <select id="n_s" style="min-width:170px">${sOpts(NOTE_FILTER || S.subs[0]?.id)}</select>
-      <input id="n_t" class="gr" maxlength="180" placeholder="Dica rápida, macete ou pegadinha (até 180 caracteres)..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();addNote();}">
-      <button class="b g" onclick="addNote()">+ Post-it</button>
+    <div class="note-composer">
+      <div>
+        <div class="row" style="margin-top:0">
+          <select id="n_s" class="gr" onchange="syncNotePreview()">${sOpts(defaultSid)}</select>
+          <button class="b g" onclick="addNote()">+ Post-it</button>
+        </div>
+        <div class="note-toolbar">
+          <button type="button" class="b sm" onclick="wrapNoteFmt('**','**')" title="Negrito (**texto**)"><b>B</b></button>
+          <button type="button" class="b sm" onclick="wrapNoteFmt('*','*')" title="Itálico (*texto*)"><i>I</i></button>
+          <button type="button" class="b sm" onclick="wrapNoteFmt('==','==')" title="Marca-texto (==texto==)">🖍</button>
+          <button type="button" class="b sm" onclick="wrapNoteFmt('\`','\`')" title="Código / artigo (\`texto\`)">&lt;/&gt;</button>
+          <span class="mt" id="n_cnt" style="margin-left:auto">0/240</span>
+        </div>
+        <textarea id="n_t" maxlength="240" placeholder="Ex.: Art. 28 do CTB — atenção à **exceção** em *emergências*..." oninput="syncNotePreview()" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();addNote();}"></textarea>
+      </div>
+      <div class="note-preview-box">
+        <div class="mt"><span>PRÉVIA DO POST-IT</span><span>Ctrl+Enter salva</span></div>
+        <div id="n_pv" class="postit" style="--nc:${defaultSid ? sc(defaultSid) : 'var(--ac)'}">
+          <div class="postit-top">
+            <span class="postit-tag">${e(sub(defaultSid)?.name || 'Matéria')}</span>
+          </div>
+          <div class="postit-body"><span class="mt">Prévia do seu post-it em tempo real…</span></div>
+        </div>
+      </div>
     </div>
     <div class="note-groups">${groups + orphanHtml || emp('📌', 'Nenhum post-it ainda', 'Adicione macetes rápidos acima; eles ficam agrupados por matéria e com a cor de cada disciplina.')}</div>
   </div>`;
