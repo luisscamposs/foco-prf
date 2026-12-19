@@ -102,7 +102,7 @@ header h1 .badge {
   padding: 2px 6px;
   border-radius: 4px;
   background: var(--ac-soft);
-  border: 1px solid rgba(201, 162, 39, 0.45);
+  border: 1px solid color-mix(in srgb, var(--ac) 45%, transparent);
   color: var(--ac);
   letter-spacing: 0.08em;
 }
@@ -185,6 +185,12 @@ input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--ac);
 }
+input[type="color"].color-pick {
+  padding: 0;
+  width: 36px;
+  height: 30px;
+  cursor: pointer;
+}
 
 /* Progress Bars */
 .bar {
@@ -221,7 +227,7 @@ i.wr { background: var(--wr); }
   cursor: default;
 }
 .chip.ok { color: #5eb884; border-color: rgba(59, 130, 88, 0.45); background: var(--ok-soft); }
-.chip.ac { color: var(--ac); border-color: rgba(201, 162, 39, 0.45); background: var(--ac-soft); }
+.chip.ac { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 45%, transparent); background: var(--ac-soft); }
 .chip.cy { color: #8ab4d8; border-color: rgba(90, 127, 160, 0.45); background: var(--cy-soft); }
 .chip.bd2 { color: #d86e67; border-color: rgba(181, 69, 61, 0.45); background: var(--bad-soft); }
 :root[data-theme=light] .chip.ok { color: var(--ok); }
@@ -358,45 +364,13 @@ li .chip { cursor: pointer; }
 .dy.c2 { min-height: 54px; }
 .dy.td { border-color: var(--ac); }
 .dy.sel { background: var(--ac-soft); border-color: var(--ac); }
-.dy.has { background: rgba(201, 162, 39, 0.28); border-color: #c9a227; color: #f6d56f; font-weight: 700; }
-:root[data-theme=light] .dy.has { background: rgba(201, 162, 39, 0.24); color: #6e5200; }
+.dy.has { background: color-mix(in srgb, var(--ac) 26%, var(--bg)); border-color: var(--ac); color: var(--ac); font-weight: 700; }
+:root[data-theme=light] .dy.has { background: color-mix(in srgb, var(--ac) 20%, var(--bg)); color: var(--tx); }
 .dot { display: block; font-size: 10.5px; color: var(--ac); margin-top: 2px; }
 .dts { display: block; line-height: 0; margin-top: 3px; }
 .dts .dt { width: 5px; height: 5px; margin: 0 1px; }
 
-/* Post-its por matéria + editor com prévia real */
-.note-composer {
-  display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
-  gap: 12px;
-  margin-top: 10px;
-  align-items: start;
-}
-@media (max-width: 720px) { .note-composer { grid-template-columns: 1fr; } }
-.note-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
-  padding: 6px;
-  background: var(--bg);
-  border: 1px solid var(--bd);
-  border-radius: 8px 8px 0 0;
-  border-bottom: 0;
-}
-.note-composer textarea {
-  width: 100%;
-  min-height: 92px;
-  resize: vertical;
-  border-radius: 0 0 8px 8px;
-}
-.note-preview-box {
-  background: var(--bg);
-  border: 1px dashed var(--bd-hi);
-  border-radius: 8px;
-  padding: 10px;
-}
-.note-preview-box .mt { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 11.5px; }
+/* Post-its por matéria + edição direta na própria peça */
 .note-groups { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
 .note-group {
   background: var(--bg);
@@ -423,28 +397,141 @@ li .chip { cursor: pointer; }
   border: 1px solid color-mix(in srgb, var(--nc, var(--ac)) 45%, var(--bd));
   border-top: 3px solid var(--nc, var(--ac));
   border-radius: 8px;
-  padding: 9px 10px;
+  padding: 10px 11px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+}
+.postit-composer {
+  max-width: 560px;
+  margin: 10px auto 4px;
+  padding: 13px 14px;
+  gap: 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
 }
 .postit-top {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
+}
+.postit-sub-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
 }
 .postit-tag {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--nc, var(--ac));
-  background: color-mix(in srgb, var(--nc, var(--ac)) 16%, transparent);
-  padding: 1px 6px;
-  border-radius: 4px;
+  background: color-mix(in srgb, var(--nc, var(--ac)) 18%, transparent);
+  padding: 2px 8px;
+  border-radius: 5px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 100%;
+}
+.postit-sub-btn {
+  border: 1px solid color-mix(in srgb, var(--nc, var(--ac)) 45%, transparent);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 11px/1.3 'Inter', sans-serif;
+  transition: background .15s, border-color .15s;
+}
+.postit-sub-btn:hover {
+  background: color-mix(in srgb, var(--nc, var(--ac)) 28%, transparent);
+  border-color: var(--nc, var(--ac));
+}
+.postit-sub-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 5px);
+  min-width: 225px;
+  max-height: 240px;
+  overflow: auto;
+  background: var(--pn);
+  border: 1px solid var(--bd-hi);
+  border-radius: 8px;
+  padding: 4px;
+  z-index: 15;
+  display: none;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+.postit-sub-menu.open { display: block; }
+.postit-sub-opt {
+  width: 100%;
+  background: none;
+  border: 0;
+  color: var(--tx);
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 12px 'Inter', sans-serif;
+}
+.postit-sub-opt:hover, .postit-sub-opt.on {
+  background: color-mix(in srgb, var(--opt-c, var(--ac)) 18%, var(--p2));
+  color: var(--tx);
+}
+.postit-fmt-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.postit-fmt-btn {
+  background: color-mix(in srgb, var(--nc, var(--ac)) 10%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--nc, var(--ac)) 35%, var(--bd));
+  color: var(--tx);
+  border-radius: 5px;
+  padding: 2px 7px;
+  cursor: pointer;
+  font: 600 11.5px/1.25 'Inter', sans-serif;
+  transition: background .15s, border-color .15s;
+}
+.postit-fmt-btn:hover {
+  border-color: var(--nc, var(--ac));
+  background: color-mix(in srgb, var(--nc, var(--ac)) 24%, var(--p2));
+}
+.postit-editor {
+  min-height: 112px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--nc, var(--ac)) 45%, var(--bd-hi));
+  color: var(--tx);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  outline: none;
+}
+.postit-editor:focus {
+  border-style: solid;
+  border-color: var(--nc, var(--ac));
+}
+.postit-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--mt);
+  pointer-events: none;
+}
+.postit-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 .postit-body {
   font-size: 12.5px;
@@ -453,13 +540,13 @@ li .chip { cursor: pointer; }
   word-break: break-word;
   color: var(--tx);
 }
-.postit-body mark {
+.postit-body mark, .postit-editor mark {
   background: color-mix(in srgb, var(--nc, var(--ac)) 34%, transparent);
   color: var(--tx);
   padding: 0 3px;
   border-radius: 3px;
 }
-.postit-body code {
+.postit-body code, .postit-editor code {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11.5px;
   background: rgba(0, 0, 0, 0.25);
@@ -609,7 +696,7 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
 /* Orbit View */
 .orb {
   position: relative; width: min(100%, 620px); aspect-ratio: 1; margin: 8px auto 14px;
-  background: radial-gradient(circle, rgba(201, 162, 39, 0.06) 0, transparent 58%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--ac) 6%, transparent) 0, transparent 58%);
 }
 .orb:before { content: ''; position: absolute; inset: 8%; border: 1px dashed var(--bd-hi); border-radius: 50%; }
 .orb:after { content: ''; position: absolute; inset: 21%; border: 1px solid var(--bd); border-radius: 50%; }
@@ -841,6 +928,7 @@ window.__cloudPull = async function() {
       S = rem;
       if (keepTab) S.tab = keepTab;
       normalizeState();
+      applyAppearance();
       try { localStorage.setItem('prf1', JSON.stringify(S)); } catch (x) {}
       render(); ui();
       toast('Dados sincronizados da nuvem');
@@ -993,7 +1081,7 @@ function render() {
   } catch (x) {
     $('#mn').innerHTML = `<div class="card"><b>Erro ao montar esta tela</b><p class="mt">${e(String((x && x.message) || x))}</p><div class="row"><button class="b" onclick="S.tab='v';save();render()">Ir para Visão Geral</button></div></div>`;
   }
-  if (S.tab === 'r') syncNotePreview();
+  if (S.tab === 'r') syncNoteDraftUI();
   if (chg) cu();
 }
 
@@ -1171,6 +1259,36 @@ function tgTheme() {
   d.dataset.theme = S.th = c == 'dark' ? 'light' : 'dark';
   save();
 }
+function hexToRgb(hex) {
+  const m = String(hex || '').trim().match(/^#?([0-9a-f]{6})$/i);
+  if (!m) return null;
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function currentThemeColor() {
+  if (S.acc && /^#[0-9a-f]{6}$/i.test(S.acc)) return S.acc.toLowerCase();
+  const presets = { orig: '#c9a227', green: '#2ecc71', red: '#e74c3c', blue: '#3b82f6', purple: '#a855f7', orange: '#f59e0b' };
+  return presets[S.acc] || '#c9a227';
+}
+function applyAppearance() {
+  const root = document.documentElement;
+  if (S.th) root.dataset.theme = S.th;
+  else delete root.dataset.theme;
+  if (S.nav === 'left') root.dataset.nav = 'left';
+  else delete root.dataset.nav;
+  const acc = S.acc || 'orig';
+  if (/^#[0-9a-f]{6}$/i.test(acc)) {
+    delete root.dataset.accent;
+    const rgb = hexToRgb(acc);
+    root.style.setProperty('--ac', acc);
+    root.style.setProperty('--ac-soft', rgb ? `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.15)` : 'rgba(201, 162, 39, 0.14)');
+  } else {
+    root.style.removeProperty('--ac');
+    root.style.removeProperty('--ac-soft');
+    if (acc === 'orig') delete root.dataset.accent;
+    else root.dataset.accent = acc;
+  }
+}
 function beep() {
   try {
     const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator();
@@ -1325,7 +1443,7 @@ function E() {
         </li>`;
       }).join('')}</ul>
       <div class="row">
-        <input type="color" value="${sc(s.id)}" onchange="scs('${s.id}',this.value)" style="padding:0;width:36px;height:30px">
+        <input type="color" class="color-pick" value="${sc(s.id)}" onchange="scs('${s.id}',this.value)">
         <input id="nt" placeholder="Novo tópico" class="gr">
         <button class="b sm" onclick="addT('${s.id}')">+ Tópico</button>
         <button class="b r sm" onclick="cf('Excluir a matéria e seus tópicos?','dS(\\'${s.id}\\')')">Excluir</button>
@@ -1348,8 +1466,21 @@ const dT = (s, t) => { sub(s).tp = sub(s).tp.filter(x => x.id != t); save(); ren
 const dSub = (s, t, st) => { const tp = sub(s).tp.find(x => x.id == t); if (tp) tp.sub = tp.sub.filter(x => x.id != st); save(); render(); };
 const dS = id => { S.subs = S.subs.filter(s => s.id != id); S.cyc = S.cyc.filter(c => c.sid != id); save(); render(); };
 
-/* ===== REVISÕES & POST-ITS POR MATÉRIA (COM PRÉVIA E FORMATAÇÃO) ===== */
+/* ===== REVISÕES & POST-ITS POR MATÉRIA (EDIÇÃO DIRETA NA PRÓPRIA PEÇA) ===== */
 let NOTE_FILTER = '';
+let NOTE_DRAFT_SID = '';
+let NOTE_DRAFT_HTML = '';
+let NOTE_MENU_OPEN = false;
+
+document.addEventListener('click', (ev) => {
+  if (!NOTE_MENU_OPEN) return;
+  if (!ev.target.closest('.postit-sub-wrap')) {
+    NOTE_MENU_OPEN = false;
+    const menu = $('#n_sub_menu');
+    if (menu) menu.classList.remove('open');
+  }
+});
+
 function formatNoteHtml(raw) {
   let s = e(String(raw || ''));
   s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
@@ -1358,44 +1489,138 @@ function formatNoteHtml(raw) {
   s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
   return s;
 }
-function wrapNoteFmt(open, close) {
-  const ta = $('#n_t');
-  if (!ta) return;
-  const start = ta.selectionStart ?? ta.value.length;
-  const end = ta.selectionEnd ?? ta.value.length;
-  const sel = ta.value.slice(start, end);
-  const sample = sel || 'texto';
-  const next = ta.value.slice(0, start) + open + sample + close + ta.value.slice(end);
-  if (next.length > 240) return toast('Limite de 240 caracteres atingido.');
-  ta.value = next;
-  ta.focus();
-  const cStart = start + open.length;
-  ta.setSelectionRange(cStart, cStart + sample.length);
-  syncNotePreview();
+function editorToText(edEl) {
+  if (!edEl) return '';
+  let out = '';
+  const walk = (node) => {
+    if (node.nodeType === 3) {
+      out += node.nodeValue;
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName;
+    if (tag === 'BR') { out += '\n'; return; }
+    let inner = '';
+    const prevLen = out.length;
+    for (const ch of node.childNodes) walk(ch);
+    inner = out.slice(prevLen);
+    if (tag === 'STRONG' || tag === 'B') {
+      out = out.slice(0, prevLen) + (inner ? `**${inner}**` : '');
+    } else if (tag === 'EM' || tag === 'I') {
+      out = out.slice(0, prevLen) + (inner ? `*${inner}*` : '');
+    } else if (tag === 'MARK') {
+      out = out.slice(0, prevLen) + (inner ? `==${inner}==` : '');
+    } else if (tag === 'CODE') {
+      out = out.slice(0, prevLen) + (inner ? `\`${inner}\`` : '');
+    } else if (tag === 'DIV' || tag === 'P') {
+      if (prevLen > 0 && !out.slice(0, prevLen).endsWith('\n')) out = out.slice(0, prevLen) + '\n' + inner;
+    }
+  };
+  for (const ch of edEl.childNodes) walk(ch);
+  return out.replace(/\u00a0/g, ' ');
 }
-function syncNotePreview() {
-  const box = $('#n_pv');
-  const ta = $('#n_t');
-  const sel = $('#n_s');
+function applyEditorFmt(cmd) {
+  const ed = $('#n_ed');
+  if (!ed) return;
+  ed.focus();
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || !ed.contains(sel.anchorNode)) {
+    const r = document.createRange();
+    r.selectNodeContents(ed);
+    r.collapse(false);
+    sel?.removeAllRanges();
+    sel?.addRange(r);
+  }
+  if (cmd === 'bold') document.execCommand('bold', false, null);
+  else if (cmd === 'italic') document.execCommand('italic', false, null);
+  else if (cmd === 'mark') {
+    const r = sel.getRangeAt(0);
+    const parentMark = r.commonAncestorContainer.nodeType === 1
+      ? r.commonAncestorContainer.closest('mark')
+      : r.commonAncestorContainer.parentElement?.closest('mark');
+    if (parentMark && ed.contains(parentMark)) {
+      const txt = document.createTextNode(parentMark.textContent || '');
+      parentMark.replaceWith(txt);
+    } else if (!r.collapsed) {
+      const mk = document.createElement('mark');
+      r.surroundContents(mk);
+    } else {
+      const mk = document.createElement('mark');
+      mk.textContent = 'destaque';
+      r.insertNode(mk);
+      const nr = document.createRange();
+      nr.selectNodeContents(mk);
+      sel.removeAllRanges();
+      sel.addRange(nr);
+    }
+  } else if (cmd === 'code') {
+    const r = sel.getRangeAt(0);
+    const parentCode = r.commonAncestorContainer.nodeType === 1
+      ? r.commonAncestorContainer.closest('code')
+      : r.commonAncestorContainer.parentElement?.closest('code');
+    if (parentCode && ed.contains(parentCode)) {
+      const txt = document.createTextNode(parentCode.textContent || '');
+      parentCode.replaceWith(txt);
+    } else if (!r.collapsed) {
+      const cd = document.createElement('code');
+      r.surroundContents(cd);
+    } else {
+      const cd = document.createElement('code');
+      cd.textContent = 'art.';
+      r.insertNode(cd);
+      const nr = document.createRange();
+      nr.selectNodeContents(cd);
+      sel.removeAllRanges();
+      sel.addRange(nr);
+    }
+  }
+  syncNoteDraftUI();
+}
+function toggleNoteSubMenu(ev) {
+  ev?.stopPropagation();
+  NOTE_MENU_OPEN = !NOTE_MENU_OPEN;
+  const menu = $('#n_sub_menu');
+  if (menu) menu.classList.toggle('open', NOTE_MENU_OPEN);
+}
+function pickNoteSub(sid) {
+  NOTE_DRAFT_SID = sid;
+  NOTE_MENU_OPEN = false;
+  syncNoteDraftUI();
+}
+function syncNoteDraftUI() {
+  const ed = $('#n_ed');
+  const card = $('#n_draft');
+  const btn = $('#n_sub_btn');
+  const menu = $('#n_sub_menu');
   const cnt = $('#n_cnt');
-  if (!box || !ta || !sel) return;
-  const sid = sel.value || S.subs[0]?.id;
-  const s = sub(sid);
-  const col = sid ? sc(sid) : 'var(--ac)';
-  const raw = ta.value;
-  box.style.setProperty('--nc', col);
-  const tag = box.querySelector('.postit-tag');
-  const body = box.querySelector('.postit-body');
-  if (tag) tag.textContent = s ? s.name : 'Matéria';
-  if (body) body.innerHTML = raw.trim() ? formatNoteHtml(raw) : '<span class="mt">Prévia do seu post-it em tempo real…</span>';
-  if (cnt) cnt.textContent = raw.length + '/240';
+  if (!card) return;
+  const activeSid = sub(NOTE_DRAFT_SID) ? NOTE_DRAFT_SID : (NOTE_FILTER && sub(NOTE_FILTER) ? NOTE_FILTER : S.subs[0]?.id || '');
+  NOTE_DRAFT_SID = activeSid;
+  const s = sub(activeSid);
+  const col = activeSid ? sc(activeSid) : 'var(--ac)';
+  card.style.setProperty('--nc', col);
+  if (btn) btn.innerHTML = `<i class="dt" style="background:${col};margin-right:0"></i><span>${e(s ? s.name : 'Matéria')}</span><span style="opacity:.7">▾</span>`;
+  if (menu) {
+    menu.querySelectorAll('.postit-sub-opt').forEach(opt => {
+      opt.classList.toggle('on', opt.dataset.sid === activeSid);
+    });
+    menu.classList.toggle('open', NOTE_MENU_OPEN);
+  }
+  if (ed) {
+    if (NOTE_DRAFT_HTML && !ed.innerHTML) ed.innerHTML = NOTE_DRAFT_HTML;
+    NOTE_DRAFT_HTML = ed.innerHTML;
+    const raw = editorToText(ed).trim();
+    if (cnt) cnt.textContent = raw ? `${raw.length} caracteres` : 'Digite direto no post-it';
+  }
 }
 function addNote() {
-  const sid = $('#n_s')?.value || S.subs[0]?.id;
-  const txt = ($('#n_t')?.value || '').trim();
+  const ed = $('#n_ed');
+  const sid = sub(NOTE_DRAFT_SID) ? NOTE_DRAFT_SID : S.subs[0]?.id;
+  const txt = editorToText(ed).trim();
   if (!sid) return toast('Cadastre uma matéria primeiro.');
-  if (!txt) return toast('Digite uma dica rápida para o post-it.');
+  if (!txt) return toast('Escreva algo no post-it antes de salvar.');
   S.notes.unshift({ id: U(), sid, text: txt, ts: Date.now() });
+  NOTE_DRAFT_HTML = '';
   save(); render(); toast('Post-it adicionado!');
 }
 function delNote(id) {
@@ -1404,19 +1629,21 @@ function delNote(id) {
 }
 function notesCard() {
   const notes = Array.isArray(S.notes) ? S.notes : [];
-  const defaultSid = NOTE_FILTER || S.subs[0]?.id;
+  const activeSid = sub(NOTE_DRAFT_SID) ? NOTE_DRAFT_SID : (NOTE_FILTER && sub(NOTE_FILTER) ? NOTE_FILTER : S.subs[0]?.id || '');
+  NOTE_DRAFT_SID = activeSid;
+  const col = activeSid ? sc(activeSid) : 'var(--ac)';
   const orderedSubs = [...S.subs.filter(s => !NOTE_FILTER || s.id == NOTE_FILTER)];
   const groups = orderedSubs.map(s => {
     const list = notes.filter(n => n.sid == s.id);
     if (!list.length) return '';
-    const col = sc(s.id);
-    return `<div class="note-group" style="--nc:${col}">
+    const gcol = sc(s.id);
+    return `<div class="note-group" style="--nc:${gcol}">
       <div class="note-group-hd">
-        <i class="dt" style="background:${col};margin-right:0"></i>
+        <i class="dt" style="background:${gcol};margin-right:0"></i>
         <span class="gr">${e(s.name)}</span>
         <span class="chip">${list.length}</span>
       </div>
-      <div class="note-grid">${list.map(n => `<div class="postit" style="--nc:${col}">
+      <div class="note-grid">${list.map(n => `<div class="postit" style="--nc:${gcol}">
         <div class="postit-top">
           <span class="postit-tag" title="${e(s.name)}">${e(s.name)}</span>
           <button class="b x sm" style="margin-left:auto;padding:1px 5px" onclick="delNote('${n.id}')" title="Excluir post-it">✕</button>
@@ -1440,41 +1667,41 @@ function notesCard() {
     </div>`
     : '';
 
+  const menuOpts = S.subs.map(s => `<button type="button" class="postit-sub-opt ${s.id == activeSid ? 'on' : ''}" data-sid="${s.id}" style="--opt-c:${sc(s.id)}" onclick="pickNoteSub('${s.id}')"><i class="dt" style="background:${sc(s.id)};margin-right:0"></i><span>${e(s.name)}</span></button>`).join('');
+
   return `<div class="card">
     <div class="row">
       <b class="gr">📌 Post-its rápidos por matéria</b>
       <span class="chip ac">${notes.length} nota${notes.length == 1 ? '' : 's'}</span>
-      <select onchange="NOTE_FILTER=this.value;render()" style="max-width:210px">
+      <select onchange="NOTE_FILTER=this.value;if(this.value)NOTE_DRAFT_SID=this.value;render()" style="max-width:210px">
         <option value="">Todas as matérias</option>
         ${S.subs.map(s => `<option value="${s.id}" ${NOTE_FILTER == s.id ? 'selected' : ''}>${e(s.name)}</option>`).join('')}
       </select>
     </div>
-    <div class="note-composer">
-      <div>
-        <div class="row" style="margin-top:0">
-          <select id="n_s" class="gr" onchange="syncNotePreview()">${sOpts(defaultSid)}</select>
-          <button class="b g" onclick="addNote()">+ Post-it</button>
+    <div id="n_draft" class="postit postit-composer" style="--nc:${col}">
+      <div class="postit-top">
+        <div class="postit-sub-wrap">
+          <button type="button" id="n_sub_btn" class="postit-tag postit-sub-btn" onclick="toggleNoteSubMenu(event)" title="Clique para escolher a matéria">
+            <i class="dt" style="background:${col};margin-right:0"></i>
+            <span>${e(sub(activeSid)?.name || 'Matéria')}</span>
+            <span style="opacity:.7">▾</span>
+          </button>
+          <div id="n_sub_menu" class="postit-sub-menu">${menuOpts}</div>
         </div>
-        <div class="note-toolbar">
-          <button type="button" class="b sm" onclick="wrapNoteFmt('**','**')" title="Negrito (**texto**)"><b>B</b></button>
-          <button type="button" class="b sm" onclick="wrapNoteFmt('*','*')" title="Itálico (*texto*)"><i>I</i></button>
-          <button type="button" class="b sm" onclick="wrapNoteFmt('==','==')" title="Marca-texto (==texto==)">🖍</button>
-          <button type="button" class="b sm" onclick="wrapNoteFmt('\`','\`')" title="Código / artigo (\`texto\`)">&lt;/&gt;</button>
-          <span class="mt" id="n_cnt" style="margin-left:auto">0/240</span>
+        <div class="postit-fmt-bar">
+          <button type="button" class="postit-fmt-btn" onclick="applyEditorFmt('bold')" title="Negrito"><b>B</b></button>
+          <button type="button" class="postit-fmt-btn" onclick="applyEditorFmt('italic')" title="Itálico"><i>I</i></button>
+          <button type="button" class="postit-fmt-btn" onclick="applyEditorFmt('mark')" title="Marca-texto">🖍</button>
+          <button type="button" class="postit-fmt-btn" onclick="applyEditorFmt('code')" title="Código / artigo">&lt;/&gt;</button>
         </div>
-        <textarea id="n_t" maxlength="240" placeholder="Ex.: Art. 28 do CTB — atenção à **exceção** em *emergências*..." oninput="syncNotePreview()" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();addNote();}"></textarea>
       </div>
-      <div class="note-preview-box">
-        <div class="mt"><span>PRÉVIA DO POST-IT</span><span>Ctrl+Enter salva</span></div>
-        <div id="n_pv" class="postit" style="--nc:${defaultSid ? sc(defaultSid) : 'var(--ac)'}">
-          <div class="postit-top">
-            <span class="postit-tag">${e(sub(defaultSid)?.name || 'Matéria')}</span>
-          </div>
-          <div class="postit-body"><span class="mt">Prévia do seu post-it em tempo real…</span></div>
-        </div>
+      <div id="n_ed" class="postit-editor" contenteditable="true" data-placeholder="Escreva direto no post-it... (sem limite de caracteres)" oninput="syncNoteDraftUI()" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();addNote();}"></div>
+      <div class="postit-foot">
+        <span class="mt" id="n_cnt">Digite direto no post-it</span>
+        <button type="button" class="b g sm" onclick="addNote()">+ Post-it</button>
       </div>
     </div>
-    <div class="note-groups">${groups + orphanHtml || emp('📌', 'Nenhum post-it ainda', 'Adicione macetes rápidos acima; eles ficam agrupados por matéria e com a cor de cada disciplina.')}</div>
+    <div class="note-groups">${groups + orphanHtml || emp('📌', 'Nenhum post-it ainda', 'Escreva direto no post-it acima; eles ficam agrupados por matéria e com a cor de cada disciplina.')}</div>
   </div>`;
 }
 
@@ -1732,13 +1959,14 @@ function H() {
 }
 
 /* ===== MAIS / BACKUP ===== */
-const setNav = v => { S.nav = v; if (v == 'left') document.documentElement.dataset.nav = 'left'; else delete document.documentElement.dataset.nav; save(); render(); };
-const setAccent = a => { S.acc = a; if (a === 'orig') delete document.documentElement.dataset.accent; else document.documentElement.dataset.accent = a; save(); render(); };
+const setNav = v => { S.nav = v; applyAppearance(); save(); render(); };
+const setAccent = a => { S.acc = a; applyAppearance(); save(); render(); };
 function M() {
   const curA = S.acc || 'orig';
   const accs = [['orig', 'Original', '#c9a227'], ['green', 'Verde', '#2ecc71'], ['red', 'Vermelho', '#e74c3c'], ['blue', 'Azul', '#3b82f6'], ['purple', 'Roxo', '#a855f7'], ['orange', 'Laranja', '#f59e0b']];
+  const colorVal = currentThemeColor();
   return hd2('🧰', 'Ferramentas', 'Backup dos dados e configurações.', '') +
-  `<div class="card"><div class="mt">COR DA PLATAFORMA</div><div class="row" style="margin-top:8px">${accs.map(([k, n, c]) => `<button class="acc-btn ${curA == k ? 'on' : ''}" onclick="setAccent('${k}')"><span class="acc-dot" style="background:${c}"></span>${n}</button>`).join('')}</div></div>
+  `<div class="card"><div class="mt">COR DO TEMA DA PLATAFORMA</div><div class="row" style="margin-top:8px"><input type="color" class="color-pick" value="${e(colorVal)}" onchange="setAccent(this.value)" title="Escolher cor personalizada do tema"><span class="mt gr">${e(colorVal.toUpperCase())}</span>${accs.map(([k, n, c]) => `<button class="acc-btn ${curA == k ? 'on' : ''}" onclick="setAccent('${k}')"><span class="acc-dot" style="background:${c}"></span>${n}</button>`).join('')}</div></div>
   <div class="card"><div class="mt">POSIÇÃO DAS GUIAS</div><div class="row" style="margin-top:8px"><button class="acc-btn ${S.nav != 'left' ? 'on' : ''}" onclick="setNav('top')">⬆ Parte superior</button><button class="acc-btn ${S.nav == 'left' ? 'on' : ''}" onclick="setNav('left')">◀ Lateral esquerda</button></div><p class="mt" style="margin:8px 0 0">Em telas estreitas (celular) as guias ficam sempre na parte superior.</p></div>
   <div class="card"><div class="mt">BACKUP E RESTAURAÇÃO</div><p class="mt">Os dados ficam salvos localmente e no Firebase (quando você está logado).</p><button class="b g" onclick="bkp()">Backup / Restaurar</button></div>
   <div class="card"><div class="mt">IMPORTAR EDITAL</div><p class="mt">Importe matérias, tópicos e subtópicos de uma vez. Baixe o modelo, peça para uma IA converter o seu edital naquele formato e importe o resultado.</p><div class="row"><button class="b g" onclick="impEdital()">⬆ Importar edital</button><button class="b" onclick="dlFile('modelo-edital-prf.txt', MODEL_TXT)">⬇ Modelo (.txt)</button><button class="b" onclick="dlFile('modelo-edital-prf.json', MODEL_JSON, 'application/json')">⬇ Modelo (.json)</button></div></div>
@@ -1751,7 +1979,7 @@ function rst() {
   try {
     const o = JSON.parse($('#bk').value);
     if (!o.subs || !o.cyc) throw 0;
-    S = o; normalizeState(); save(); cl(); render(); ui(); toast('Backup restaurado!');
+    S = o; normalizeState(); applyAppearance(); save(); cl(); render(); ui(); toast('Backup restaurado!');
   } catch (x) { toast('Backup inválido.'); }
 }
 
@@ -2018,9 +2246,7 @@ function impGo() {
 }
 
 /* ===== INICIALIZAÇÃO ===== */
-if (S.th) document.documentElement.dataset.theme = S.th;
-if (S.acc && S.acc !== 'orig') document.documentElement.dataset.accent = S.acc;
-if (S.nav === 'left') document.documentElement.dataset.nav = 'left';
+applyAppearance();
 if (!['v', 'c', 'e', 'r', 'p', 'h', 'm'].includes(S.tab)) S.tab = 'v';
 render(); ui(); sst('off');
 </script>
