@@ -364,6 +364,64 @@ li .chip { cursor: pointer; }
 .dts { display: block; line-height: 0; margin-top: 3px; }
 .dts .dt { width: 5px; height: 5px; margin: 0 1px; }
 
+/* Post-its por matéria */
+.note-groups { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.note-group {
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-left: 3px solid var(--nc, var(--ac));
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.note-group-hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+.postit {
+  background: color-mix(in srgb, var(--nc, var(--ac)) 14%, var(--pn));
+  border: 1px solid color-mix(in srgb, var(--nc, var(--ac)) 45%, var(--bd));
+  border-top: 3px solid var(--nc, var(--ac));
+  border-radius: 8px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.postit-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.postit-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--nc, var(--ac));
+  background: color-mix(in srgb, var(--nc, var(--ac)) 16%, transparent);
+  padding: 1px 6px;
+  border-radius: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.postit-body {
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--tx);
+}
+
 /* Tables */
 table { width: 100%; border-collapse: collapse; }
 td, th { padding: 7px 8px; border-top: 1px solid var(--bd); text-align: left; font-size: 13px; }
@@ -670,7 +728,7 @@ if (!S) {
   S = {
     tab: 'v',
     subs: D.map(([n, t]) => ({ id: U(), name: n, tp: t.split('|').map(x => ({ id: U(), name: x, done: false, sub: [] })) })),
-    cyc: [], ses: [], rev: [], sim: [], t: null, from: Date.now(), day: null, mod: Date.now()
+    cyc: [], ses: [], rev: [], notes: [], sim: [], t: null, from: Date.now(), day: null, mod: Date.now()
   };
   S.cyc = S.subs.map(s => ({ sid: s.id, min: 90 }));
 }
@@ -680,6 +738,7 @@ function normalizeState() {
   if (!Array.isArray(S.cyc)) S.cyc = [];
   if (!Array.isArray(S.ses)) S.ses = [];
   if (!Array.isArray(S.rev)) S.rev = [];
+  if (!Array.isArray(S.notes)) S.notes = [];
   if (!Array.isArray(S.sim)) S.sim = [];
   if (!S.simMeta || typeof S.simMeta != 'object') S.simMeta = { sim: {}, red: {} };
   S.subs.forEach(s => {
@@ -1243,7 +1302,75 @@ const dT = (s, t) => { sub(s).tp = sub(s).tp.filter(x => x.id != t); save(); ren
 const dSub = (s, t, st) => { const tp = sub(s).tp.find(x => x.id == t); if (tp) tp.sub = tp.sub.filter(x => x.id != st); save(); render(); };
 const dS = id => { S.subs = S.subs.filter(s => s.id != id); S.cyc = S.cyc.filter(c => c.sid != id); save(); render(); };
 
-/* ===== REVISÕES ===== */
+/* ===== REVISÕES & POST-ITS POR MATÉRIA ===== */
+let NOTE_FILTER = '';
+function addNote() {
+  const sid = $('#n_s')?.value || S.subs[0]?.id;
+  const txt = ($('#n_t')?.value || '').trim();
+  if (!sid) return toast('Cadastre uma matéria primeiro.');
+  if (!txt) return toast('Digite uma dica rápida para o post-it.');
+  S.notes.unshift({ id: U(), sid, text: txt, ts: Date.now() });
+  save(); render(); toast('Post-it adicionado!');
+}
+function delNote(id) {
+  S.notes = S.notes.filter(x => x.id != id);
+  save(); render(); toast('Post-it removido.');
+}
+function notesCard() {
+  const notes = Array.isArray(S.notes) ? S.notes : [];
+  const orderedSubs = [...S.subs.filter(s => !NOTE_FILTER || s.id == NOTE_FILTER)];
+  const groups = orderedSubs.map(s => {
+    const list = notes.filter(n => n.sid == s.id);
+    if (!list.length) return '';
+    const col = sc(s.id);
+    return `<div class="note-group" style="--nc:${col}">
+      <div class="note-group-hd">
+        <i class="dt" style="background:${col};margin-right:0"></i>
+        <span class="gr">${e(s.name)}</span>
+        <span class="chip">${list.length}</span>
+      </div>
+      <div class="note-grid">${list.map(n => `<div class="postit" style="--nc:${col}">
+        <div class="postit-top">
+          <span class="postit-tag" title="${e(s.name)}">${e(s.name)}</span>
+          <button class="b x sm" style="margin-left:auto;padding:1px 5px" onclick="delNote('${n.id}')" title="Excluir post-it">✕</button>
+        </div>
+        <div class="postit-body">${e(n.text)}</div>
+      </div>`).join('')}</div>
+    </div>`;
+  }).filter(Boolean).join('');
+
+  const orphanNotes = notes.filter(n => !sub(n.sid));
+  const orphanHtml = orphanNotes.length && !NOTE_FILTER
+    ? `<div class="note-group" style="--nc:var(--mt)">
+      <div class="note-group-hd"><span class="gr">Matéria removida</span><span class="chip">${orphanNotes.length}</span></div>
+      <div class="note-grid">${orphanNotes.map(n => `<div class="postit" style="--nc:var(--mt)">
+        <div class="postit-top">
+          <span class="postit-tag">Sem matéria</span>
+          <button class="b x sm" style="margin-left:auto;padding:1px 5px" onclick="delNote('${n.id}')" title="Excluir post-it">✕</button>
+        </div>
+        <div class="postit-body">${e(n.text)}</div>
+      </div>`).join('')}</div>
+    </div>`
+    : '';
+
+  return `<div class="card">
+    <div class="row">
+      <b class="gr">📌 Post-its rápidos por matéria</b>
+      <span class="chip ac">${notes.length} nota${notes.length == 1 ? '' : 's'}</span>
+      <select onchange="NOTE_FILTER=this.value;render()" style="max-width:210px">
+        <option value="">Todas as matérias</option>
+        ${S.subs.map(s => `<option value="${s.id}" ${NOTE_FILTER == s.id ? 'selected' : ''}>${e(s.name)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <select id="n_s" style="min-width:170px">${sOpts(NOTE_FILTER || S.subs[0]?.id)}</select>
+      <input id="n_t" class="gr" maxlength="180" placeholder="Dica rápida, macete ou pegadinha (até 180 caracteres)..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();addNote();}">
+      <button class="b g" onclick="addNote()">+ Post-it</button>
+    </div>
+    <div class="note-groups">${groups + orphanHtml || emp('📌', 'Nenhum post-it ainda', 'Adicione macetes rápidos acima; eles ficam agrupados por matéria e com a cor de cada disciplina.')}</div>
+  </div>`;
+}
+
 function R() {
   const n = new Date(); S.cal = S.cal || { y: n.getFullYear(), m: n.getMonth() }; S.day = S.day || today();
   const { y, m } = S.cal, f = new Date(y, m, 1).getDay(), nd = new Date(y, m + 1, 0).getDate();
@@ -1257,7 +1384,8 @@ function R() {
   return hd2('📅', 'Revisões', 'Revisar na hora certa transforma estudo em memória.', `<span class="chip ${at ? 'bd2' : ''}">${at} atrasadas</span><span class="chip ac">${hj} hoje</span>`, `<div class="cd"><b>${at + hj}</b><span class="mt">para revisar</span></div>`) +
   `<div class="card"><div class="row"><button class="b sm" onclick="cm(-1)">◀</button><b class="gr" style="text-align:center">${new Date(y, m, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</b><button class="b sm" onclick="cm(1)">▶</button></div><div class="cal">${c}</div></div>
   <div class="card"><b>${new Date(S.day + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</b><ul>${L.map(r => `<li><span class="chip ${r.done ? 'ok' : ''}" onclick="rv('${r.id}')">${r.done ? 'Revisada' : 'Pendente'}</span><span class="gr"><i class="dt" style="background:${sc(r.sid)}"></i>${e(sub(r.sid)?.name)} <span class="mt">· ${e(tpcLabel(r.sid, r.tid))}</span></span>${r.done ? '' : `<button class="b g sm" onclick="startT('${r.sid}',${r.tid ? `'${r.tid}'` : 'null'},'${r.id}')">▶ Revisar</button>`}<button class="b x sm" onclick="S.rev=S.rev.filter(x=>x.id!='${r.id}');save();render()">✕</button></li>`).join('') || `<li style="justify-content:center">${emp('🌿', 'Nenhuma revisão neste dia', 'As revisões são agendadas automaticamente quando você registra uma sessão.')}</li>`}</ul>
-  <div class="row"><select id="r_s" onchange="rt('r_s','r_t')">${sOpts(S.subs[0]?.id)}</select><select id="r_t">${tOpts(S.subs[0]?.id)}</select><button class="b sm" onclick="addR()">+ Revisão</button></div></div>`;
+  <div class="row"><select id="r_s" onchange="rt('r_s','r_t')">${sOpts(S.subs[0]?.id)}</select><select id="r_t">${tOpts(S.subs[0]?.id)}</select><button class="b sm" onclick="addR()">+ Revisão</button></div></div>` +
+  notesCard();
 }
 const cm = d => { let { y, m } = S.cal; m += d; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.cal = { y, m }; save(); render(); };
 const rv = id => { const r = S.rev.find(x => x.id == id); if (r.done) { r.done = false; save(); render(); } else openFin({ sid: r.sid, tid: r.tid, min: 30, RV: id }); };
