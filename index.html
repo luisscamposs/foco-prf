@@ -534,6 +534,10 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
 .nd.sl small { color: var(--tx); font-weight: 600; }
 .nd.nx .cr { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ac); }
 .grip { cursor: grab; color: var(--mt); font-size: 18px; touch-action: none; padding: 4px 6px; }
+.nd { touch-action: none; user-select: none; -webkit-user-select: none; }
+.nd.dr { z-index: 5; cursor: grabbing; transition: none; }
+.nd.dr .cr { transform: scale(1.2); box-shadow: 0 8px 22px rgba(0, 0, 0, .55); }
+.nd.ov .cr { outline: 2px dashed var(--ac); outline-offset: 4px; transform: scale(1.14); }
 .dg.ov, .edc.ov { border-color: var(--ac); background: var(--p2); }
 li.ov { outline: 1px dashed var(--ac); }
 @media(max-width:600px) { .hero { grid-template-columns: 1fr; } main { padding: 10px; } .hero h2 { font-size: 18px; } #fl { width: 215px; } .card { padding: 11px; } }
@@ -1046,10 +1050,10 @@ function orbit(nx) {
   S.cyc.forEach((c, k) => {
     const s = sub(c.sid); if (!s) return;
     const a = k / n * 2 * Math.PI - Math.PI / 2, x = 50 + 42 * Math.cos(a), y = 50 + 42 * Math.sin(a), pc = Math.min(100, cs(c) / (c.min * 60) * 100), st = stat(c), cl2 = sc(c.sid);
-    h += `<button class="nd ${nx == c ? 'nx' : ''} ${oi == k ? 'sl' : ''}" style="left:${x}%;top:${y}%;--c:${cl2}" onclick="osi(${k})" ondblclick="startT('${c.sid}',null)"><span class="cr" style="background:conic-gradient(${st == 'Concluído' ? 'var(--ok)' : cl2} ${pc * 3.6}deg,var(--bd) 0)"><b>${st == 'Concluído' ? '✔' : k + 1}</b></span><small>${e(s.name)}</small></button>`;
+    h += `<button class="nd ${nx == c ? 'nx' : ''} ${oi == k ? 'sl' : ''}" style="left:${x}%;top:${y}%;--c:${cl2}" data-k="${k}" onpointerdown="ndp(event,${k})" onclick="if(NDX)return;osi(${k})" ondblclick="if(NDX)return;startT('${c.sid}',null)"><span class="cr" style="background:conic-gradient(${st == 'Concluído' ? 'var(--ok)' : cl2} ${pc * 3.6}deg,var(--bd) 0)"><b>${st == 'Concluído' ? '✔' : k + 1}</b></span><small>${e(s.name)}</small></button>`;
   });
   const sec = cs(o), st = stat(o), cl2 = sc(o.sid);
-  return `<div class="orb"><div class="rt"></div><div class="rt2"></div><div class="sun"><b>${p}%</b><small>do ciclo</small></div><div class="nxl">${nx ? `Próxima: <b style="color:var(--tx)">${e(sub(nx.sid)?.name)}</b>` : 'Ciclo concluído!'}</div>${h}</div><div class="card" style="border-left:3px solid ${cl2}"><div class="mt">ESCOLHA O QUE ESTUDAR</div><div class="row"><select class="gr" onchange="osi(+this.value)">${S.cyc.map((c, k) => `<option value="${k}" ${k == oi ? 'selected' : ''}>${k + 1}. ${e(sub(c.sid)?.name)}</option>`).join('')}</select><span class="chip ${st == 'Concluído' ? 'ok' : st == 'Pendente' ? '' : 'ac'}">${st}</span></div><div class="row"><select id="ot" class="gr">${tOpts(o.sid)}</select><button class="b g" onclick="startT('${o.sid}',$('#ot').value||null)">▶ Iniciar sessão</button></div><div class="row">${bar(sec / (o.min * 60) * 100, st == 'Concluído' ? 'ok' : '', st == 'Concluído' ? '' : cl2)}<span class="mt">${fH(sec)} de</span><input type="number" min="5" step="5" value="${o.min}" style="width:72px" onchange="sm(${oi},this.value)"><span class="mt">min</span><button class="b x sm" onclick="rc(${oi})">✕</button></div></div>`;
+  return `<div class="orb"><div class="rt"></div><div class="rt2"></div><div class="sun"><b>${p}%</b><small>do ciclo</small></div><div class="nxl">${nx ? `Próxima: <b style="color:var(--tx)">${e(sub(nx.sid)?.name)}</b>` : 'Ciclo concluído!'}</div>${h}</div><p class="mt" style="text-align:center;margin:4px 0 12px">↔ Arraste uma matéria pela órbita para reordenar o ciclo</p><div class="card" style="border-left:3px solid ${cl2}"><div class="mt">ESCOLHA O QUE ESTUDAR</div><div class="row"><select class="gr" onchange="osi(+this.value)">${S.cyc.map((c, k) => `<option value="${k}" ${k == oi ? 'selected' : ''}>${k + 1}. ${e(sub(c.sid)?.name)}</option>`).join('')}</select><span class="chip ${st == 'Concluído' ? 'ok' : st == 'Pendente' ? '' : 'ac'}">${st}</span></div><div class="row"><select id="ot" class="gr">${tOpts(o.sid)}</select><button class="b g" onclick="startT('${o.sid}',$('#ot').value||null)">▶ Iniciar sessão</button></div><div class="row">${bar(sec / (o.min * 60) * 100, st == 'Concluído' ? 'ok' : '', st == 'Concluído' ? '' : cl2)}<span class="mt">${fH(sec)} de</span><input type="number" min="5" step="5" value="${o.min}" style="width:72px" onchange="sm(${oi},this.value)"><span class="mt">min</span><button class="b x sm" onclick="rc(${oi})">✕</button></div></div>`;
 }
 
 /* ===== FUNÇÕES AUXILIARES & CONFIG ===== */
@@ -1513,6 +1517,34 @@ function rst() {
 }
 
 /* ===== EXTRAS: busca, constância, pontos fracos, comparação e relatório ===== */
+let NDX = false, ND = null;
+function ndp(ev, k) {
+  if (ev.button > 0) return;
+  const el = ev.currentTarget, orb = el.parentElement;
+  ND = { k, el, orb, r: orb.getBoundingClientRect(), x0: ev.clientX, y0: ev.clientY, on: false, slot: k };
+  document.addEventListener('pointermove', ndm); document.addEventListener('pointerup', ndu); document.addEventListener('pointercancel', ndu);
+}
+function ndm(ev) {
+  if (!ND) return;
+  if (!ND.on) { if (Math.hypot(ev.clientX - ND.x0, ev.clientY - ND.y0) < 8) return; ND.on = true; ND.el.classList.add('dr'); }
+  ev.preventDefault();
+  const r = ND.r, x = ev.clientX - r.left, y = ev.clientY - r.top, n = S.cyc.length, dx = x - r.width / 2, dy = y - r.height / 2;
+  ND.el.style.left = x + 'px'; ND.el.style.top = y + 'px';
+  const ang = (Math.atan2(dy, dx) + Math.PI / 2 + 2 * Math.PI) % (2 * Math.PI);
+  ND.slot = Math.hypot(dx, dy) < r.width * .12 ? -1 : Math.round(ang / (2 * Math.PI / n)) % n;
+  ND.orb.querySelectorAll('.nd').forEach(b => b.classList.toggle('ov', +b.dataset.k == ND.slot && +b.dataset.k != ND.k));
+}
+function ndu() {
+  document.removeEventListener('pointermove', ndm); document.removeEventListener('pointerup', ndu); document.removeEventListener('pointercancel', ndu);
+  const d = ND; ND = null; if (!d || !d.on) return;
+  NDX = true; setTimeout(() => { NDX = false; }, 80);
+  if (d.slot >= 0 && d.slot != d.k) {
+    const cur = S.cyc[S.oi], [x] = S.cyc.splice(d.k, 1); S.cyc.splice(d.slot, 0, x);
+    if (cur) S.oi = Math.max(0, S.cyc.indexOf(cur));
+    save();
+  }
+  render();
+}
 let EQ = '', HF = { sid: '', per: 'all', q: '' }, RP = { per: 'm' };
 const nrm = x => String(x == null ? '' : x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const emp = (ic, ti, tx, bt, oc) => `<div class="emp"><i>${ic}</i><b>${ti}</b><p>${tx}</p>${bt ? `<button class="b g sm" onclick="${oc}">${bt}</button>` : ''}</div>`;
