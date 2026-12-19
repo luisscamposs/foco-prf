@@ -74,7 +74,6 @@ h1, h2, h3 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Header */
 header {
   background: var(--pn);
   border-bottom: 1px solid var(--bd);
@@ -130,7 +129,6 @@ main { max-width: 960px; margin: 0 auto; padding: 18px 16px; }
 h2 { margin: 4px 0 12px; font-size: 19px; }
 h3 { margin: 16px 0 8px; font-size: 15px; color: var(--tx); }
 
-/* Cards */
 .card {
   background: var(--pn);
   border: 1px solid var(--bd);
@@ -148,7 +146,6 @@ h3 { margin: 16px 0 8px; font-size: 15px; color: var(--tx); }
 .k { font-size: 22px; font-weight: 700; color: var(--tx); }
 .big2 { font-size: 28px; font-weight: 700; color: var(--ac); }
 
-/* Buttons */
 button.b {
   background: var(--p2);
   color: var(--tx);
@@ -181,12 +178,8 @@ input, select, textarea {
   font: 400 13px 'Inter', sans-serif;
   max-width: 100%;
 }
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--ac);
-}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ac); }
 
-/* Progress Bars */
 .bar {
   background: var(--bg);
   border: 1px solid var(--bd);
@@ -199,17 +192,11 @@ input:focus, select:focus, textarea:focus {
   vertical-align: middle;
   margin-right: 6px;
 }
-.bar i {
-  display: block;
-  height: 100%;
-  background: var(--ac);
-  transition: width .3s ease;
-}
+.bar i { display: block; height: 100%; background: var(--ac); transition: width .3s ease; }
 .bar .ok, i.ok { background: var(--ok); }
 i.bad { background: var(--bad); }
 i.wr { background: var(--wr); }
 
-/* Chips */
 .chip {
   font-size: 11.5px;
   font-weight: 500;
@@ -221,14 +208,13 @@ i.wr { background: var(--wr); }
   cursor: default;
 }
 .chip.ok { color: #5eb884; border-color: rgba(59, 130, 88, 0.45); background: var(--ok-soft); }
-.chip.ac { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 45%, transparent); background: var(--ac-soft); }
+.chip.ac { color: var(--ac); border-color: rgba(201, 162, 39, 0.45); background: var(--ac-soft); }
 .chip.cy { color: #8ab4d8; border-color: rgba(90, 127, 160, 0.45); background: var(--cy-soft); }
 .chip.bd2 { color: #d86e67; border-color: rgba(181, 69, 61, 0.45); background: var(--bad-soft); }
 :root[data-theme=light] .chip.ok { color: var(--ok); }
 :root[data-theme=light] .chip.cy { color: var(--cy); }
 :root[data-theme=light] .chip.bd2 { color: var(--bad); }
 
-/* Hero */
 .hero {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -257,7 +243,6 @@ i.wr { background: var(--wr); }
 .rg b { display: block; font-size: 20px; font-family: 'JetBrains Mono', monospace; }
 .rg small { color: var(--mt); display: block; font-size: 12px; }
 
-/* XP Bar */
 .xpbar {
   height: 7px;
   border-radius: 99px;
@@ -266,95 +251,37 @@ i.wr { background: var(--wr); }
   overflow: hidden;
   margin-top: 8px;
 }
-.xpbar i {
-  display: block;
-  height: 100%;
-  background: var(--ac);
-  transition: width .35s ease;
-}
+.xpbar i { display: block; height: 100%; background: var(--ac); transition: width .35s ease; }
 
-/* Lists & Collapsible Subtopics */
 .hd { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
 ul { list-style: none; padding: 0; margin: 8px 0; }
 li { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--bd); flex-wrap: wrap; }
 li .chip { cursor: pointer; }
-.tp-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  user-select: none;
-  padding: 2px 4px;
-  border-radius: 5px;
-  transition: background .15s;
-}
+.tp-toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; padding: 2px 4px; border-radius: 5px; }
 .tp-toggle:hover { background: var(--p2); }
-.tp-arrow {
-  display: inline-block;
-  width: 12px;
-  font-size: 11px;
-  color: var(--ac);
-  text-align: center;
-}
-.sublist {
-  width: 100%;
-  margin: 6px 0 2px 22px;
-  padding-left: 12px;
-  border-left: 1.5px solid var(--bd-hi);
-}
-.subitem {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 8px;
-  margin: 3px 0;
-  border-radius: 6px;
-  background: var(--bg);
-  border: 1px solid var(--bd);
-  flex-wrap: wrap;
-}
+.tp-arrow { display: inline-block; width: 12px; font-size: 11px; color: var(--ac); text-align: center; }
+.sublist { width: 100%; margin: 6px 0 2px 22px; padding-left: 12px; border-left: 1.5px solid var(--bd-hi); }
+.subitem { display: flex; align-items: center; gap: 8px; padding: 5px 8px; margin: 3px 0; border-radius: 6px; background: var(--bg); border: 1px solid var(--bd); flex-wrap: wrap; }
 .ck { font-size: 12px; color: var(--mt); display: flex; align-items: center; gap: 3px; cursor: pointer; }
 .ck input { accent-color: var(--ac); margin: 0; }
 .dt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
 
-/* Weekly bars & map */
 .wk { display: flex; align-items: flex-end; gap: 8px; height: 112px; margin-top: 8px; }
 .wk div { flex: 1; text-align: center; font-size: 11px; color: var(--mt); display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
 .wk i { display: block; border-radius: 4px 4px 0 0; background: var(--ac); min-height: 3px; margin: 2px 0; opacity: 0.85; }
 .mp { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; margin-top: 8px; }
 .mp div { background: var(--bg); border: 1px solid var(--bd); border-radius: 7px; padding: 8px 10px; font-size: 12px; }
 
-/* Interactive Pie Chart */
 .pie-wrap { position: relative; display: flex; justify-content: center; align-items: center; padding: 12px 0; }
 .pie-svg { width: min(260px, 78vw); height: auto; overflow: visible; }
-.pie-slice {
-  cursor: pointer;
-  transform-box: view-box;
-  transform-origin: 100px 100px;
-  transition: transform 0.22s cubic-bezier(.22,1,.36,1), opacity 0.2s ease, filter 0.2s ease;
-  stroke: var(--pn);
-  stroke-width: 1.8;
-}
-.pie-slice:hover, .pie-slice.act {
-  opacity: 1 !important;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
-}
+.pie-slice { cursor: pointer; transform-box: view-box; transform-origin: 100px 100px; transition: transform 0.22s cubic-bezier(.22,1,.36,1), opacity 0.2s ease, filter 0.2s ease; stroke: var(--pn); stroke-width: 1.8; }
+.pie-slice:hover, .pie-slice.act { opacity: 1 !important; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55)); }
 .pie-svg.has-hov .pie-slice:not(.act) { opacity: 0.35; }
 .pie-center { pointer-events: none; text-anchor: middle; }
 
-/* Calendar */
 .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
 .cal i { font-style: normal; color: var(--mt); font-size: 11.5px; font-weight: 600; padding-bottom: 2px; }
-.dy {
-  background: var(--bg);
-  border: 1px solid var(--bd);
-  color: var(--tx);
-  border-radius: 6px;
-  min-height: 46px;
-  cursor: pointer;
-  position: relative;
-  font: 500 12.5px 'JetBrains Mono', monospace;
-}
+.dy { background: var(--bg); border: 1px solid var(--bd); color: var(--tx); border-radius: 6px; min-height: 46px; cursor: pointer; position: relative; font: 500 12.5px 'JetBrains Mono', monospace; }
 .dy.c2 { min-height: 54px; }
 .dy.td { border-color: var(--ac); }
 .dy.sel { background: var(--ac-soft); border-color: var(--ac); }
@@ -364,12 +291,10 @@ li .chip { cursor: pointer; }
 .dts { display: block; line-height: 0; margin-top: 3px; }
 .dts .dt { width: 5px; height: 5px; margin: 0 1px; }
 
-/* Tables */
 table { width: 100%; border-collapse: collapse; }
 td, th { padding: 7px 8px; border-top: 1px solid var(--bd); text-align: left; font-size: 13px; }
 th { color: var(--mt); font-weight: 600; border-top: 0; }
 
-/* Brilhos de fundo por guia e nos cards (seguem a cor escolhida em MAIS) */
 :root { --gl: color-mix(in srgb, var(--ac) 18%, transparent); --gl2: color-mix(in srgb, var(--ac) 10%, transparent); }
 :root[data-theme=light] { --gl: color-mix(in srgb, var(--ac) 16%, transparent); --gl2: color-mix(in srgb, var(--ac) 9%, transparent); }
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
@@ -380,14 +305,6 @@ body[data-tab=r]::before { background-image: radial-gradient(ellipse 55% 35% at 
 body[data-tab=p]::before { background-image: radial-gradient(ellipse 70% 40% at 50% 100%, var(--gl), transparent 70%), radial-gradient(ellipse 40% 40% at 100% 0%, var(--gl2), transparent 70%); }
 body[data-tab=h]::before { background-image: radial-gradient(ellipse 45% 40% at 0% 0%, var(--gl), transparent 70%), radial-gradient(ellipse 35% 45% at 100% 50%, var(--gl2), transparent 70%); }
 body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 50% 40%, var(--gl2), transparent 75%), radial-gradient(ellipse 45% 40% at 0% 100%, var(--gl), transparent 70%); }
-
-.card, .hero { background-repeat: no-repeat; }
-.hero { background-image: radial-gradient(ellipse 60% 120% at 100% 0%, var(--gl), transparent 70%), radial-gradient(circle at 12% 100%, var(--gl2) 0, transparent 140px); }
-.card:nth-child(5n+1) { background-image: radial-gradient(ellipse 55% 110% at 100% 0%, var(--gl), transparent 70%); }
-.card:nth-child(5n+2) { background-image: radial-gradient(ellipse 55% 110% at 0% 100%, var(--gl), transparent 70%), radial-gradient(circle at 92% 22%, var(--gl2) 0, transparent 60px); }
-.card:nth-child(5n+3) { background-image: radial-gradient(ellipse 50% 100% at 0% 0%, var(--gl), transparent 70%), radial-gradient(circle at 100% 100%, var(--gl2) 0, transparent 90px); }
-.card:nth-child(5n+4) { background-image: radial-gradient(ellipse 55% 110% at 100% 100%, var(--gl), transparent 70%); }
-.card:nth-child(5n+5) { background-image: radial-gradient(circle at 85% 50%, var(--gl) 0, transparent 110px), radial-gradient(circle at 8% 15%, var(--gl2) 0, transparent 70px), radial-gradient(circle at 30% 90%, var(--gl2) 0, transparent 50px); }
 
 .sq { display: grid; grid-template-columns: 24px 1fr 108px 32px; gap: 6px; align-items: center; margin: 6px 0; padding: 6px; background: var(--bg); border-radius: 8px; }
 .sq select, .sq input, .crt input { width: 100%; min-width: 0; }
@@ -402,7 +319,6 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
 .sb i { display: block; width: 100%; max-width: 34px; border-radius: 4px 4px 0 0; background: var(--ac); opacity: .85; }
 .sb .mk { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--ok); pointer-events: none; height: 0; }
 .ql { max-height: 240px; overflow: auto; font-size: 12.5px; margin-top: 6px; }
-
 .sm4 { display: grid; grid-template-columns: 1fr 62px 62px 62px; gap: 6px; align-items: center; margin: 4px 0; }
 .sm4 span { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sm4 input { width: 100%; min-width: 0; }
@@ -412,82 +328,36 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
   :root[data-nav=left] nav { position: fixed; left: 0; top: 0; bottom: 0; width: 176px; max-width: none; flex-direction: column; gap: 4px; overflow-x: hidden; overflow-y: auto; padding: calc(14px + env(safe-area-inset-top, 0px)) 10px 14px; background: var(--pn); border-right: 1px solid var(--bd); z-index: 9; }
   :root[data-nav=left] nav button { width: 100%; text-align: left; }
 }
-
 .emp { text-align: center; padding: 14px 8px; }
 .emp i { font-style: normal; font-size: 34px; display: block; line-height: 1.2; }
 .emp b { display: block; margin-top: 4px; }
 .emp p { margin: 4px auto 10px; color: var(--mt); font-size: 12.5px; max-width: 340px; }
-@keyframes fin { from { opacity: 0; transform: translateY(10px); } }
-@keyframes gw { from { width: 0; } }
-@keyframes gh { from { height: 0; } }
-@keyframes rgd { from { stroke-dasharray: 0 264; } }
-#mn.anim > * { animation: fin .45s ease backwards; }
-#mn.anim > *:nth-child(2) { animation-delay: .04s; }
-#mn.anim > *:nth-child(3) { animation-delay: .08s; }
-#mn.anim > *:nth-child(4) { animation-delay: .12s; }
-#mn.anim > *:nth-child(5) { animation-delay: .16s; }
-#mn.anim > *:nth-child(6) { animation-delay: .2s; }
-#mn.anim > *:nth-child(7) { animation-delay: .24s; }
-#mn.anim > *:nth-child(n+8) { animation-delay: .28s; }
-#mn.anim .bar i, #mn.anim .xpbar i { animation: gw .9s ease backwards .15s; }
-#mn.anim .wk i, #mn.anim .sb i { animation: gh .8s ease backwards .15s; }
-#mn.anim .rg svg circle:nth-child(2) { animation: rgd 1s ease backwards .15s; }
-@media (prefers-reduced-motion: reduce) { #mn.anim, #mn.anim * { animation: none !important; } }
 #rp { position: fixed; inset: 0; z-index: 50; display: none; background: #fff; color: #1f2328; overflow: auto; padding: 16px; font: 13px/1.5 'Inter', system-ui, sans-serif; }
-#rp * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 #rp .rp-page { max-width: 820px; margin: 0 auto; }
 #rp .rp-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; background: #fff; padding: 6px 0 10px; border-bottom: 1px solid #d0d7de; margin-bottom: 14px; }
-#rp .b { background: #eaeef3; color: #1f2328; border: 1px solid #d0d7de; }
-#rp .b.g { background: #2c6e49; color: #fff; border-color: #2c6e49; }
-#rp select { background: #fff; color: #1f2328; border: 1px solid #d0d7de; width: auto; }
-#rp h1 { font-size: 20px; margin: 0 0 2px; color: #1f2328; }
-#rp h3 { font-size: 14px; margin: 18px 0 6px; color: #1f2328; border-bottom: 2px solid #c9a227; padding-bottom: 3px; }
-#rp .rp-sub { color: #59636e; font-size: 12px; }
 #rp .rp-k { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
 #rp .rp-k div { border: 1px solid #d0d7de; border-radius: 8px; padding: 8px 10px; }
-#rp .rp-k small { display: block; color: #59636e; font-size: 11px; }
-#rp .rp-k b { font-size: 18px; }
 #rp table { width: 100%; border-collapse: collapse; font-size: 12px; }
 #rp th, #rp td { border-bottom: 1px solid #d0d7de; padding: 4px 6px; text-align: left; color: #1f2328; }
-#rp th { color: #59636e; font-weight: 600; }
 #rp .rp-b { height: 8px; background: #eaeef3; border-radius: 4px; min-width: 80px; }
 #rp .rp-b i { display: block; height: 100%; border-radius: 4px; }
-@media (max-width: 600px) { #rp .rp-k { grid-template-columns: repeat(2, 1fr); } }
 @media print {
   body > *:not(#rp) { display: none !important; }
-  body { background: #fff !important; padding-left: 0 !important; }
-  body::before { display: none !important; }
   #rp { position: static; display: block !important; padding: 0; overflow: visible; }
   #rp .rp-bar { display: none; }
-  #rp h3, #rp table, #rp .rp-k { break-inside: avoid; }
 }
-
-/* Modals, floating timer, fullscreen focus */
-#md {
-  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
-  display: none; align-items: center; justify-content: center; z-index: 30; padding: 12px;
-}
-#md > div {
-  background: var(--pn); border: 1px solid var(--bd-hi);
-  border-radius: 10px; padding: 18px; width: min(460px, 100%); max-height: 90vh; overflow: auto;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-}
+#md { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); display: none; align-items: center; justify-content: center; z-index: 30; padding: 12px; }
+#md > div { background: var(--pn); border: 1px solid var(--bd-hi); border-radius: 10px; padding: 18px; width: min(460px, 100%); max-height: 90vh; overflow: auto; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
 #md label { display: block; margin: 8px 0 3px; color: var(--mt); font-size: 12.5px; }
 #md input, #md select { width: 100%; }
-#fl {
-  position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  background: var(--pn); border: 1px solid var(--ac); border-radius: 10px; padding: 10px 12px;
-  z-index: 20; display: none; width: 244px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
+#fl { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--pn); border: 1px solid var(--ac); border-radius: 10px; padding: 10px 12px; z-index: 20; display: none; width: 244px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
 #fs { position: fixed; inset: 0; background: var(--bg); z-index: 25; display: none; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
 .fs-wrap { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 28px; }
 .fs-ring { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 18px 0 26px; }
 .tm { font: 700 26px 'JetBrains Mono', monospace; color: var(--ac); margin: 6px 0; }
 .big { font-size: clamp(56px, 16vw, 150px); color: #e6edf3; margin: 0; line-height: 1.1; }
-#fs .b { margin: 4px; padding: 9px 15px; }
-#fs .tm, #fs b { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); }
 .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-top: 8px; }
-.ach { background: var(--bg); border: 1px solid var(--bd); border-radius: 8px; padding: 10px; display: flex; gap: 8px; align-items: center; opacity: 0.48; transition: transform .15s, border-color .15s, opacity .15s; }
+.ach { background: var(--bg); border: 1px solid var(--bd); border-radius: 8px; padding: 10px; display: flex; gap: 8px; align-items: center; opacity: 0.48; }
 .ach.on { opacity: 1; border-color: var(--ac); background: var(--ac-soft); }
 .ach b { display: block; font-size: 12.5px; }
 .ach small { display: block; font-size: 11px; color: var(--mt); }
@@ -496,34 +366,15 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
 .acc-btn.on { border-color: var(--ac); background: var(--ac-soft); }
 .acc-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
 .pie-det { text-align: center; margin-top: 6px; min-height: 22px; font-size: 13px; color: var(--tx); }
-#ts {
-  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
-  background: var(--p2); border: 1px solid var(--bd-hi);
-  padding: 8px 16px; border-radius: 8px; z-index: 40; display: none; font-weight: 500; font-size: 13px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-}
-
-/* Orbit View */
-.orb {
-  position: relative; width: min(100%, 620px); aspect-ratio: 1; margin: 8px auto 14px;
-  background: radial-gradient(circle, rgba(201, 162, 39, 0.06) 0, transparent 58%);
-}
+#ts { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--p2); border: 1px solid var(--bd-hi); padding: 8px 16px; border-radius: 8px; z-index: 40; display: none; font-weight: 500; font-size: 13px; }
+.orb { position: relative; width: min(100%, 620px); aspect-ratio: 1; margin: 8px auto 14px; background: radial-gradient(circle, rgba(201, 162, 39, 0.06) 0, transparent 58%); }
 .orb:before { content: ''; position: absolute; inset: 8%; border: 1px dashed var(--bd-hi); border-radius: 50%; }
 .orb:after { content: ''; position: absolute; inset: 21%; border: 1px solid var(--bd); border-radius: 50%; }
 .rt { position: absolute; inset: 8%; border-radius: 50%; animation: sp 60s linear infinite; }
-.rt:before { content: ''; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--ac); }
 .rt2 { position: absolute; inset: 21%; border-radius: 50%; animation: sp 90s linear infinite reverse; }
-.rt2:before { content: ''; position: absolute; bottom: -3px; left: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
 @keyframes sp { to { transform: rotate(360deg); } }
-.sun {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: 26%; aspect-ratio: 1; border-radius: 50%;
-  background: var(--p2);
-  border: 2px solid var(--ac);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--tx); text-align: center;
-}
+.sun { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--p2); border: 2px solid var(--ac); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .sun b { font-size: clamp(18px, 4.4vw, 28px); font-family: 'JetBrains Mono', monospace; color: var(--ac); }
-.sun small { font-size: 11px; font-weight: 600; color: var(--mt); }
 .nxl { position: absolute; left: 50%; top: 66%; transform: translateX(-50%); font-size: 12px; color: var(--mt); text-align: center; width: 38%; }
 .nd { position: absolute; transform: translate(-50%, -50%); background: none; border: 0; color: var(--tx); cursor: pointer; display: flex; flex-direction: column; align-items: center; width: 42px; height: 42px; padding: 0; font: inherit; z-index: 1; }
 .nd small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 84px; font-size: 10px; line-height: 1.2; margin-top: 3px; text-align: center; color: var(--mt); }
@@ -531,17 +382,8 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
 .cr b { width: 32px; height: 32px; border-radius: 50%; background: var(--pn); display: grid; place-items: center; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
 .nd:hover .cr, .nd.sl .cr { transform: scale(1.14); }
 .nd.sl .cr { outline: 2px solid var(--c); outline-offset: 3px; }
-.nd.sl small { color: var(--tx); font-weight: 600; }
-.nd.nx .cr { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ac); }
 .grip { cursor: grab; color: var(--mt); font-size: 18px; touch-action: none; padding: 4px 6px; }
-.nd { touch-action: none; user-select: none; -webkit-user-select: none; }
-.nd.dr { z-index: 5; cursor: grabbing; transition: none; }
-.nd.dr .cr { transform: scale(1.2); box-shadow: 0 8px 22px rgba(0, 0, 0, .55); }
-.nd.ov .cr { outline: 2px dashed var(--ac); outline-offset: 4px; transform: scale(1.14); }
-.dg.ov, .edc.ov { border-color: var(--ac); background: var(--p2); }
-li.ov { outline: 1px dashed var(--ac); }
-@media(max-width:600px) { .hero { grid-template-columns: 1fr; } main { padding: 10px; } .hero h2 { font-size: 18px; } #fl { width: 215px; } .card { padding: 11px; } }
-@media(prefers-reduced-motion:reduce) { .rt, .rt2 { animation: none; } }
+@media(max-width:600px) { .hero { grid-template-columns: 1fr; } main { padding: 10px; } #fl { width: 215px; } .card { padding: 11px; } }
 </style>
 </head>
 <body>
@@ -560,32 +402,35 @@ li.ov { outline: 1px dashed var(--ac); }
 <div id="ts"></div>
 <div id="rp"></div>
 
-<script>
-window.addEventListener('error', function(ev) {
-  var d = document.getElementById('mn');
-  if (d && !d.innerHTML) {
-    d.innerHTML = '<div class="card"><b>Erro ao carregar a plataforma</b><p class="mt">' + (ev.message || '') + ' (linha ' + (ev.lineno || '?') + ')</p></div>';
-  }
-});
-</script>
-
 <script type="module">
-/* ===== FIREBASE AUTH & FIRESTORE (Projeto: foco-prf-fbac1) ===== */
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+/* ===== FIREBASE AUTH & FIRESTORE (Projeto: prff-ddff8) ===== */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyD4W4r9T12qbRSS116icz_yBs0cdh0krsg",
-  authDomain: "foco-prf-fbac1.firebaseapp.com",
-  projectId: "foco-prf-fbac1",
-  storageBucket: "foco-prf-fbac1.firebasestorage.app",
-  messagingSenderId: "413687597594",
-  appId: "1:413687597594:web:b6b78b516d90ceb489fa3",
-  measurementId: "G-TPJXX0GZPF"
+  apiKey: "AIzaSyAmo2JnLVUO4doiTNfyiznOMXssXKXRmAs",
+  authDomain: "prff-ddff8.firebaseapp.com",
+  projectId: "prff-ddff8",
+  storageBucket: "prff-ddff8.firebasestorage.app",
+  messagingSenderId: "713279977496",
+  appId: "1:713279977496:web:3efe212e24539fd5726b6d",
+  measurementId: "G-1MZVJ34GKD"
 };
 
-let fbReady = false, fbAuth = null, fbDb = null, fbUser = null;
+let fbReady = false, fbAuth = null, fbDb = null, fbUser = null, unsubDoc = null;
 
 try {
   const app = initializeApp(firebaseConfig);
@@ -595,26 +440,38 @@ try {
 
   onAuthStateChanged(fbAuth, async (user) => {
     fbUser = user;
-    if (typeof window.__updateAuthUI === 'function') window.__updateAuthUI(user);
-    if (user && typeof window.__cloudPull === 'function') {
-      await window.__cloudPull();
-    } else if (!user && typeof window.sst === 'function') {
-      window.sst('off');
+    if (unsubDoc) { unsubDoc(); unsubDoc = null; }
+    if (typeof window.__updateAuthUI === "function") window.__updateAuthUI(user);
+
+    if (user) {
+      if (typeof window.__cloudPull === "function") await window.__cloudPull();
+      const ref = doc(fbDb, "users", user.uid);
+      unsubDoc = onSnapshot(ref, (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (d && d.data && typeof window.__applyRemoteSnapshot === "function") {
+          try {
+            window.__applyRemoteSnapshot(JSON.parse(d.data));
+          } catch (e) {}
+        }
+      });
+    } else if (typeof window.sst === "function") {
+      window.sst("off");
     }
   });
 } catch (err) {
-  console.warn('Falha ao iniciar Firebase, usando armazenamento local.', err);
+  console.warn("Falha ao iniciar Firebase, usando armazenamento local.", err);
 }
 
 window.__fb = {
   ready: () => fbReady,
   user: () => fbUser,
   async login(email, pass) {
-    if (!fbReady || !fbAuth) throw new Error('Serviço de autenticação indisponível.');
+    if (!fbReady || !fbAuth) throw new Error("Serviço de autenticação indisponível.");
     await signInWithEmailAndPassword(fbAuth, email, pass);
   },
   async signup(email, pass) {
-    if (!fbReady || !fbAuth) throw new Error('Serviço de autenticação indisponível.');
+    if (!fbReady || !fbAuth) throw new Error("Serviço de autenticação indisponível.");
     await createUserWithEmailAndPassword(fbAuth, email, pass);
   },
   async logout() {
@@ -622,7 +479,7 @@ window.__fb = {
   },
   async saveCloud(data) {
     if (!fbReady || !fbUser || !fbDb) return false;
-    const ref = doc(fbDb, 'users', fbUser.uid);
+    const ref = doc(fbDb, "users", fbUser.uid);
     await setDoc(ref, {
       data: JSON.stringify(data),
       mod: data.mod || Date.now(),
@@ -632,7 +489,7 @@ window.__fb = {
   },
   async loadCloud() {
     if (!fbReady || !fbUser || !fbDb) return null;
-    const ref = doc(fbDb, 'users', fbUser.uid);
+    const ref = doc(fbDb, "users", fbUser.uid);
     const snap = await getDoc(ref);
     if (!snap.exists()) return null;
     const d = snap.data();
@@ -697,16 +554,17 @@ function normalizeState() {
 }
 normalizeState();
 
-/* Estado de expansão dos subtópicos (começam fechados por padrão) */
 let TO = {};
-
 let cloudTimer = null;
+
 function sst(s, d) {
   const n = $('#syn');
   if (!n) return;
   const mp = { sync: '☁ sincronizando…', ok: '☁ sincronizado', err: '☁ erro na nuvem', off: '💾 local' };
   n.textContent = (mp[s] || s) + (d ? ' (' + d + ')' : '');
 }
+window.sst = sst;
+
 function save() {
   S.mod = Date.now();
   try { localStorage.setItem('prf1', JSON.stringify(S)); } catch (x) {}
@@ -726,23 +584,31 @@ function save() {
   }
 }
 
+function applyRemoteState(rem) {
+  if (!rem || (rem.mod || 0) <= (S.mod || 0)) return;
+  const keepTab = S.tab;
+  S = rem;
+  if (keepTab) S.tab = keepTab;
+  normalizeState();
+  try { localStorage.setItem('prf1', JSON.stringify(S)); } catch (x) {}
+  render();
+  ui();
+  sst('ok');
+}
+window.__applyRemoteSnapshot = applyRemoteState;
+
 window.__cloudPull = async function() {
   if (!window.__fb || !window.__fb.user()) return;
   try {
     sst('sync');
     const rem = await window.__fb.loadCloud();
     if (rem && (rem.mod || 0) > (S.mod || 0)) {
-      const keepTab = S.tab;
-      S = rem;
-      if (keepTab) S.tab = keepTab;
-      normalizeState();
-      try { localStorage.setItem('prf1', JSON.stringify(S)); } catch (x) {}
-      render(); ui();
+      applyRemoteState(rem);
       toast('Dados sincronizados da nuvem');
     } else {
       await window.__fb.saveCloud(S);
+      sst('ok');
     }
-    sst('ok');
   } catch (err) {
     sst('err');
   }
@@ -761,12 +627,10 @@ window.__updateAuthUI = function(user) {
 };
 
 function openAuth() {
-  const fb = window.__fb;
-  const user = fb && fb.user();
+  const user = window.__fb && window.__fb.user();
   if (user) {
     mo(`<h3 style="margin:0 0 8px">👤 Conta Conectada</h3>
       <p class="mt">Logado como <b>${e(user.email || user.uid)}</b></p>
-      <p class="mt">Seus dados são salvos no Firestore em <code>users/${e(user.uid)}</code> para acessar no celular e no computador.</p>
       <div class="row" style="margin-top:14px">
         <button class="b g" onclick="window.__cloudPull();cl()">☁ Sincronizar agora</button>
         <button class="b r" onclick="doLogout()">Sair</button>
@@ -775,7 +639,7 @@ function openAuth() {
     return;
   }
   mo(`<h3 style="margin:0 0 6px">👤 Login / Sincronização</h3>
-    <p class="mt">Entre ou crie uma conta para sincronizar seus estudos entre celular e computador. Sem login, tudo fica salvo localmente.</p>
+    <p class="mt">Entre ou crie uma conta para sincronizar seus estudos entre dispositivos.</p>
     <label>E-mail</label><input id="au_e" type="email" placeholder="seu@email.com">
     <label>Senha</label><input id="au_p" type="password" placeholder="mínimo 6 caracteres">
     <div id="au_err" class="mt" style="color:#d86e67;margin-top:6px"></div>
@@ -804,7 +668,7 @@ async function doLogout() {
   toast('Sessão encerrada.');
 }
 
-/* ===== HELPERS DE HIERARQUIA (Matéria -> Tópico -> Subtópico) ===== */
+/* ===== HELPERS ===== */
 const sub = id => S.subs.find(s => s.id == id);
 function tpc(sid, tid) {
   const s = sub(sid);
@@ -834,8 +698,7 @@ function subItems(s) {
   });
   return out;
 }
-function allEditalItems() { return S.subs.flatMap(subItems); }
-
+const allEditalItems = () => S.subs.flatMap(subItems);
 const dk = t => new Date(t).toLocaleDateString('sv'), today = () => dk(Date.now());
 const wk = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dk(d); };
 const sum = f => S.ses.filter(f).reduce((a, x) => a + x.sec, 0);
@@ -844,10 +707,10 @@ const fT = ms => { const s = Math.floor(ms / 1000); return pad(Math.floor(s / 36
 const bar = (p, c = '', k = '') => `<span class="bar"><i class="${c}" style="width:${Math.min(100, p)}%;${k ? 'background:' + k : ''}"></i></span>`;
 const el = () => S.t ? S.t.acc + (S.t.run ? Date.now() - S.t.st : 0) : 0;
 const cs = a => {
-  if (typeof a == 'string') return sum(x => x.sid == a && x.ts >= S.from && !x.rv);
+  if (typeof a == 'string') return sum(x => x.sid == a && x.ts >= S.from);
   const bl = S.cyc.filter(x => x.sid == a.sid); if (!bl.length) return 0;
   const al = bl.map(() => 0); let j = 0;
-  S.ses.filter(x => x.sid == a.sid && x.ts >= S.from && x.sec > 0 && !x.rv).sort((p, q) => p.ts - q.ts).forEach(x => {
+  S.ses.filter(x => x.sid == a.sid && x.ts >= S.from && x.sec > 0).sort((p, q) => p.ts - q.ts).forEach(x => {
     const cap = bl[j].min * 60, lst = j == bl.length - 1;
     al[j] += x.sec;
     if (!lst && al[j] >= cap) j++;
@@ -870,25 +733,22 @@ const tOpts = (sid, sel) => {
   return h;
 };
 const sOpts = sel => S.subs.map(s => `<option value="${s.id}" ${s.id == sel ? 'selected' : ''}>${e(s.name)}</option>`).join('');
-const rt = (a, b) => $('#' + b).innerHTML = tOpts($('#' + a).value);
+const rt = (a, b) => { const n = $(`#${b}`); if (n) n.innerHTML = tOpts($(`#${a}`).value); };
 function toast(m) { const t = $('#ts'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2200); }
 function mo(h) { $('#mc').style.width = ''; $('#mc').innerHTML = h; $('#md').style.display = 'flex'; }
 function cl() { $('#md').style.display = 'none'; }
 const cf = (m, c) => mo(`<p>${m}</p><div class="row"><button class="b r" onclick="cl();${c}">Confirmar</button><button class="b" onclick="cl()">Voltar</button></div>`);
 
 const TABS = [['v', 'Visão Geral'], ['c', 'Ciclo'], ['e', 'Edital PRF'], ['r', 'Revisões'], ['p', 'Desempenho'], ['h', 'Histórico'], ['m', 'Mais']];
-let RT = null;
 const go = t => { S.tab = t; save(); render(); };
 function render() {
   document.body.dataset.tab = S.tab;
   $('#nv').innerHTML = TABS.map(([k, n]) => `<button class="${S.tab == k ? 'on' : ''}" onclick="go('${k}')">${n}</button>`).join('');
-  const chg = RT !== S.tab; RT = S.tab; $('#mn').classList.toggle('anim', chg);
   try {
     $('#mn').innerHTML = { v: V, c: C, e: E, r: R, p: P, h: H, m: M }[S.tab]();
   } catch (x) {
-    $('#mn').innerHTML = `<div class="card"><b>Erro ao montar esta tela</b><p class="mt">${e(String((x && x.message) || x))}</p><div class="row"><button class="b" onclick="S.tab='v';save();render()">Ir para Visão Geral</button></div></div>`;
+    $('#mn').innerHTML = `<div class="card"><b>Erro ao montar esta tela</b><p class="mt">${e(String((x && x.message) || x))}</p></div>`;
   }
-  if (chg) cu();
 }
 
 /* ===== CRONÔMETRO ===== */
@@ -899,36 +759,31 @@ function startT(sid, tid, rv) {
 }
 function pz() { const t = S.t; if (t.run) { t.acc += Date.now() - t.st; t.run = false; } else { t.st = Date.now(); t.run = true; } save(); ui(); }
 function foco(on) { S.t.foco = !!on; save(); ui(); try { if (!on && document.fullscreenElement) document.exitFullscreen(); } catch (x) {} }
-function fsc() { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (x) {} }
 function ui() {
   const t = S.t, f = $('#fl'), g = $('#fs');
   if (!t) { f.style.display = g.style.display = 'none'; document.title = 'luis.camposs · Comando PRF'; return; }
   const info = `<b>${e(sub(t.sid)?.name)}</b><br><span class="mt">${e(tpcLabel(t.sid, t.tid))}</span>`;
-  const bt = `<button class="b" onclick="pz()">${t.run ? '⏸ Pausar' : (t.acc ? '▶ Retomar' : '▶ Iniciar')}</button> <button class="b g" onclick="fin()">✔ Concluir</button> <button class="b r" onclick="cf('Cancelar esta sessão? O tempo será descartado.','S.t=null;save();ui()')">✖</button>`;
+  const bt = `<button class="b" onclick="pz()">${t.run ? '⏸ Pausar' : (t.acc ? '▶ Retomar' : '▶ Iniciar')}</button> <button class="b g" onclick="fin()">✔ Concluir</button> <button class="b r" onclick="cf('Cancelar esta sessão?','S.t=null;save();ui()')">✖</button>`;
   f.style.display = t.foco ? 'none' : 'block';
   g.style.display = t.foco ? 'flex' : 'none';
-  f.innerHTML = `${info}<div class="tm" data-t></div>${bt}<div class="row"><button class="b sm" onclick="foco(1)">⛶ Tela cheia</button></div>`;
-  g.innerHTML = `<canvas id="fcv" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div class="fs-wrap"><div class="chip ac" style="margin-bottom:6px">MODO FOCO</div>${info}<div class="fs-ring"><div class="tm big" data-t></div></div><div>${bt}</div><div style="margin-top:8px"><button class="b" onclick="foco(0)">🗗 Janela flutuante</button></div></div>`;
-  fst(); tick();
+  f.innerHTML = `${info}<div class="tm" data-t></div><div class="row">${bt}</div><div class="row"><button class="b sm" onclick="foco(1)">⛶ Tela cheia</button></div>`;
+  g.innerHTML = `<div class="fs-wrap"><div class="chip ac">MODO FOCO</div>${info}<div class="fs-ring"><div class="tm big" data-t></div></div><div class="row">${bt}</div><button class="b" onclick="foco(0)">🗗 Janela flutuante</button></div>`;
+  tick();
 }
 function tick() {
   if (!S.t) return;
   const x = fT(el());
-  if (S.pomo && S.t.run) {
-    const n = Math.floor(el() / (S.pomo * 60000));
-    if (n > (S.t.pn || 0)) { S.t.pn = n; save(); beep(); toast('Bloco de ' + S.pomo + ' min concluído! Pausa de 5 min.'); }
-  }
   document.querySelectorAll('[data-t]').forEach(n => n.textContent = x);
   document.title = x + ' · luis.camposs';
 }
-setInterval(tick, 1000); document.addEventListener('visibilitychange', tick);
+setInterval(tick, 1000);
 function fin() {
   const t = S.t; if (t.run) { t.acc += Date.now() - t.st; t.run = false; }
   save(); foco(0);
   openFin({ sid: t.sid, tid: t.tid, min: Math.max(1, Math.round(t.acc / 60000)), T: 1, RV: t.rv });
 }
 
-/* ===== STATUS DA SESSÃO ===== */
+/* ===== SESSÃO ===== */
 let DF = 'm', FT = 0, RVID = null, FCD = false;
 function openFin(o) {
   FT = o.T ? 1 : 0; RVID = o.RV || null; DF = 'm'; FCD = false;
@@ -937,26 +792,24 @@ function openFin(o) {
     <label>Tópico / Subtópico</label><select id="f_t">${tOpts(o.sid, o.tid)}</select>
     <div class="row"><div class="gr"><label>Data</label><input id="f_d" type="date" value="${today()}"></div><div class="gr"><label>Tempo (min)</label><input id="f_m" type="number" min="0" value="${o.min || 60}"></div></div>
     <div class="row"><div class="gr"><label>Questões certas</label><input id="f_ok" type="number" min="0" value="0"></div><div class="gr"><label>Erradas</label><input id="f_er" type="number" min="0" value="0"></div></div>
-    <label>Dificuldade</label><div class="row">${[['v', 'Muito fácil'], ['f', 'Fácil'], ['m', 'Médio'], ['d', 'Difícil']].map(([k, n]) => `<button class="b ${k == 'm' ? 'on' : ''}" onclick="DF='${k}';this.parentNode.querySelectorAll('button:not(.fcbtn)').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${n}</button>`).join('')}<button class="b fcbtn" onclick="FCD=!FCD;this.classList.toggle('on')">Flashcard</button></div>
-    <label>Observações</label><textarea id="f_o" style="width:100%;height:70px" placeholder="Anotações da sessão..."></textarea>
-    <div class="row"><label style="margin:0"><input type="checkbox" id="f_rv" style="width:auto" ${o.RV ? 'checked' : ''}> Esta sessão é uma revisão (não conta no ciclo)</label></div>
+    <label>Observações</label><textarea id="f_o" style="width:100%;height:70px"></textarea>
     <div class="row"><label style="margin:0"><input type="checkbox" id="f_r" style="width:auto" checked> Agendar revisões automáticas</label></div>
     <div class="row"><button class="b g" onclick="svF()">Registrar sessão</button><button class="b" onclick="cl()">${FT ? 'Voltar' : 'Cancelar'}</button></div>`);
 }
 function svF() {
   const sid = $('#f_s').value; if (!sid) return toast('Escolha a matéria');
   const tid = $('#f_t').value || null, dt = $('#f_d').value || today();
-  S.ses.push({ id: U(), sid, tid, date: dt, ts: dt == today() ? Date.now() : new Date(dt + 'T12:00:00').getTime(), sec: (+$('#f_m').value || 0) * 60, ok: +$('#f_ok').value || 0, er: +$('#f_er').value || 0, df: DF, fc: FCD, obs: ($('#f_o').value || '').trim(), rv: $('#f_rv') && $('#f_rv').checked ? 1 : 0 });
-  if (tid) { const q = tpc(sid, tid); if (q) { q.done = true; q.th = true; if ((+$('#f_ok').value || 0) + (+$('#f_er').value || 0) > 0) q.qs = true; } }
+  const ok = +$('#f_ok').value || 0, er = +$('#f_er').value || 0;
+  S.ses.push({ id: U(), sid, tid, date: dt, ts: dt == today() ? Date.now() : new Date(dt + 'T12:00:00').getTime(), sec: (+$('#f_m').value || 0) * 60, ok, er, df: DF, fc: FCD, obs: ($('#f_o').value || '').trim() });
+  if (tid) { const q = tpc(sid, tid); if (q) { q.done = true; q.th = true; if (ok + er > 0) q.qs = true; } }
   if ($('#f_r').checked) schedRev(sid, tid, dt);
-  if (!S.cyc.find(c => c.sid == sid)) S.cyc.push({ sid, min: 90 });
-  if (RVID) { const r = S.rev.find(x => x.id == RVID); if (r) r.done = true; const q = tpc(sid, tid); if (q) q.rv = true; RVID = null; }
+  if (RVID) { const r = S.rev.find(x => x.id == RVID); if (r) r.done = true; RVID = null; }
   if (FT) S.t = null;
   save(); cl(); ui(); render(); toast('Sessão registrada');
 }
 
 /* ===== VISÃO GERAL ===== */
-const QT = ['Disciplina vence o talento quando o talento não tem disciplina.', 'Cada hora de estudo hoje é um quilômetro a menos até a farda.', 'Você não precisa ser perfeito, precisa ser constante.', 'A aprovação é construída nos dias em que dá preguiça.', 'Um tópico por vez. Uma sessão por vez. Uma vitória por vez.', 'Quem estuda hoje patrulha amanhã.'];
+const QT = ['Disciplina vence o talento.', 'Cada hora hoje é um quilômetro a menos até a farda.', 'Um tópico por vez.'];
 const RK = [[0, 'Recruta', '🔰'], [10, 'Cadete', '🎖️'], [30, 'Aspirante', '⭐'], [70, 'Agente', '🛡️'], [130, 'Inspetor', '🏅'], [220, 'Comissário', '👑']];
 const sg = v => { S.goal = Math.max(15, +v || 180); save(); render(); };
 function ring(p, tx, sb, c) {
@@ -964,22 +817,15 @@ function ring(p, tx, sb, c) {
   return `<div class="rg"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" style="fill:none;stroke:var(--bd);stroke-width:8"/><circle cx="50" cy="50" r="42" style="fill:none;stroke:${c || 'var(--ac)'};stroke-width:8;stroke-linecap:round" stroke-dasharray="${L * Math.max(0, Math.min(100, p)) / 100} ${L}" transform="rotate(-90 50 50)"/></svg><div><b>${tx}</b><small>${sb}</small></div></div>`;
 }
 function V() {
-  const t = today(), ed = allEditalItems(), dn = ed.filter(x => x.done).length, hr = new Date().getHours();
+  const t = today(), ed = allEditalItems(), dn = ed.filter(x => x.done).length;
   const th = sum(() => 1) / 3600, tm = sum(x => x.date == t) / 60, goal = S.goal || 180;
   const ok = S.ses.reduce((a, x) => a + x.ok, 0), er = S.ses.reduce((a, x) => a + x.er, 0);
   const qp = ok + er ? Math.round(ok / (ok + er) * 100) : 0, sk = streak();
-  const missed = missedDays(), penXP = missed * 15;
-  const rk = RK.filter(r => th >= r[0]).pop(), nr = RK.find(r => r[0] > th);
-  const baseXP = Math.round(th * 10 + ok), xp = Math.max(0, baseXP - penXP), lvl = Math.floor(xp / 100) + 1, xpPct = xp % 100;
-  const isRest = (S.rest || []).includes(t);
-  const achs = getAchievements(th, ok, sk, dn, ed.length, S.ses.length);
-  const tg2 = S.cyc.reduce((a, c) => a + c.min * 60, 0), dn2 = cdone();
+  const rk = RK.filter(r => th >= r[0]).pop();
+  const xp = Math.round(th * 10 + ok), lvl = Math.floor(xp / 100) + 1, xpPct = xp % 100;
   const nx = nxt(), pr = S.rev.filter(r => r.date <= t && !r.done);
-  const wkd = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = dk(d); return [d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''), sum(x => x.date == k)]; });
-  const mx = Math.max(1, ...wkd.map(x => x[1]));
-  const sq = S.subs.map(s => ({ n: s.name, q: qs(s.id) })).filter(x => x.q[0] + x.q[1] >= 5).map(x => ({ n: x.n, p: Math.round(x.q[0] / (x.q[0] + x.q[1]) * 100) })).sort((a, b) => a.p - b.p);
   return `<div class="hero"><div>
-    <small class="mt">${hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite'}, operador <b style="color:var(--ac)">luis.camposs</b></small>
+    <small class="mt">Operador <b style="color:var(--ac)">luis.camposs</b></small>
     <h2>Missão: Rumo à Farda PRF</h2>
     <p class="qt">“${QT[new Date().getDate() % QT.length]}”</p>
     <div class="row">
@@ -987,535 +833,77 @@ function V() {
       <span class="chip cy">NV. ${lvl}</span>
       <span class="chip ${sk ? 'ac' : ''}">🔥 ${sk} dia${sk == 1 ? '' : 's'}</span>
       <span class="chip ok">${xp} XP</span>
-      ${penXP ? `<span class="chip bd2">-${penXP} XP (${missed} dia${missed == 1 ? '' : 's'} falhado${missed == 1 ? '' : 's'})</span>` : ''}
-      <button class="b sm ${isRest ? 'on' : ''}" onclick="restT()">${isRest ? '😴 Descanso marcado' : '😴 Marcar descanso'}</button>
     </div>
     <div class="xpbar"><i style="width:${xpPct}%"></i></div>
-    <div class="mt" style="font-size:11.5px;margin-top:4px">${xpPct}/100 XP para o Nível ${lvl + 1}${nr ? ` · Próxima patente (${nr[1]}) em ${Math.max(0, nr[0] - th).toFixed(1)}h` : ''}</div>
-  </div>
-  <div class="stripe"></div></div>
-  ${proj()}${wkg()}
-  <div class="card"><div class="row"><div class="mt gr">CONQUISTAS</div><span class="chip ac">${achs.filter(a => a[3]).length}/${achs.length} desbloqueadas</span></div><div class="ach-grid">${achs.map(([ic, ti, ds, ok2]) => `<div class="ach ${ok2 ? 'on' : ''}"><span class="ach-ic">${ic}</span><div><b>${ti}</b><small>${ds}</small></div></div>`).join('')}</div></div>
+  </div><div class="stripe"></div></div>
   <div class="g2">
-    <div class="card"><div class="mt">META DE HOJE</div>${ring(tm / goal * 100, fH(tm * 60), 'de ' + goal + ' min', 'var(--ac)')}<div class="mt" style="margin:6px 0">${tm >= goal ? 'Meta batida!' : 'Faltam ' + Math.ceil(goal - tm) + ' min para bater a meta.'}</div><div class="row"><span class="mt">Meta (min)</span><input type="number" min="15" step="15" value="${goal}" style="width:76px" onchange="sg(this.value)"></div></div>
-    <div class="card"><div class="mt">ÚLTIMOS 7 DIAS</div><div class="wk">${wkd.map(([n, s]) => `<div><span>${s ? fH(s) : ''}</span><i style="height:${s / mx * 62}%"></i>${n}</div>`).join('')}</div></div>
-    <div class="card"><div class="mt">PRÓXIMA DO CICLO</div>${S.t ? `<p style="margin:6px 0">Em andamento: <b>${e(sub(S.t.sid)?.name)}</b> <b class="tm" style="font-size:16px" data-t></b></p>` : ''}${nx ? `<h3 style="margin:8px 0 2px">${e(sub(nx.sid).name)}</h3><div class="mt">faltam ${fH(Math.max(0, nx.min * 60 - cs(nx)))} neste ciclo</div><div class="row"><button class="b" onclick="pick('${nx.sid}')">Escolher tópico</button><button class="b g" onclick="startT('${nx.sid}',null)">▶ Iniciar</button></div>` : '<p>Ciclo concluído!</p>'}</div>
+    <div class="card"><div class="mt">META DE HOJE</div>${ring(tm / goal * 100, fH(tm * 60), 'de ' + goal + ' min', 'var(--ac)')}<div class="row"><input type="number" min="15" step="15" value="${goal}" style="width:82px" onchange="sg(this.value)"></div></div>
+    <div class="card"><div class="mt">QUESTÕES</div><div class="row"><span class="big2">${qp}%</span><span class="mt">em ${ok + er} questões</span></div></div>
+    <div class="card"><div class="mt">PRÓXIMA DO CICLO</div>${nx ? `<h3>${e(sub(nx.sid).name)}</h3><button class="b g" onclick="startT('${nx.sid}',null)">▶ Iniciar</button>` : '<p>Ciclo concluído!</p>'}</div>
   </div>
-  <div class="g2">
-    <div class="card"><div class="mt">PROGRESSO GERAL</div><div class="row" style="justify-content:space-around;margin-top:10px">${ring(ed.length ? dn / ed.length * 100 : 0, (ed.length ? Math.round(dn / ed.length * 100) : 0) + '%', 'do edital', 'var(--ok)')}${ring(tg2 ? dn2 / tg2 * 100 : 0, (tg2 ? Math.round(dn2 / tg2 * 100) : 0) + '%', 'do ciclo', 'var(--ac)')}</div></div>
-    <div class="card"><div class="mt">QUESTÕES</div><div class="row"><span class="big2">${qp}%</span><span class="mt">de acerto em ${ok + er} questões</span></div>${sq.length ? `<div class="mt">Ponto fraco: <b>${e(sq[0].n)}</b> (${sq[0].p}%)</div><div class="mt">Ponto forte: <b>${e(sq[sq.length - 1].n)}</b> (${sq[sq.length - 1].p}%)</div>` : '<div class="mt">Registre questões para análise.</div>'}</div>
-    <div class="card"><div class="mt">REVISÕES PENDENTES (${pr.length})</div><ul>${pr.slice(0, 4).map(r => `<li><span class="gr">${e(sub(r.sid)?.name)} <span class="mt">· ${e(tpcLabel(r.sid, r.tid))}</span></span></li>`).join('') || '<li class="mt">Nada pendente. Bom trabalho!</li>'}</ul><button class="b sm" onclick="go('r')">Abrir revisões</button></div>
-  </div>
-  <div class="card"><div class="mt">MAPA DO EDITAL</div><div class="mp">${S.subs.map(s => { const it = subItems(s), d = it.filter(x => x.done).length, n = it.length, p = n ? d / n * 100 : 0; return `<div style="border-left:3px solid ${sc(s.id)}">${e(s.name)}<br>${bar(p, p >= 100 ? 'ok' : '', p >= 100 ? '' : sc(s.id))}${d}/${n}</div>`; }).join('')}</div></div>`;
+  <div class="card"><div class="mt">EDITAL (${dn}/${ed.length})</div><div class="mp">${S.subs.map(s => { const it = subItems(s), d = it.filter(x => x.done).length, n = it.length; return `<div>${e(s.name)}<br>${bar(n ? d / n * 100 : 0, d == n && n ? 'ok' : '')}${d}/${n}</div>`; }).join('')}</div></div>
+  <div class="card"><div class="mt">REVISÕES PENDENTES (${pr.length})</div><button class="b sm" onclick="go('r')">Abrir revisões</button></div>`;
 }
 
 /* ===== CICLO ===== */
 const PAL = ['#c9a227', '#3b8258', '#5a7fa0', '#b5453d', '#8c6bb1', '#4d8b8c', '#c47b3b', '#6d8c45', '#6876b8', '#a85a73', '#528fa3', '#9e8842', '#7a8a99'];
 const sc = id => { const i = S.subs.findIndex(s => s.id == id); return S.subs[i]?.col || PAL[(i < 0 ? 0 : i) % PAL.length]; };
-const scs = (id, v) => { sub(id).col = v; save(); render(); };
-const tk = (s, t, k) => { const x = tpc(s, t); if (!x) return; x[k] = !x[k]; if (k == 'th') x.done = x.th; save(); render(); };
-const hd2 = (ic, ti, sb, ch, rt) => `<div class="hero"><div><h2>${ic} ${ti}</h2><p class="qt">${sb}</p><div class="row">${ch}</div></div><div>${rt || ''}</div><div class="stripe"></div></div>`;
-const sm = (i, v) => { S.cyc[i].min = Math.max(5, +v || 90); save(); render(); };
 const nxt = () => S.cyc.find(c => sub(c.sid) && stat(c) != 'Concluído');
-const cdone = () => S.cyc.reduce((a, c) => a + Math.min(cs(c), c.min * 60), 0);
-let DI = 0;
-const dov = (ev, el) => { ev.preventDefault(); el.classList.add('ov'); }, dlv = el => el.classList.remove('ov');
-const dgs = (ev, i) => { DI = i; ev.dataTransfer.setData('text', 'x'); }, dgd = (ev, i) => { ev.preventDefault(); if (DI == i) return; const [x] = S.cyc.splice(DI, 1); S.cyc.splice(i, 0, x); save(); render(); };
-const cvw = v => { S.cv = v; save(); render(); }, osi = k => { S.oi = k; save(); render(); }, rc = i => { S.cyc.splice(i, 1); save(); render(); };
-function addNew() { const n = $('#cn').value.trim(); if (!n) return; const s = { id: U(), name: n, tp: [] }; S.subs.push(s); S.cyc.push({ sid: s.id, min: 90 }); save(); render(); }
-function pick(sid) {
-  const s = sub(sid);
-  mo(`<h3 style="margin:0">${e(s.name)}</h3><p class="mt">Escolha o tópico ou subtópico para iniciar:</p><ul>${s.tp.map(t => `<li><span class="chip ${t.done ? 'ok' : ''}">${t.done ? '✔' : '•'}</span><span class="gr"><b>${e(t.name)}</b></span><button class="b sm" onclick="startT('${sid}','${t.id}')">▶</button></li>${(t.sub || []).map(st => `<li style="padding-left:22px"><span class="chip ${st.done ? 'ok' : ''}">${st.done ? '✔' : '↳'}</span><span class="gr">${e(st.name)}</span><button class="b sm" onclick="startT('${sid}','${st.id}')">▶</button></li>`).join('')}`).join('')}</ul><div class="row"><button class="b" onclick="startT('${sid}',null)">Sem tópico específico</button><button class="b" onclick="cl()">Fechar</button></div>`);
-}
-function hdC() {
-  const n = S.cyc.length, cc = S.cyc.filter(c => stat(c) == 'Concluído').length, tg = S.cyc.reduce((a, c) => a + c.min * 60, 0), dn = cdone(), p = tg ? Math.round(dn / tg * 100) : 0;
-  return hd2('🔄', 'Ciclo de Estudos', 'Arraste as matérias para reordenar. Feche o ciclo e suba de nível.', `<span class="chip ac">${cc}/${n} etapas</span><span class="chip cy">${fH(dn)} de ${fH(tg)}</span>`, ring(p, p + '%', 'do ciclo', 'var(--ac)'));
-}
 function C() {
-  const v = S.cv || 'l', nx = nxt();
-  return `${hdC()}<div class="row"><button class="b ${v == 'l' ? 'on' : ''}" onclick="cvw('l')">☰ Lista</button><button class="b ${v == 'o' ? 'on' : ''}" onclick="cvw('o')">Órbita</button><span class="gr"></span><button class="b" onclick="cf('Redistribuir os tempos do ciclo por peso e desempenho?','smart()')">Sugerir tempos</button><button class="b" onclick="cf('Reiniciar o ciclo? O histórico é mantido.','S.from=Date.now();save();render()')">↻ Reiniciar ciclo</button></div>` + (v == 'o' ? orbit(nx) : lista()) + `<div class="card"><div class="mt">ADICIONAR AO CICLO</div><div class="row"><select id="acs" class="gr">${S.subs.map(s => `<option value="${s.id}">${e(s.name)}</option>`).join('')}</select><input type="number" id="acm" min="5" step="5" value="90" style="width:72px"><span class="mt">min</span><button class="b" onclick="if($('#acs').value){S.cyc.push({sid:$('#acs').value,min:+$('#acm').value||90});save();render()}">+ Adicionar</button></div><div class="row"><input id="cn" class="gr" placeholder="Criar nova matéria e adicionar ao ciclo"><button class="b g" onclick="addNew()">+ Criar</button></div></div>`;
+  return `<div class="hero"><div><h2>🔄 Ciclo de Estudos</h2><p class="qt">Feche o ciclo e avance no edital.</p></div><div class="stripe"></div></div>` +
+    S.cyc.map((c, i) => {
+      const s = sub(c.sid); if (!s) return '';
+      const sec = cs(c), st = stat(c), p = sec / (c.min * 60) * 100;
+      return `<div class="card" style="border-left:3px solid ${sc(c.sid)}"><div class="row"><b class="gr">${i + 1}. ${e(s.name)}</b><span class="chip">${st}</span></div><div class="row">${bar(p)}<span class="mt">${fH(sec)} / ${c.min} min</span><button class="b g sm" onclick="startT('${s.id}',null)">▶ Estudar</button></div></div>`;
+    }).join('');
 }
-function lista() {
-  if (!S.cyc.length) return `<div class="card">${emp('🔄', 'Seu ciclo está vazio', 'Adicione matérias ao ciclo logo abaixo para começar a estudar.')}</div>`;
-  return S.cyc.map((c, i) => {
-    const s = sub(c.sid); if (!s) return '';
-    const sec = cs(c), st = stat(c), p = sec / (c.min * 60) * 100;
-    return `<div class="card dg" style="border-left:3px solid ${sc(c.sid)}" draggable="true" ondragstart="dgs(event,${i})" ondragover="dov(event,this)" ondragleave="dlv(this)" ondrop="dgd(event,${i})"><div class="row"><span class="grip">⠿</span><b class="gr">${i + 1}. ${e(s.name)}</b><span class="chip ${st == 'Concluído' ? 'ok' : st == 'Pendente' ? '' : 'ac'}">${st}</span></div><div class="row">${bar(p, st == 'Concluído' ? 'ok' : '', st == 'Concluído' ? '' : sc(c.sid))}<span class="mt">${fH(sec)} de</span><input type="number" min="5" step="5" value="${c.min}" style="width:72px" onchange="sm(${i},this.value)"><span class="mt">min</span></div><div class="row"><span class="gr"></span><button class="b sm" onclick="pick('${s.id}')">Tópicos</button><button class="b g sm" onclick="startT('${s.id}',null)">▶ Estudar</button><button class="b x sm" onclick="rc(${i})">✕</button></div></div>`;
+
+/* ===== EDITAL ===== */
+let EQ = '';
+const nrm = x => String(x == null ? '' : x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const tk = (s, t, k) => { const x = tpc(s, t); if (!x) return; x[k] = !x[k]; if (k == 'th') x.done = x.th; save(); render(); };
+function E() {
+  const ed = allEditalItems(), dn = ed.filter(x => x.done).length;
+  return `<div class="hero"><div><h2>📋 Edital Verticalizado — PRF</h2><p class="qt">${dn}/${ed.length} concluídos</p></div><div class="stripe"></div></div>
+  <div class="row"><input id="eq" class="gr" placeholder="🔍 Buscar..." value="${e(EQ)}" oninput="EQ=this.value;render()"></div>` +
+  S.subs.map(s => {
+    const it = subItems(s), d = it.filter(t => t.done).length, o = S.eo == s.id || !!EQ;
+    return `<div class="card"><div class="hd" onclick="S.eo=${o ? 'null' : `'${s.id}'`};render()"><b class="gr">${o ? '▾' : '▸'} ${e(s.name)}</b><span class="mt">${d}/${it.length}</span></div>
+    ${o ? `<ul>${s.tp.map(t => `<li><span class="gr">${t.th ? '✅' : '•'} ${e(t.name)}</span>${[['th', 'Teoria'], ['rv', 'Revisão'], ['qs', 'Questões']].map(([k, lb]) => `<label class="ck"><input type="checkbox" ${t[k] ? 'checked' : ''} onchange="tk('${s.id}','${t.id}','${k}')">${lb}</label>`).join('')}<button class="b sm" onclick="startT('${s.id}','${t.id}')">▶</button></li>`).join('')}</ul>` : ''}</div>`;
   }).join('');
 }
-function orbit(nx) {
-  const n = S.cyc.length, oi = S.cyc[S.oi] && sub(S.cyc[S.oi].sid) ? S.oi : Math.max(0, S.cyc.indexOf(nx)), o = S.cyc[oi];
-  if (!o) return `<div class="card">${emp('🔄', 'Seu ciclo está vazio', 'Adicione matérias ao ciclo logo abaixo para começar a estudar.')}</div>`;
-  const tg = S.cyc.reduce((a, c) => a + c.min * 60, 0), p = tg ? Math.round(cdone() / tg * 100) : 0;
-  let h = '';
-  S.cyc.forEach((c, k) => {
-    const s = sub(c.sid); if (!s) return;
-    const a = k / n * 2 * Math.PI - Math.PI / 2, x = 50 + 42 * Math.cos(a), y = 50 + 42 * Math.sin(a), pc = Math.min(100, cs(c) / (c.min * 60) * 100), st = stat(c), cl2 = sc(c.sid);
-    h += `<button class="nd ${nx == c ? 'nx' : ''} ${oi == k ? 'sl' : ''}" style="left:${x}%;top:${y}%;--c:${cl2}" data-k="${k}" onpointerdown="ndp(event,${k})" onclick="if(NDX)return;osi(${k})" ondblclick="if(NDX)return;startT('${c.sid}',null)"><span class="cr" style="background:conic-gradient(${st == 'Concluído' ? 'var(--ok)' : cl2} ${pc * 3.6}deg,var(--bd) 0)"><b>${st == 'Concluído' ? '✔' : k + 1}</b></span><small>${e(s.name)}</small></button>`;
-  });
-  const sec = cs(o), st = stat(o), cl2 = sc(o.sid);
-  return `<div class="orb"><div class="rt"></div><div class="rt2"></div><div class="sun"><b>${p}%</b><small>do ciclo</small></div><div class="nxl">${nx ? `Próxima: <b style="color:var(--tx)">${e(sub(nx.sid)?.name)}</b>` : 'Ciclo concluído!'}</div>${h}</div><p class="mt" style="text-align:center;margin:4px 0 12px">↔ Arraste uma matéria pela órbita para reordenar o ciclo</p><div class="card" style="border-left:3px solid ${cl2}"><div class="mt">ESCOLHA O QUE ESTUDAR</div><div class="row"><select class="gr" onchange="osi(+this.value)">${S.cyc.map((c, k) => `<option value="${k}" ${k == oi ? 'selected' : ''}>${k + 1}. ${e(sub(c.sid)?.name)}</option>`).join('')}</select><span class="chip ${st == 'Concluído' ? 'ok' : st == 'Pendente' ? '' : 'ac'}">${st}</span></div><div class="row"><select id="ot" class="gr">${tOpts(o.sid)}</select><button class="b g" onclick="startT('${o.sid}',$('#ot').value||null)">▶ Iniciar sessão</button></div><div class="row">${bar(sec / (o.min * 60) * 100, st == 'Concluído' ? 'ok' : '', st == 'Concluído' ? '' : cl2)}<span class="mt">${fH(sec)} de</span><input type="number" min="5" step="5" value="${o.min}" style="width:72px" onchange="sm(${oi},this.value)"><span class="mt">min</span><button class="b x sm" onclick="rc(${oi})">✕</button></div></div>`;
-}
-
-/* ===== FUNÇÕES AUXILIARES & CONFIG ===== */
-function tgTheme() {
-  const d = document.documentElement;
-  const c = d.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  d.dataset.theme = S.th = c == 'dark' ? 'light' : 'dark';
-  save();
-}
-function beep() {
-  try {
-    const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator();
-    o.connect(a.destination); o.frequency.value = 880; o.start();
-    setTimeout(() => { o.stop(); a.close(); }, 350);
-  } catch (x) {}
-}
-function fst() {
-  const cv = $('#fcv'); if (!cv || !S.t || !S.t.foco) return;
-  const ctx = cv.getContext('2d');
-  cv.width = cv.clientWidth || innerWidth; cv.height = cv.clientHeight || innerHeight;
-  const g = ctx.createRadialGradient(cv.width / 2, cv.height * .45, 40, cv.width / 2, cv.height * .5, Math.max(cv.width, cv.height) * .7);
-  g.addColorStop(0, '#1c2636'); g.addColorStop(1, '#090d12');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
-}
-function streak() {
-  const ds = new Set(S.ses.filter(x => x.sec > 0).map(x => x.date)), rs = new Set(S.rest || []);
-  let n = 0, d = new Date();
-  if (!ds.has(dk(d)) && !rs.has(dk(d))) d.setDate(d.getDate() - 1);
-  for (let i = 0; i < 4000; i++) {
-    const k = dk(d);
-    if (ds.has(k)) n++;
-    else if (!rs.has(k)) break;
-    d.setDate(d.getDate() - 1);
-  }
-  return n;
-}
-function restT() {
-  S.rest = S.rest || [];
-  const t = today(), i = S.rest.indexOf(t);
-  i < 0 ? S.rest.push(t) : S.rest.splice(i, 1);
-  save(); render();
-}
-function missedDays() {
-  if (!S.ses.length) return 0;
-  const ds = new Set(S.ses.filter(x => x.sec > 0 || x.q).map(x => x.date)), rs = new Set(S.rest || []);
-  const first = [...ds].sort()[0]; if (!first) return 0;
-  let n = 0; const d = new Date(first + 'T12:00:00'), yest = new Date(); yest.setDate(yest.getDate() - 1);
-  const yk = dk(yest);
-  while (dk(d) <= yk) {
-    const k = dk(d);
-    if (!ds.has(k) && !rs.has(k)) n++;
-    d.setDate(d.getDate() + 1);
-  }
-  return n;
-}
-function getAchievements(th, ok, sk, dn, tot, sesN) {
-  return [
-    ['🚀', 'Primeiro Passo', 'Conclua 1 sessão', sesN >= 1],
-    ['⏱️', '10 Horas', 'Acumule 10h de estudo', th >= 10],
-    ['⌛', '50 Horas', 'Acumule 50h de estudo', th >= 50],
-    ['🏆', '100 Horas', 'Acumule 100h de estudo', th >= 100],
-    ['🔥', 'Constância 7d', '7 dias seguidos', sk >= 7],
-    ['⚡', 'Imparável 30d', '30 dias seguidos', sk >= 30],
-    ['🎯', '100 Acertos', '100 questões certas', ok >= 100],
-    ['🎖️', '500 Acertos', '500 questões certas', ok >= 500],
-    ['📘', '25% do Edital', 'Cubra 25% do edital', tot > 0 && dn / tot >= 0.25],
-    ['📚', '50% do Edital', 'Cubra 50% do edital', tot > 0 && dn / tot >= 0.5],
-    ['🛡️', 'Edital Fechado', '100% do edital coberto', tot > 0 && dn >= tot]
-  ];
-}
-function smart() {
-  const tot = S.cyc.reduce((a, c) => a + c.min, 0);
-  const L = S.cyc.map(c => {
-    const s = sub(c.sid), q = qs(c.sid), T = q[0] + q[1], acc = T >= 5 ? q[0] / T : .6;
-    const it = subItems(s), pend = it.length ? it.filter(t => !t.th).length / it.length : .5;
-    return (s.w || 1) * (.5 + (1 - acc) * 1.5) * (.5 + pend);
-  });
-  const z = L.reduce((a, b) => a + b, 0) || 1;
-  S.cyc.forEach((c, i) => c.min = Math.max(15, Math.round(tot * L[i] / z / 5) * 5));
-  save(); render(); toast('Tempos ajustados!');
-}
-function proj() {
-  const ed = allEditalItems(), pend = ed.filter(t => !t.th).length, nTh = ed.filter(t => t.th).length;
-  const stT = S.ses.filter(x => x.tid).reduce((a, x) => a + x.sec, 0) / 3600;
-  const hpt = nTh && stT ? Math.max(.5, stT / nTh) : 2, rem = pend * hpt;
-  const d14 = dk(Date.now() - 14 * 864e5), pace = sum(x => x.date >= d14) / 3600 / 14;
-  let m;
-  if (!pend) m = 'Você já cobriu todos os tópicos do edital na teoria!';
-  else if (!pace) m = 'Registre sessões de estudo para calcular o seu ritmo e a projeção.';
-  else {
-    const dd = Math.ceil(rem / pace);
-    m = `No ritmo dos últimos 14 dias (${pace.toFixed(1)}h/dia), faltam ~${Math.round(rem)}h de teoria: término previsto em <b>${new Date(Date.now() + dd * 864e5).toLocaleDateString('pt-BR')}</b> (${dd} dias).`;
-  }
-  return `<div class="card"><div class="mt">PROJEÇÃO ATÉ A PROVA</div><p style="margin:6px 0">${m}</p></div>`;
-}
-function wkg() {
-  const g = S.wg || 20, h = sum(x => x.date >= wk()) / 3600;
-  return `<div class="card"><div class="mt">META SEMANAL</div><div class="row">${bar(h / g * 100, h >= g ? 'ok' : '')}<b>${h.toFixed(1)}h</b><span class="mt">de</span><input type="number" min="1" value="${g}" style="width:68px" onchange="S.wg=+this.value||20;save();render()"><span class="mt">h</span><button class="b sm ${(S.rest || []).includes(today()) ? 'on' : ''}" onclick="restT()">${(S.rest || []).includes(today()) ? 'Descanso (desmarcar)' : 'Marcar descanso'}</button></div></div>`;
-}
-function schedRev(sid, tid, dt) {
-  const key = sid + ':' + (tid || ''), rs = S.rs = S.rs || {}, st = rs[key] || { iv: 0, ef: 2.5, n: 0 }, ini = { d: 1, m: 3, f: 7, v: 14 };
-  let iv = ini[DF] || 3, ef = st.ef || 2.5, n = st.n || 0;
-  if (RVID && st.iv) {
-    if (DF == 'd') { iv = 1; ef = Math.max(1.3, ef - .2); n = 0; }
-    else if (DF == 'm') { iv = Math.max(2, Math.round(st.iv * 1.2)); n++; }
-    else if (DF == 'f') { iv = Math.max(st.iv + 1, Math.round(st.iv * ef)); n++; }
-    else { iv = Math.max(st.iv + 2, Math.round(st.iv * ef * 1.3)); ef += .15; n++; }
-  }
-  rs[key] = { iv, ef, n };
-  S.rev = S.rev.filter(r => !(r.a && !r.done && r.sid == sid && (r.tid || null) == (tid || null)));
-  S.rev.push({ id: U(), date: dk(new Date(dt + 'T12:00:00').getTime() + iv * 864e5), sid, tid, done: false, a: 1, iv });
-}
-function qk() {
-  mo(`<h3 style="margin:0">Registrar questões</h3><label>Matéria</label><select id="q_s" onchange="rt('q_s','q_t')">${sOpts(S.subs[0]?.id)}</select><label>Tópico (opcional)</label><select id="q_t">${tOpts(S.subs[0]?.id)}</select><div class="row"><div class="gr"><label>Certas</label><input id="q_ok" type="number" min="0" value="0"></div><div class="gr"><label>Erradas</label><input id="q_er" type="number" min="0" value="0"></div></div><label>Data</label><input id="q_d" type="date" value="${today()}"><div class="row"><button class="b g" onclick="svQ()">Registrar</button><button class="b" onclick="cl()">Cancelar</button></div>`);
-}
-function svQ() {
-  const ok = +$('#q_ok').value || 0, er = +$('#q_er').value || 0;
-  if (!ok && !er) return toast('Informe certas ou erradas');
-  const sid = $('#q_s').value, tid = $('#q_t').value || null, dt = $('#q_d').value || today();
-  S.ses.push({ id: U(), sid, tid, date: dt, ts: dt == today() ? Date.now() : new Date(dt + 'T12:00:00').getTime(), sec: 0, ok, er, df: null, q: 1 });
-  if (tid) { const q = tpc(sid, tid); if (q) q.qs = true; }
-  save(); cl(); render(); toast('Questões registradas');
-}
-const qs = (sid, tid) => S.ses.filter(x => x.sid == sid && (!tid || x.tid == tid)).reduce((a, x) => [a[0] + x.ok, a[1] + x.er], [0, 0]);
-const rw = (n, [o, r], ck, ind) => {
-  const T = o + r, p = T ? Math.round(o / T * 100) : null;
-  return `<tr ${ck ? `onclick="${ck}" style="cursor:pointer"` : ''}><td style="padding-left:${ind === 2 ? 44 : ind ? 24 : 8}px">${e(n)}</td><td>${o}</td><td>${r}</td><td style="width:38%">${p == null ? '<span class="mt">—</span>' : bar(p, p < 60 ? 'bad' : p < 75 ? 'wr' : 'ok') + p + '%'}</td></tr>`;
-};
-
-/* ===== EDITAL PRF ===== */
-function E() {
-  const ed = allEditalItems(), dn = ed.filter(x => x.done).length, p = ed.length ? Math.round(dn / ed.length * 100) : 0;
-  return hd2('📋', 'Edital Verticalizado — PRF', 'Organize matérias, tópicos e subtópicos.', `<span class="chip ok">${dn} estudados</span><span class="chip">${ed.length - dn} restantes</span>`, ring(p, p + '%', 'do edital', 'var(--ok)')) +
-  `<div class="row"><input id="ns" placeholder="Nova matéria" class="gr"><button class="b" onclick="addS()">+ Matéria</button></div><div class="row"><input id="eq" class="gr" placeholder="🔍 Buscar matéria, tópico ou subtópico" value="${e(EQ)}" oninput="liveQ(this,'EQ')"></div>` +
-  (S.subs.map(s => {
-    const eqn = nrm(EQ), mS = !eqn || nrm(s.name).includes(eqn);
-    const tpf = mS ? s.tp : s.tp.filter(t => nrm(t.name).includes(eqn) || (t.sub || []).some(st => nrm(st.name).includes(eqn)));
-    if (eqn && !mS && !tpf.length) return '';
-    const it = subItems(s), d = it.filter(t => t.done).length, n = it.length, o = eqn ? true : S.eo == s.id;
-    return `<div class="card" style="border-left:3px solid ${sc(s.id)}">
-      <div class="hd" onclick="S.eo=${o ? 'null' : `'${s.id}'`};render()">
-        <b class="gr">${o ? '▾' : '▸'} ${e(s.name)}</b><span class="mt">${d}/${n}</span>${bar(n ? d / n * 100 : 0, d == n && n ? 'ok' : '', d == n && n ? '' : sc(s.id))}
-      </div>
-      ${o ? `<ul>${tpf.map(t => {
-        const hasSub = t.sub && t.sub.length, tm = !eqn || mS || nrm(t.name).includes(eqn), op = !!TO[t.id] || (eqn && !tm);
-        return `<li>
-          <span class="gr tp-toggle" onclick="TO['${t.id}']=!TO['${t.id}'];render()">
-            <span class="tp-arrow">${hasSub ? (op ? '▾' : '▸') : '•'}</span>
-            <b>${t.th ? '✅ ' : ''}${e(t.name)}</b>
-          </span>
-          ${[['th', 'Teoria'], ['rv', 'Revisão'], ['qs', 'Questões']].map(([k, lb]) => `<label class="ck"><input type="checkbox" ${t[k] ? 'checked' : ''} onchange="tk('${s.id}','${t.id}','${k}')">${lb}</label>`).join('')}
-          <button class="b sm" onclick="addSub('${s.id}','${t.id}')" title="Adicionar subtópico">+ Sub</button>
-          <button class="b sm" onclick="startT('${s.id}','${t.id}')">▶</button>
-          <button class="b x sm" onclick="dT('${s.id}','${t.id}')">✕</button>
-          ${op && hasSub ? `<div class="sublist">${t.sub.filter(st => tm || nrm(st.name).includes(eqn)).map(st => `<div class="subitem">
-            <span class="gr">${st.th ? '✅ ' : '↳ '}${e(st.name)}</span>
-            ${[['th', 'Teoria'], ['rv', 'Revisão'], ['qs', 'Questões']].map(([k, lb]) => `<label class="ck"><input type="checkbox" ${st[k] ? 'checked' : ''} onchange="tk('${s.id}','${st.id}','${k}')">${lb}</label>`).join('')}
-            <button class="b sm" onclick="startT('${s.id}','${st.id}')">▶</button>
-            <button class="b x sm" onclick="dSub('${s.id}','${t.id}','${st.id}')">✕</button>
-          </div>`).join('')}</div>` : ''}
-        </li>`;
-      }).join('')}</ul>
-      <div class="row">
-        <input type="color" value="${sc(s.id)}" onchange="scs('${s.id}',this.value)" style="padding:0;width:36px;height:30px">
-        <input id="nt" placeholder="Novo tópico" class="gr">
-        <button class="b sm" onclick="addT('${s.id}')">+ Tópico</button>
-        <button class="b r sm" onclick="cf('Excluir a matéria e seus tópicos?','dS(\\'${s.id}\\')')">Excluir</button>
-      </div>` : ''}
-    </div>`;
-  }).join('') || emp(EQ ? '🔍' : '📋', EQ ? 'Nada encontrado' : 'Seu edital está vazio', EQ ? 'Tente outro termo de busca.' : 'Adicione matérias acima ou importe um edital completo na guia Mais.'));
-}
-function addS() { const n = $('#ns').value.trim(); if (!n) return; const s = { id: U(), name: n, tp: [] }; S.subs.push(s); S.cyc.push({ sid: s.id, min: 90 }); S.eo = s.id; save(); render(); }
-function addT(sid) { const n = $('#nt').value.trim(); if (!n) return; sub(sid).tp.push({ id: U(), name: n, done: false, sub: [] }); save(); render(); }
-function addSub(sid, tid) {
-  mo(`<h3 style="margin:0">Novo subtópico</h3><input id="ns_sub" placeholder="Ex.: Emprego da crase" style="width:100%;margin:10px 0"><div class="row"><button class="b g" onclick="svSub('${sid}','${tid}')">Adicionar</button><button class="b" onclick="cl()">Cancelar</button></div>`);
-}
-function svSub(sid, tid) {
-  const n = $('#ns_sub').value.trim(); if (!n) return;
-  const t = sub(sid).tp.find(x => x.id == tid);
-  if (t) { t.sub = t.sub || []; t.sub.push({ id: U(), name: n, done: false }); TO[tid] = true; }
-  save(); cl(); render();
-}
-const dT = (s, t) => { sub(s).tp = sub(s).tp.filter(x => x.id != t); save(); render(); };
-const dSub = (s, t, st) => { const tp = sub(s).tp.find(x => x.id == t); if (tp) tp.sub = tp.sub.filter(x => x.id != st); save(); render(); };
-const dS = id => { S.subs = S.subs.filter(s => s.id != id); S.cyc = S.cyc.filter(c => c.sid != id); save(); render(); };
 
 /* ===== REVISÕES ===== */
 function R() {
-  const n = new Date(); S.cal = S.cal || { y: n.getFullYear(), m: n.getMonth() }; S.day = S.day || today();
-  const { y, m } = S.cal, f = new Date(y, m, 1).getDay(), nd = new Date(y, m + 1, 0).getDate();
-  const at = S.rev.filter(r => r.date < today() && !r.done).length, hj = S.rev.filter(r => r.date == today() && !r.done).length;
-  let c = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<i>${x}</i>`).join('') + '<span></span>'.repeat(f);
-  for (let d = 1; d <= nd; d++) {
-    const k = `${y}-${pad(m + 1)}-${pad(d)}`, q = S.rev.filter(r => r.date == k);
-    c += `<button class="dy ${k == S.day ? 'sel' : ''} ${k == today() ? 'td' : ''}" onclick="S.day='${k}';save();render()">${d}${q.length ? `<span class="dot">● ${q.length}</span>` : ''}</button>`;
-  }
-  const L = S.rev.filter(r => r.date == S.day);
-  return hd2('📅', 'Revisões', 'Revisar na hora certa transforma estudo em memória.', `<span class="chip ${at ? 'bd2' : ''}">${at} atrasadas</span><span class="chip ac">${hj} hoje</span>`, `<div class="cd"><b>${at + hj}</b><span class="mt">para revisar</span></div>`) +
-  `<div class="card"><div class="row"><button class="b sm" onclick="cm(-1)">◀</button><b class="gr" style="text-align:center">${new Date(y, m, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</b><button class="b sm" onclick="cm(1)">▶</button></div><div class="cal">${c}</div></div>
-  <div class="card"><b>${new Date(S.day + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</b><ul>${L.map(r => `<li><span class="chip ${r.done ? 'ok' : ''}" onclick="rv('${r.id}')">${r.done ? 'Revisada' : 'Pendente'}</span><span class="gr"><i class="dt" style="background:${sc(r.sid)}"></i>${e(sub(r.sid)?.name)} <span class="mt">· ${e(tpcLabel(r.sid, r.tid))}</span></span>${r.done ? '' : `<button class="b g sm" onclick="startT('${r.sid}',${r.tid ? `'${r.tid}'` : 'null'},'${r.id}')">▶ Revisar</button>`}<button class="b x sm" onclick="S.rev=S.rev.filter(x=>x.id!='${r.id}');save();render()">✕</button></li>`).join('') || `<li style="justify-content:center">${emp('🌿', 'Nenhuma revisão neste dia', 'As revisões são agendadas automaticamente quando você registra uma sessão.')}</li>`}</ul>
-  <div class="row"><select id="r_s" onchange="rt('r_s','r_t')">${sOpts(S.subs[0]?.id)}</select><select id="r_t">${tOpts(S.subs[0]?.id)}</select><button class="b sm" onclick="addR()">+ Revisão</button></div></div>`;
+  const t = today(), L = S.rev.filter(r => !r.done);
+  return `<div class="hero"><div><h2>📅 Revisões</h2><p class="qt">${L.filter(r => r.date <= t).length} pendentes hoje ou atrasadas</p></div><div class="stripe"></div></div>
+  <div class="card"><ul>${L.map(r => `<li><span class="gr"><b>${e(sub(r.sid)?.name)}</b> · ${e(tpcLabel(r.sid, r.tid))} <span class="mt">(${r.date})</span></span><button class="b g sm" onclick="startT('${r.sid}','${r.tid || ''}','${r.id}')">▶ Revisar</button></li>`).join('') || '<li class="mt">Nenhuma revisão pendente.</li>'}</ul></div>`;
 }
-const cm = d => { let { y, m } = S.cal; m += d; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.cal = { y, m }; save(); render(); };
-const rv = id => { const r = S.rev.find(x => x.id == id); if (r.done) { r.done = false; save(); render(); } else openFin({ sid: r.sid, tid: r.tid, min: 30, RV: id }); };
-function addR() { S.rev.push({ id: U(), date: S.day, sid: $('#r_s').value, tid: $('#r_t').value || null, done: false }); save(); render(); }
+function schedRev(sid, tid, dt) {
+  S.rev.push({ id: U(), date: dk(new Date(dt + 'T12:00:00').getTime() + 3 * 864e5), sid, tid, done: false, a: 1 });
+}
 
 /* ===== DESEMPENHO ===== */
-let PD = {}, PIE_DATA = [];
-const setPv = v => { S.pv = v; save(); render(); };
-function pieHover(idx) {
-  const r = PIE_DATA[idx];
-  if (!r) return;
-  const svg = $('#pieSvg'); if (!svg) return;
-  svg.classList.add('has-hov');
-  svg.querySelectorAll('.pie-slice').forEach((el, i) => {
-    const act = i === idx;
-    el.classList.toggle('act', act);
-    if (act) el.style.transform = el.dataset.tx;
-    else el.style.transform = '';
-  });
-  const d = $('#pieDet');
-  if (d) d.innerHTML = `<i class="dt" style="background:${r.col}"></i><b>${e(r.name)}</b> · ${fH(r.sec)}`;
-}
-function pieLeave() {
-  const svg = $('#pieSvg'); if (!svg) return;
-  svg.classList.remove('has-hov');
-  svg.querySelectorAll('.pie-slice').forEach(el => { el.classList.remove('act'); el.style.transform = ''; });
-  const d = $('#pieDet');
-  if (d) d.innerHTML = '<span class="mt">Passe o mouse em uma fatia para ver matéria e horas.</span>';
-}
 function P() {
-  const t = today(), m = t.slice(0, 7), ok = S.ses.reduce((a, x) => a + x.ok, 0), er = S.ses.reduce((a, x) => a + x.er, 0);
+  const ok = S.ses.reduce((a, x) => a + x.ok, 0), er = S.ses.reduce((a, x) => a + x.er, 0);
   const p = ok + er ? Math.round(ok / (ok + er) * 100) : 0;
-  const rows = S.subs.map(s => ({ id: s.id, name: s.name, sec: sum(x => x.sid == s.id), col: sc(s.id) })).filter(x => x.sec > 0);
-  PIE_DATA = rows;
-  const tot = rows.reduce((a, x) => a + x.sec, 0);
-  let pieHtml = emp('🥧', 'Sem dados de tempo ainda', 'Registre sessões de estudo para ver a distribuição por matéria.');
-  if (tot > 0) {
-    let ang = -Math.PI / 2;
-    const slices = rows.map((r, i) => {
-      const fr = r.sec / tot, da = fr * Math.PI * 2, mid = ang + da / 2;
-      const x1 = 100 + 82 * Math.cos(ang), y1 = 100 + 82 * Math.sin(ang);
-      const x2 = 100 + 82 * Math.cos(ang + da), y2 = 100 + 82 * Math.sin(ang + da);
-      const large = da > Math.PI ? 1 : 0;
-      const tx = `translate(${(Math.cos(mid) * 8).toFixed(1)}px, ${(Math.sin(mid) * 8).toFixed(1)}px)`;
-      ang += da;
-      const d = rows.length === 1
-        ? 'M100,18 A82,82 0 1,1 99.9,18 Z'
-        : `M100,100 L${x1.toFixed(1)},${y1.toFixed(1)} A82,82 0 ${large},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z`;
-      return `<path class="pie-slice" d="${d}" fill="${r.col}" data-tx="${tx}" onmouseenter="pieHover(${i})" onmouseleave="pieLeave()"></path>`;
-    }).join('');
-    pieHtml = `<div class="pie-wrap"><svg id="pieSvg" class="pie-svg" viewBox="0 0 200 200">${slices}<circle cx="100" cy="100" r="36" fill="var(--pn)"/><text x="100" y="98" class="pie-center" fill="var(--tx)" font-size="13" font-weight="700">${fH(tot)}</text><text x="100" y="112" class="pie-center" fill="var(--mt)" font-size="8">TOTAL</text></svg></div><div id="pieDet" class="pie-det"><span class="mt">Passe o mouse em uma fatia para ver matéria e horas.</span></div>`;
-  }
-  const pvw = S.pv == 'l' ? 'l' : 'p';
-  const listHtml = tot > 0
-    ? [...rows].sort((a, b) => b.sec - a.sec).map(r => { const pc = r.sec / tot * 100; return `<div style="margin:8px 0"><div class="row" style="margin:0 0 3px"><i class="dt" style="background:${r.col}"></i><b class="gr">${e(r.name)}</b><span class="mt">${fH(r.sec)} · ${Math.round(pc)}%</span></div>${bar(pc, '', r.col)}</div>`; }).join('') + `<div class="mt" style="margin-top:8px;text-align:right">Total: ${fH(tot)}</div>`
-    : emp('🥧', 'Sem dados de tempo ainda', 'Registre sessões de estudo para ver a distribuição por matéria.');
-  const qRows = S.subs.map(s => {
-    const op = !!PD[s.id];
-    let h = rw((op ? '▾ ' : '▸ ') + s.name, qs(s.id), `PD['${s.id}']=!PD['${s.id}'];render()`, false);
-    if (op) {
-      s.tp.forEach(tp => {
-        const subs = tp.sub || [], hs = subs.length > 0, to = !!PT[tp.id];
-        const tq = hs ? subs.reduce((a, st) => { const q = qs(s.id, st.id); return [a[0] + q[0], a[1] + q[1]]; }, qs(s.id, tp.id)) : qs(s.id, tp.id);
-        h += rw((hs ? (to ? '▾ ' : '▸ ') : '• ') + tp.name, tq, hs ? `PT['${tp.id}']=!PT['${tp.id}'];render()` : '', true);
-        if (hs && to) subs.forEach(st => { h += rw('↳ ' + st.name, qs(s.id, st.id), '', 2); });
-      });
-    }
-    return h;
-  }).join('');
-  return hd2('📊', 'Desempenho', 'Acompanhe sua evolução e onde focar mais energia.', `<span class="chip ac">${fH(sum(() => 1))}</span><span class="chip ok">✔ ${ok}</span><span class="chip bd2">✖ ${er}</span><button class="b sm" onclick="openReport()">📄 Relatório</button>`, ring(p, p + '%', 'de acerto', p < 60 ? 'var(--bad)' : p < 75 ? 'var(--wr)' : 'var(--ok)')) +
-  `<div class="grid">${[['Hoje', x => x.date == t], ['Semana', x => x.date >= wk()], ['Mês', x => x.date.slice(0, 7) == m], ['Total', () => 1]].map(([n, f]) => `<div class="card"><div class="mt">${n}</div><div class="k">${fH(sum(f))}</div></div>`).join('')}</div>
-  ${weakCard()}
-  <div class="card"><div class="row"><b class="gr">Distribuição de tempo por matéria</b><button class="b sm ${pvw == 'p' ? 'on' : ''}" onclick="setPv('p')">🥧 Pizza</button><button class="b sm ${pvw == 'l' ? 'on' : ''}" onclick="setPv('l')">☰ Lista</button></div>${pvw == 'l' ? listHtml : pieHtml}</div>
-  <div class="card"><div class="row"><b class="gr">Questões por disciplina</b><span class="mt">Clique na matéria ou no tópico para mostrar/recolher</span></div><table><tr><th>Matéria / Tópico</th><th>✔</th><th>✖</th><th>Aproveit.</th></tr>${qRows}</table></div>` + simCard('sim') + simCard('red');
+  return `<div class="hero"><div><h2>📊 Desempenho</h2><p class="qt">Tempo total: ${fH(sum(() => 1))} · Aproveitamento: ${p}%</p></div><div class="stripe"></div></div>
+  <div class="card"><table><tr><th>Matéria</th><th>Tempo</th><th>✔</th><th>✖</th></tr>${S.subs.map(s => { const l = S.ses.filter(x => x.sid == s.id); return `<tr><td>${e(s.name)}</td><td>${fH(l.reduce((a, x) => a + x.sec, 0))}</td><td>${l.reduce((a, x) => a + x.ok, 0)}</td><td>${l.reduce((a, x) => a + x.er, 0)}</td></tr>`; }).join('')}</table></div>`;
 }
-
-/* ===== SIMULADOS E REDAÇÕES ===== */
-let SD = null, SOK = {}, PT = {};
-const dfmt = d => String(d || '').split('-').reverse().join('/');
-const fmtN = n => (Math.round(n * 10) / 10).toString().replace('.', ',');
-const spct = x => (x.nota != null && x.max) ? x.nota / x.max * 100 : null;
-const sNota = x => x.nota == null ? '—' : fmtN(x.nota) + (x.max ? '/' + fmtN(x.max) + ' (' + Math.round(spct(x)) + '%)' : '');
-const setMeta = (t, k, v) => { S.simMeta = S.simMeta || { sim: {}, red: {} }; (S.simMeta[t] = S.simMeta[t] || {})[k] = v === '' ? null : +v; save(); render(); };
-function simCard(type) {
-  const red = type == 'red', ttl = red ? '✍️ Redações' : '📝 Simulados';
-  const L = S.sim.filter(x => x.type == type).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.ts || 0) - (b.ts || 0));
-  const W = L.filter(x => spct(x) != null);
-  const mt = (S.simMeta && S.simMeta[type]) || {}, mp = mt.v != null && mt.max ? mt.v / mt.max * 100 : null;
-  const last = W[W.length - 1], prev = W[W.length - 2];
-  const best = W.reduce((a, x) => !a || spct(x) > spct(a) ? x : a, null);
-  const avg = W.length ? W.reduce((a, x) => a + spct(x), 0) / W.length : null;
-  let lastTx = '—', lastSub = '';
-  if (last) {
-    lastTx = sNota(last);
-    const parts = [];
-    if (prev) { const d = spct(last) - spct(prev); parts.push(`<span style="color:var(--${d >= 0 ? 'ok' : 'bad'})">${d >= 0 ? '▲ +' : '▼ '}${fmtN(d)} p.p. vs anterior</span>`); }
-    if (mp != null) { const g = mp - spct(last); parts.push(g > 0 ? `faltam ${fmtN(g / 100 * mt.max)} pts p/ a meta` : '<span style="color:var(--ok)">meta batida!</span>'); }
-    lastSub = parts.join(' · ');
-  }
-  const bars = W.slice(-10).map(x => `<div title="${e(x.name)} · ${sNota(x)}"><span>${Math.round(spct(x))}</span><i style="height:${Math.max(3, Math.round(spct(x) * 0.6))}px"></i><span>${x.date.slice(8)}/${x.date.slice(5, 7)}</span></div>`).join('');
-  const chart = W.length > 1 ? `<div class="sb">${bars}${mp != null ? `<div class="mk" style="bottom:${14 + Math.round(Math.min(100, mp) * 0.6)}px" title="Meta"></div>` : ''}</div><div class="mt" style="font-size:11px">Evolução (% da nota máxima)${mp != null ? ' · tracejado = meta' : ''}</div>` : '';
-  const rows = L.slice().reverse().map(x => {
-    const o = !!SOK[x.id], det = red ? `${x.lin ? x.lin + ' linhas' : ''}` : `✔${x.ok || 0} ✖${x.er || 0} ▢${x.bl || 0}`;
-    return `<div style="border-top:1px solid var(--bd);padding:8px 0"><div class="row" style="margin:0"><div class="gr" style="cursor:pointer" onclick="SOK['${x.id}']=!SOK['${x.id}'];render()"><b>${o ? '▾' : '▸'} ${e(x.name)}</b> <span class="mt">· ${dfmt(x.date)}${x.banca ? ' · ' + e(x.banca) : ''}</span></div><span class="chip ac">${sNota(x)}</span><button class="b sm" onclick="openSim('${type}','${x.id}')">✎</button><button class="b x sm" onclick="askDelSim('${x.id}')">✕</button></div><div class="mt">${[det, x.min ? x.min + ' min' : ''].filter(Boolean).join(' · ')}</div>${o ? simDetail(x) : ''}</div>`;
-  }).join('') || emp(red ? '✍️' : '📝', red ? 'Nenhuma redação ainda' : 'Nenhum simulado ainda', red ? 'Registre sua primeira redação para acompanhar nota e evolução.' : 'Registre seu primeiro simulado para acompanhar nota, acertos por matéria e evolução.', '+ Registrar', `openSim('${type}')`);
-  let aggHtml = '';
-  if (!red) {
-    const agg = {}; L.forEach(x => Object.entries(simBy(x)).forEach(([k, a]) => { const t = agg[k] = agg[k] || [0, 0, 0]; t[0] += a[0]; t[1] += a[1]; t[2] += a[2]; }));
-    const ks = Object.keys(agg);
-    if (ks.length) {
-      const o = !!SOK.agg;
-      aggHtml = `<div style="border-top:1px solid var(--bd);padding:8px 0"><div class="row" style="margin:0;cursor:pointer" onclick="SOK.agg=!SOK.agg;render()"><b class="gr">${o ? '▾' : '▸'} Acertos por matéria (todos os simulados)</b></div>${o ? `<table style="margin-top:6px"><tr><th>Matéria</th><th>✔</th><th>✖</th><th>▢</th><th>Aprov.</th></tr>${ks.map(k => { const [c, er, b] = agg[k], t = c + er + b; return `<tr><td>${e(sub(k)?.name || '(removida)')}</td><td>${c}</td><td>${er}</td><td>${b}</td><td>${t ? Math.round(c / t * 100) : 0}%</td></tr>`; }).join('')}</table>` : ''}</div>`;
-    }
-  }
-  const kv = (l, v, sb) => `<div class="sk"><small>${l}</small><b>${v}</b><em class="mt">${sb || ''}</em></div>`;
-  return `<div class="card"><div class="row"><b class="gr">${ttl}</b>${red ? '' : '<button class="b sm" onclick="cmpSim()">⚖ Comparar</button>'}<button class="b g sm" onclick="openSim('${type}')">+ Registrar</button></div>
-  <div class="row"><span class="mt">Meta de nota</span><input type="number" step="any" min="0" value="${mt.v ?? ''}" placeholder="ex.: 80" style="width:84px" onchange="setMeta('${type}','v',this.value)"><span class="mt">de</span><input type="number" step="any" min="0" value="${mt.max ?? ''}" placeholder="máx." style="width:84px" onchange="setMeta('${type}','max',this.value)">${mp != null ? `<span class="mt">(${Math.round(mp)}%)</span>` : ''}</div>
-  <div class="grid">${kv('Última nota', lastTx, lastSub)}${kv('Melhor nota', best ? sNota(best) : '—', best ? e(best.name) : '')}${kv('Média', avg != null ? Math.round(avg) + '%' : '—', W.length ? 'em ' + W.length + ' nota(s)' : '')}${kv('Realizados', L.length, '')}</div>${chart}${aggHtml}${rows}</div>`;
-}
-function simBy(x) {
-  const by = {};
-  if ((x.qs || []).length) x.qs.forEach(q => { const b = by[q.m] = by[q.m] || [0, 0, 0]; b[q.r == 'c' ? 0 : q.r == 'e' ? 1 : 2]++; });
-  else Object.entries(x.mat || {}).forEach(([k, a]) => { by[k] = a; });
-  return by;
-}
-function simDetail(x) {
-  let h = '';
-  const qq = x.qs || [];
-  const by = simBy(x);
-  if (Object.keys(by).length) {
-    h += `<table style="margin-top:6px"><tr><th>Matéria</th><th>✔</th><th>✖</th><th>▢</th><th>Aprov.</th></tr>${Object.entries(by).map(([m, [c, er, b]]) => `<tr><td>${e(sub(m)?.name || '(removida)')}</td><td>${c}</td><td>${er}</td><td>${b}</td><td>${Math.round(c / (c + er + b) * 100)}%</td></tr>`).join('')}</table>`;
-  }
-  if (qq.length) {
-    h += `<div class="ql">${qq.map((q, i) => `<div style="padding:2px 0">${q.r == 'c' ? '✔' : q.r == 'e' ? '✖' : '▢'} <b>${i + 1}</b> · ${e(sub(q.m)?.name || '(removida)')}${q.o ? ' · <span class="mt">' + e(q.o) + '</span>' : ''}</div>`).join('')}</div>`;
-  }
-  if ((x.crit || []).length) h += `<div style="margin-top:6px">${x.crit.map(c => `<div class="mt">• ${e(c.n || 'Critério')}: <b style="color:var(--tx)">${c.v == null ? '—' : fmtN(c.v)}${c.max ? '/' + fmtN(c.max) : ''}</b></div>`).join('')}</div>`;
-  if (x.obs) h += `<div style="margin-top:6px;white-space:pre-wrap">${e(x.obs)}</div>`;
-  return h ? `<div style="margin-top:4px">${h}</div>` : '';
-}
-function openSim(type, id) {
-  const r = id ? S.sim.find(x => x.id == id) : null, red = type == 'red';
-  SD = { type, id: r ? r.id : null, qs: r ? JSON.parse(JSON.stringify(r.qs || [])) : [], crit: r ? JSON.parse(JSON.stringify(r.crit || [])) : [], mat: r && r.mat ? Object.fromEntries(Object.entries(r.mat).map(([k, a]) => [k, { ok: a[0], er: a[1], bl: a[2] }])) : {} };
-  const v = (k, d = '') => r && r[k] != null ? e(r[k]) : d;
-  mo(`<h3 style="margin:0">${r ? 'Editar' : 'Registrar'} ${red ? 'redação' : 'simulado'}</h3>
-  <label>${red ? 'Tema / título' : 'Nome do simulado'}</label><input id="s_n" value="${v('name')}" placeholder="${red ? 'Ex.: Redação 03 — Segurança viária' : 'Ex.: Simulado 05 — Cebraspe'}">
-  <div class="row"><div class="gr"><label>Data</label><input id="s_d" type="date" value="${r ? r.date : today()}"></div><div class="gr"><label>Tempo (min)</label><input id="s_t" type="number" min="0" value="${v('min')}"></div></div>
-  <div class="row"><div class="gr"><label>Nota obtida</label><input id="s_nota" type="number" step="any" min="0" value="${v('nota')}"></div><div class="gr"><label>Nota máxima</label><input id="s_max" type="number" step="any" min="0" value="${v('max')}"></div></div>
-  <label>Banca / origem (opcional)</label><input id="s_b" value="${v('banca')}">
-  ${red ? `<div class="row"><div class="gr"><label>Nº de linhas</label><input id="s_lin" type="number" min="0" value="${v('lin')}"></div></div><label>Critérios avaliados (opcional — se a nota ficar vazia, uso a soma)</label><div id="s_cl"></div><div class="row"><button class="b sm" onclick="scAdd()">+ Critério</button></div>`
-  : `<div class="row"><div class="gr"><label>Certas</label><input id="s_ok" type="number" min="0" value="${v('ok', 0)}"></div><div class="gr"><label>Erradas</label><input id="s_er" type="number" min="0" value="${v('er', 0)}"></div><div class="gr"><label>Em branco</label><input id="s_bl" type="number" min="0" value="${v('bl', 0)}"></div></div><div id="s_qsum" class="mt" style="margin-top:6px"></div><label>Acertos por matéria (opcional)</label><div id="s_ml"></div><label>Detalhe de cada questão (opcional)</label><div id="s_ql"></div><div class="row"><button class="b sm" onclick="sqAdd(1)">+ Questão</button><button class="b sm" onclick="sqAdd(10)">+ 10 questões</button></div>`}
-  <label>Observações</label><textarea id="s_o" style="width:100%;height:64px" placeholder="Pontos a melhorar, impressões...">${r ? e(r.obs || '') : ''}</textarea>
-  <div class="row"><button class="b g" onclick="svSim()">Salvar</button><button class="b" onclick="cl()">Cancelar</button></div>`);
-  red ? scRender() : sqRender();
-}
-function sqRender() {
-  const box = $('#s_ql'); if (!box) return;
-  box.innerHTML = SD.qs.map((q, i) => `<div class="sq"><span class="mt">${i + 1}</span><select onchange="SD.qs[${i}].m=this.value;sqSum()">${sOpts(q.m)}</select><select onchange="SD.qs[${i}].r=this.value;sqSum()"><option value="c" ${q.r == 'c' ? 'selected' : ''}>✔ Certa</option><option value="e" ${q.r == 'e' ? 'selected' : ''}>✖ Errada</option><option value="b" ${q.r == 'b' ? 'selected' : ''}>▢ Em branco</option></select><button class="b x sm" onclick="SD.qs.splice(${i},1);sqRender()">✕</button><input class="o" value="${e(q.o || '')}" placeholder="Tópico / motivo do erro" oninput="SD.qs[${i}].o=this.value"></div>`).join('');
-  smRender();
-  sqSum();
-}
-function matCalc() {
-  const by = {};
-  if (SD.qs.length) { SD.qs.forEach(q => { const b = by[q.m] = by[q.m] || [0, 0, 0]; b[q.r == 'c' ? 0 : q.r == 'e' ? 1 : 2]++; }); return { by, src: 'q' }; }
-  S.subs.forEach(s => { const m = SD.mat[s.id]; if (m && (+m.ok || +m.er || +m.bl)) by[s.id] = [+m.ok || 0, +m.er || 0, +m.bl || 0]; });
-  return { by, src: Object.keys(by).length ? 'm' : '' };
-}
-function smRender() {
-  const box = $('#s_ml'); if (!box) return;
-  const { by, src } = matCalc();
-  box.innerHTML = S.subs.length ? `<div class="sm4 mt" style="font-size:11.5px"><span>Matéria</span><span>✔ certas</span><span>✖ erradas</span><span>▢ branco</span></div>` + S.subs.map(s => {
-    const m = SD.mat[s.id], v = src == 'q' ? (by[s.id] || [0, 0, 0]) : (m ? [m.ok, m.er, m.bl] : ['', '', '']);
-    return `<div class="sm4"><span title="${e(s.name)}"><i class="dt" style="background:${sc(s.id)}"></i>${e(s.name)}</span>${['ok', 'er', 'bl'].map((k, j) => `<input type="number" min="0" id="m_${s.id}_${j}" value="${v[j] ?? ''}" placeholder="0" ${src == 'q' ? 'readonly' : ''} oninput="smSet('${s.id}','${k}',this.value)">`).join('')}</div>`;
-  }).join('') : '<p class="mt">Cadastre matérias no edital.</p>';
-}
-function smSet(sid, k, v) { (SD.mat[sid] = SD.mat[sid] || {})[k] = v === '' ? null : +v; sqSum(); }
-function sqSum() {
-  const { by, src } = matCalc();
-  let c = 0, er = 0, b = 0; Object.values(by).forEach(a => { c += a[0]; er += a[1]; b += a[2]; });
-  const sm = $('#s_qsum');
-  if (sm) sm.textContent = src == 'q' ? `${SD.qs.length} questões · ✔ ${c} · ✖ ${er} · ▢ ${b} (matérias e totais seguem a lista de questões)` : src == 'm' ? `Somando as matérias: ✔ ${c} · ✖ ${er} · ▢ ${b} (os totais seguem as matérias)` : '';
-  ['ok', 'er', 'bl'].forEach((k, i) => { const inp = $('#s_' + k); if (!inp) return; if (src) { inp.value = [c, er, b][i]; inp.readOnly = true; } else inp.readOnly = false; });
-  if (src == 'q') S.subs.forEach(s => [0, 1, 2].forEach(j => { const inp = $(`#m_${s.id}_${j}`); if (inp) inp.value = (by[s.id] || [0, 0, 0])[j]; }));
-}
-function sqAdd(n) {
-  const m = SD.qs.length ? SD.qs[SD.qs.length - 1].m : S.subs[0]?.id;
-  for (let i = 0; i < n; i++) SD.qs.push({ m, r: 'c', o: '' });
-  sqRender();
-}
-function scRender() {
-  const box = $('#s_cl'); if (!box) return;
-  box.innerHTML = SD.crit.map((c, i) => `<div class="crt"><input value="${e(c.n || '')}" placeholder="Ex.: Domínio da norma culta" oninput="SD.crit[${i}].n=this.value"><input type="number" step="any" min="0" value="${c.v ?? ''}" placeholder="nota" oninput="SD.crit[${i}].v=this.value===''?null:+this.value"><input type="number" step="any" min="0" value="${c.max ?? ''}" placeholder="máx." oninput="SD.crit[${i}].max=this.value===''?null:+this.value"><button class="b x sm" onclick="SD.crit.splice(${i},1);scRender()">✕</button></div>`).join('');
-}
-const scAdd = () => { SD.crit.push({ n: '', v: null, max: null }); scRender(); };
-function svSim() {
-  const type = SD.type, red = type == 'red', num = id => { const x = $(id); return !x || x.value === '' ? null : +x.value; };
-  const old = SD.id ? S.sim.find(x => x.id == SD.id) : null;
-  let nota = num('#s_nota'), max = num('#s_max');
-  const crit = SD.crit.filter(c => (c.n || '').trim() || c.v != null);
-  if (red && crit.length) {
-    if (nota == null) nota = crit.reduce((a, c) => a + (+c.v || 0), 0);
-    if (max == null) { const m = crit.reduce((a, c) => a + (+c.max || 0), 0); max = m || null; }
-  }
-  let ok = num('#s_ok') || 0, er = num('#s_er') || 0, bl = num('#s_bl') || 0, mat = {};
-  if (!red) { const mc = matCalc(); if (mc.src) { ok = er = bl = 0; Object.values(mc.by).forEach(a => { ok += a[0]; er += a[1]; bl += a[2]; }); if (mc.src == 'm') mat = mc.by; } }
-  const dt = $('#s_d').value || today();
-  const rec = {
-    id: old ? old.id : U(), type, date: dt, ts: old ? old.ts : Date.now(),
-    name: $('#s_n').value.trim() || ((red ? 'Redação ' : 'Simulado ') + (S.sim.filter(x => x.type == type).length + (old ? 0 : 1))),
-    banca: $('#s_b').value.trim(), min: num('#s_t'), nota, max, obs: $('#s_o').value.trim(),
-    ok: red ? 0 : ok, er: red ? 0 : er, bl: red ? 0 : bl, mat: red ? {} : mat, qs: red ? [] : SD.qs.slice(), crit: red ? crit : [], lin: red ? num('#s_lin') : null
-  };
-  if (old) S.sim[S.sim.indexOf(old)] = rec; else S.sim.push(rec);
-  save(); cl(); render(); toast(red ? 'Redação registrada' : 'Simulado registrado');
-}
-const askDelSim = id => cf('Remover este registro?', `delSim('${id}')`);
-const delSim = id => { S.sim = S.sim.filter(x => x.id != id); save(); render(); };
 
 /* ===== HISTÓRICO ===== */
-const hcm = d => { let { y, m } = S.hcal; m += d; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.hcal = { y, m }; save(); render(); };
 function H() {
-  const DL = { v: 'Muito fácil', f: 'Fácil', m: 'Médio', d: 'Difícil' };
-  const n = new Date(); S.hcal = S.hcal || { y: n.getFullYear(), m: n.getMonth() }; S.hday = S.hday || today();
-  const { y, m } = S.hcal, f = new Date(y, m, 1).getDay(), nd = new Date(y, m + 1, 0).getDate();
-  let c = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<i>${x}</i>`).join('') + '<span></span>'.repeat(f);
-  for (let d = 1; d <= nd; d++) {
-    const k = `${y}-${pad(m + 1)}-${pad(d)}`, ds = S.ses.filter(x => x.date == k), sec = ds.reduce((a, x) => a + x.sec, 0);
-    c += `<button class="dy c2 ${ds.length ? 'has' : ''} ${k == S.hday ? 'sel' : ''} ${k == today() ? 'td' : ''}" onclick="S.hday='${k}';save();render()">${d}${ds.length ? `<span class="dot">● ${ds.length}</span>` : ''}</button>`;
-  }
-  const daySes = S.ses.filter(x => x.date == S.hday);
-  const dSec = daySes.reduce((a, x) => a + x.sec, 0), dOk = daySes.reduce((a, x) => a + x.ok, 0), dEr = daySes.reduce((a, x) => a + x.er, 0);
-  return hd2('🕘', 'Histórico', 'Registro completo das suas sessões de estudo.', `<span class="chip ac">${S.ses.filter(x => x.date == today()).length} hoje</span><span class="chip">${fH(sum(() => 1))} no total</span>`, `<div class="cd"><b>${S.ses.length}</b><span class="mt">${S.ses.length == 1 ? 'sessão feita' : 'sessões feitas'}</span></div>`) +
-  `<div class="card"><div class="row"><button class="b sm" onclick="hcm(-1)">◀</button><b class="gr" style="text-align:center">${new Date(y, m, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</b><button class="b sm" onclick="hcm(1)">▶</button></div><div class="cal">${c}</div></div>
-  <div class="card"><div class="row"><b class="gr">${new Date(S.hday + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="chip ac">${fH(dSec)}</span><span class="chip ok">✔ ${dOk}</span><span class="chip bd2">✖ ${dEr}</span></div>${daySes.length ? daySes.map(x => `<div class="mt" style="padding:4px 0;border-top:1px solid var(--bd)"><button class="b sm" style="float:right;margin-left:8px" onclick="editSes('${x.id}')" title="Editar sessão">✎</button><i class="dt" style="background:${sc(x.sid)}"></i><b style="color:var(--tx)">${sn(x)}</b> · ${e(tpcLabel(x.sid, x.tid))} · ${x.q ? 'só questões' : fH(x.sec)} · ✔${x.ok} ✖${x.er}${x.obs ? ' · ' + e(x.obs) : ''}</div>`).join('') : emp('📭', 'Sem estudo neste dia', 'Escolha outro dia no calendário ou registre uma sessão.')}</div>` +
-  `<div class="row"><button class="b g" onclick="openFin({sid:S.subs[0]?.id,min:60})">+ Adicionar sessão</button></div>` +
-  histFilter() + (hFiltered().sort((a, b) => b.ts - a.ts).map(x => `<div class="card" style="border-left:3px solid ${sc(x.sid)}"><div class="row"><b class="gr">${sn(x)}</b><span class="mt">${x.date.split('-').reverse().join('/')}</span><button class="b sm" onclick="editSes('${x.id}')" title="Editar sessão">✎</button><button class="b x sm" onclick="cf('Remover esta sessão?','S.ses=S.ses.filter(y=>y.id!=\\'${x.id}\\');save();render()')">✕</button></div><div class="mt">${e(tpcLabel(x.sid, x.tid))} · ${x.q ? 'só questões' : fH(x.sec)} · ✔${x.ok} ✖${x.er}${x.df && DL[x.df] ? ' · ' + DL[x.df] : ''}${x.fc ? ' · Flashcard' : ''}</div>${x.obs ? `<div style="margin-top:6px;white-space:pre-wrap">${e(x.obs)}</div>` : ''}</div>`).join('') || `<div class="card">${S.ses.length ? emp('🔍', 'Nada encontrado', 'Nenhuma sessão combina com esses filtros.') : emp('🕘', 'Nenhuma sessão ainda', 'Suas sessões de estudo aparecem aqui assim que você registrar a primeira.')}</div>`);
+  return `<div class="hero"><div><h2>🕘 Histórico</h2><p class="qt">${S.ses.length} sessões registradas</p></div><div class="stripe"></div></div>` +
+    S.ses.slice().sort((a, b) => b.ts - a.ts).map(x => `<div class="card"><div class="row"><b class="gr">${e(sub(x.sid)?.name || '(removida)')}</b><span class="mt">${x.date}</span></div><div class="mt">${fH(x.sec)} · ✔ ${x.ok} ✖ ${x.er}${x.obs ? ' · ' + e(x.obs) : ''}</div></div>`).join('');
 }
 
-/* ===== MAIS / BACKUP ===== */
-const setNav = v => { S.nav = v; if (v == 'left') document.documentElement.dataset.nav = 'left'; else delete document.documentElement.dataset.nav; save(); render(); };
-function applyCustomAccent(h) {
-  const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16);
-  let st = document.getElementById('acc-style');
-  if (!st) { st = document.createElement('style'); st.id = 'acc-style'; document.head.appendChild(st); }
-  st.textContent = `:root[data-accent=custom]{--ac:${h};--ac-soft:rgba(${r},${g},${b},.15)}:root[data-theme=light][data-accent=custom]{--ac:color-mix(in srgb,${h} 78%,#000);--ac-soft:rgba(${r},${g},${b},.13)}`;
-  document.documentElement.dataset.accent = 'custom';
-}
-const setCustom = (h, live) => { S.accHex = h; S.acc = 'custom'; applyCustomAccent(h); if (!live) { save(); render(); } };
-const setAccent = a => { S.acc = a; if (a === 'orig') delete document.documentElement.dataset.accent; else document.documentElement.dataset.accent = a; save(); render(); };
+/* ===== MAIS ===== */
 function M() {
-  const curA = S.acc || 'orig';
-  const accs = [['orig', 'Original', '#c9a227'], ['green', 'Verde', '#2ecc71'], ['red', 'Vermelho', '#e74c3c'], ['blue', 'Azul', '#3b82f6'], ['purple', 'Roxo', '#a855f7'], ['orange', 'Laranja', '#f59e0b']];
-  return hd2('🧰', 'Ferramentas', 'Backup dos dados e configurações.', '') +
-  `<div class="card"><div class="mt">COR DA PLATAFORMA</div><div class="row" style="margin-top:8px">${accs.map(([k, n, c]) => `<button class="acc-btn ${curA == k ? 'on' : ''}" onclick="setAccent('${k}')"><span class="acc-dot" style="background:${c}"></span>${n}</button>`).join('')}<label class="acc-btn ${curA == 'custom' ? 'on' : ''}" style="cursor:pointer"><span class="acc-dot" style="background:${S.accHex || '#c9a227'}"></span>Escolher cor <input type="color" value="${S.accHex || '#c9a227'}" oninput="setCustom(this.value,true)" onchange="setCustom(this.value)" style="padding:0;width:36px;height:26px;margin-left:6px;vertical-align:middle"></label></div></div>
-  <div class="card"><div class="mt">POSIÇÃO DAS GUIAS</div><div class="row" style="margin-top:8px"><button class="acc-btn ${S.nav != 'left' ? 'on' : ''}" onclick="setNav('top')">⬆ Parte superior</button><button class="acc-btn ${S.nav == 'left' ? 'on' : ''}" onclick="setNav('left')">◀ Lateral esquerda</button></div><p class="mt" style="margin:8px 0 0">Em telas estreitas (celular) as guias ficam sempre na parte superior.</p></div>
-  <div class="card"><div class="mt">BACKUP E RESTAURAÇÃO</div><p class="mt">Os dados ficam salvos localmente e no Firebase (quando você está logado).</p><button class="b g" onclick="bkp()">Backup / Restaurar</button></div>
-  <div class="card"><div class="mt">IMPORTAR EDITAL</div><p class="mt">Importe matérias, tópicos e subtópicos de uma vez. Baixe o modelo, peça para uma IA converter o seu edital naquele formato e importe o resultado.</p><div class="row"><button class="b g" onclick="impEdital()">⬆ Importar edital</button><button class="b" onclick="dlFile('modelo-edital-prf.txt', MODEL_TXT)">⬇ Modelo (.txt)</button><button class="b" onclick="dlFile('modelo-edital-prf.json', MODEL_JSON, 'application/json')">⬇ Modelo (.json)</button></div></div>
-  <div class="card"><div class="mt">POMODORO</div><div class="row"><span>Foco de</span><input type="number" min="0" value="${S.pomo || 0}" style="width:76px" onchange="S.pomo=+this.value||0;save()"><span class="mt">min (0 = desligado).</span></div></div>`;
+  return `<div class="hero"><div><h2>🧰 Ferramentas</h2></div><div class="stripe"></div></div>
+  <div class="card"><button class="b g" onclick="bkp()">Backup / Restaurar JSON</button></div>`;
 }
 function bkp() {
-  mo(`<h3 style="margin:0">Backup</h3><p class="mt">Copie ou cole o texto abaixo para fazer backup ou restaurar seus dados.</p><textarea id="bk" style="width:100%;height:170px">${e(JSON.stringify(S))}</textarea><div class="row"><button class="b g" onclick="$('#bk').select();document.execCommand('copy');toast('Copiado')">Copiar</button><button class="b" onclick="rst()">Restaurar</button><button class="b" onclick="cl()">Fechar</button></div>`);
+  mo(`<h3>Backup</h3><textarea id="bk" style="width:100%;height:170px">${e(JSON.stringify(S))}</textarea><div class="row"><button class="b g" onclick="rst()">Restaurar</button><button class="b" onclick="cl()">Fechar</button></div>`);
 }
 function rst() {
   try {
@@ -1525,305 +913,29 @@ function rst() {
   } catch (x) { toast('Backup inválido.'); }
 }
 
-/* ===== EXTRAS: busca, constância, pontos fracos, comparação e relatório ===== */
-const sn = x => e(sub(x.sid)?.name || '(removida)') + (x.rv ? ' - <span style="color:var(--ac)">REVISÃO</span>' : '');
-let EID = null;
-function editSes(id) {
-  const x = S.ses.find(y => y.id == id); if (!x) return;
-  EID = id; DF = x.df || 'm'; FCD = !!x.fc;
-  mo(`<h3 style="margin:0">Editar sessão</h3>
-    <label>Matéria</label><select id="e_s" onchange="rt('e_s','e_t')">${sOpts(x.sid)}</select>
-    <label>Tópico / Subtópico</label><select id="e_t">${tOpts(x.sid, x.tid)}</select>
-    <div class="row"><div class="gr"><label>Data</label><input id="e_d" type="date" value="${x.date}"></div>${x.q ? '' : `<div class="gr"><label>Tempo (min)</label><input id="e_m" type="number" min="0" value="${Math.round(x.sec / 60)}"></div>`}</div>
-    <div class="row"><div class="gr"><label>Questões certas</label><input id="e_ok" type="number" min="0" value="${x.ok || 0}"></div><div class="gr"><label>Erradas</label><input id="e_er" type="number" min="0" value="${x.er || 0}"></div></div>
-    ${x.q ? '' : `<label>Dificuldade</label><div class="row">${[['v', 'Muito fácil'], ['f', 'Fácil'], ['m', 'Médio'], ['d', 'Difícil']].map(([k, n]) => `<button class="b ${k == DF ? 'on' : ''}" onclick="DF='${k}';this.parentNode.querySelectorAll('button:not(.fcbtn)').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${n}</button>`).join('')}<button class="b fcbtn ${FCD ? 'on' : ''}" onclick="FCD=!FCD;this.classList.toggle('on')">Flashcard</button></div>`}
-    <div class="row"><label style="margin:0"><input type="checkbox" id="e_rv" style="width:auto" ${x.rv ? 'checked' : ''}> Esta sessão é uma revisão (não conta no ciclo)</label></div>
-    <label>Observações</label><textarea id="e_o" style="width:100%;height:70px" placeholder="Anotações da sessão...">${e(x.obs || '')}</textarea>
-    <div class="row"><button class="b g" onclick="svE()">Salvar alterações</button><button class="b" onclick="cl()">Cancelar</button></div>`);
+/* ===== QUESTÕES RÁPIDAS & UTILITÁRIOS ===== */
+function qk() {
+  mo(`<h3>Registrar questões</h3><label>Matéria</label><select id="q_s">${sOpts(S.subs[0]?.id)}</select><div class="row"><div class="gr"><label>Certas</label><input id="q_ok" type="number" min="0" value="0"></div><div class="gr"><label>Erradas</label><input id="q_er" type="number" min="0" value="0"></div></div><div class="row"><button class="b g" onclick="svQ()">Salvar</button><button class="b" onclick="cl()">Cancelar</button></div>`);
 }
-function svE() {
-  const x = S.ses.find(y => y.id == EID); if (!x) return cl();
-  const sid = $('#e_s').value; if (!sid) return toast('Escolha a matéria');
-  const tid = $('#e_t').value || null, dt = $('#e_d').value || x.date, ok = +$('#e_ok').value || 0, er = +$('#e_er').value || 0;
-  const chg = sid != x.sid || tid != (x.tid || null);
-  if (dt != x.date) { x.date = dt; x.ts = dt == today() ? Date.now() : new Date(dt + 'T12:00:00').getTime(); }
-  x.sid = sid; x.tid = tid; x.ok = ok; x.er = er; x.obs = ($('#e_o').value || '').trim(); x.rv = $('#e_rv').checked ? 1 : 0;
-  if (!x.q) { x.sec = (+$('#e_m').value || 0) * 60; x.df = DF; x.fc = FCD; }
-  if (chg && tid) { const q = tpc(sid, tid); if (q) { if (!x.q) { q.done = true; q.th = true; } if (ok + er > 0) q.qs = true; } }
-  if (!S.cyc.find(c => c.sid == sid)) S.cyc.push({ sid, min: 90 });
-  save(); cl(); ui(); render(); toast('Sessão atualizada');
+function svQ() {
+  const sid = $('#q_s').value, ok = +$('#q_ok').value || 0, er = +$('#q_er').value || 0;
+  S.ses.push({ id: U(), sid, tid: null, date: today(), ts: Date.now(), sec: 0, ok, er, q: 1 });
+  save(); cl(); render(); toast('Questões registradas');
 }
-let NDX = false, ND = null;
-function ndp(ev, k) {
-  if (ev.button > 0) return;
-  const el = ev.currentTarget, orb = el.parentElement;
-  ND = { k, el, orb, r: orb.getBoundingClientRect(), x0: ev.clientX, y0: ev.clientY, on: false, slot: k };
-  document.addEventListener('pointermove', ndm); document.addEventListener('pointerup', ndu); document.addEventListener('pointercancel', ndu);
+function tgTheme() {
+  const d = document.documentElement;
+  const c = d.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  d.dataset.theme = S.th = c == 'dark' ? 'light' : 'dark';
+  save();
 }
-function ndm(ev) {
-  if (!ND) return;
-  if (!ND.on) { if (Math.hypot(ev.clientX - ND.x0, ev.clientY - ND.y0) < 8) return; ND.on = true; ND.el.classList.add('dr'); }
-  ev.preventDefault();
-  const r = ND.r, x = ev.clientX - r.left, y = ev.clientY - r.top, n = S.cyc.length, dx = x - r.width / 2, dy = y - r.height / 2;
-  ND.el.style.left = x + 'px'; ND.el.style.top = y + 'px';
-  const ang = (Math.atan2(dy, dx) + Math.PI / 2 + 2 * Math.PI) % (2 * Math.PI);
-  ND.slot = Math.hypot(dx, dy) < r.width * .12 ? -1 : Math.round(ang / (2 * Math.PI / n)) % n;
-  ND.orb.querySelectorAll('.nd').forEach(b => b.classList.toggle('ov', +b.dataset.k == ND.slot && +b.dataset.k != ND.k));
-}
-function ndu() {
-  document.removeEventListener('pointermove', ndm); document.removeEventListener('pointerup', ndu); document.removeEventListener('pointercancel', ndu);
-  const d = ND; ND = null; if (!d || !d.on) return;
-  NDX = true; setTimeout(() => { NDX = false; }, 80);
-  if (d.slot >= 0 && d.slot != d.k) {
-    const cur = S.cyc[S.oi], [x] = S.cyc.splice(d.k, 1); S.cyc.splice(d.slot, 0, x);
-    if (cur) S.oi = Math.max(0, S.cyc.indexOf(cur));
-    save();
-  }
-  render();
-}
-let EQ = '', HF = { sid: '', per: 'all', q: '' }, RP = { per: 'm' };
-const nrm = x => String(x == null ? '' : x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const emp = (ic, ti, tx, bt, oc) => `<div class="emp"><i>${ic}</i><b>${ti}</b><p>${tx}</p>${bt ? `<button class="b g sm" onclick="${oc}">${bt}</button>` : ''}</div>`;
-function liveQ(el, key) {
-  const p = el.selectionStart;
-  if (key == 'EQ') EQ = el.value; else HF.q = el.value;
-  render();
-  const n = $('#' + el.id); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (x) {} }
-}
-function cu() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('#mn .cd b, #mn .rg b, #mn .sun b').forEach(n => {
-    const m = n.textContent.trim().match(/^(\d+)(%?)$/); if (!m) return;
-    const to = +m[1], sf = m[2]; if (to < 1) return;
-    const t0 = performance.now(), D = 700;
-    const step = t => { const k = Math.min(1, (t - t0) / D); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + sf; if (k < 1) requestAnimationFrame(step); };
-    n.textContent = '0' + sf; requestAnimationFrame(step);
-  });
-}
-/* Filtros do histórico */
-function hFiltered() {
-  const q = nrm(HF.q), now = Date.now();
-  const lim = HF.per == '7' ? dk(now - 6 * 864e5) : HF.per == '30' ? dk(now - 29 * 864e5) : '';
-  return S.ses.filter(x => (!HF.sid || x.sid == HF.sid)
-    && (HF.per == 'm' ? x.date.slice(0, 7) == today().slice(0, 7) : (!lim || x.date >= lim))
-    && (!q || nrm([sub(x.sid)?.name, tpcLabel(x.sid, x.tid), x.obs].join(' ')).includes(q)));
-}
-function histFilter() {
-  if (!S.ses.length) return '';
-  return `<div class="card"><div class="row"><select onchange="HF.sid=this.value;render()"><option value="">Todas as matérias</option>${S.subs.map(s => `<option value="${s.id}" ${HF.sid == s.id ? 'selected' : ''}>${e(s.name)}</option>`).join('')}</select><select onchange="HF.per=this.value;render()">${[['all', 'Todo o período'], ['7', 'Últimos 7 dias'], ['30', 'Últimos 30 dias'], ['m', 'Este mês']].map(([k, n]) => `<option value="${k}" ${HF.per == k ? 'selected' : ''}>${n}</option>`).join('')}</select><input id="hq" class="gr" placeholder="🔍 Buscar em tópicos e observações" value="${e(HF.q)}" oninput="liveQ(this,'HQ')" style="min-width:160px"><span class="mt">${hFiltered().length} de ${S.ses.length}</span></div></div>`;
-}
-/* Pontos fracos */
-function weakList(min) {
-  const out = [];
-  S.subs.forEach(s => s.tp.forEach(tp => {
-    const subs = tp.sub || [], own = qs(s.id, tp.id);
-    if (subs.length) {
-      if (own[0] + own[1] >= min) out.push({ sid: s.id, tid: tp.id, label: s.name + ' → ' + tp.name, ok: own[0], er: own[1] });
-      subs.forEach(st => { const q = qs(s.id, st.id); if (q[0] + q[1] >= min) out.push({ sid: s.id, tid: st.id, label: s.name + ' → ' + tp.name + ' → ' + st.name, ok: q[0], er: q[1] }); });
-    } else if (own[0] + own[1] >= min) out.push({ sid: s.id, tid: tp.id, label: s.name + ' → ' + tp.name, ok: own[0], er: own[1] });
-  }));
-  out.forEach(x => { x.pct = Math.round(x.ok / (x.ok + x.er) * 100); });
-  return out.sort((a, b) => a.pct - b.pct || b.er - a.er);
-}
-function weakMat(min) {
-  const agg = {};
-  S.sim.filter(x => x.type == 'sim').forEach(x => Object.entries(simBy(x)).forEach(([k, a]) => { const t = agg[k] = agg[k] || [0, 0, 0]; t[0] += a[0]; t[1] += a[1]; t[2] += a[2]; }));
-  return Object.entries(agg).map(([sid, a]) => ({ sid, ok: a[0], er: a[1], bl: a[2], tot: a[0] + a[1] + a[2], pct: Math.round(a[0] / ((a[0] + a[1] + a[2]) || 1) * 100) })).filter(x => sub(x.sid) && x.tot >= min).sort((a, b) => a.pct - b.pct);
-}
-function weakCard() {
-  const wl = weakList(5), wm = weakMat(5), tw = wl.filter(x => x.pct < 80).slice(0, 5), mw = wm.filter(x => x.pct < 80).slice(0, 3);
-  let body;
-  if (!wl.length && !wm.length) body = emp('🎯', 'Ainda sem dados suficientes', 'Registre ao menos 5 questões em um tópico (ou um simulado com acertos por matéria) e eu aponto onde focar.');
-  else if (!tw.length && !mw.length) body = emp('✅', 'Nenhum ponto fraco por enquanto', 'Seus tópicos com 5+ questões estão com 80% ou mais. Continue assim!');
-  else body = tw.map(x => `<div class="row" style="margin:6px 0"><i class="dt" style="background:${sc(x.sid)}"></i><span class="gr">${e(x.label)}<br><span class="mt">✔${x.ok} ✖${x.er}</span></span><span class="chip ${x.pct < 60 ? 'bd2' : 'ac'}">${x.pct}%</span><button class="b g sm" onclick="startT('${x.sid}','${x.tid}')">▶ Estudar</button></div>`).join('')
-    + (mw.length ? `<div class="mt" style="margin-top:10px">MATÉRIAS MAIS FRACAS NOS SIMULADOS</div>` + mw.map(x => `<div class="row" style="margin:6px 0"><i class="dt" style="background:${sc(x.sid)}"></i><span class="gr">${e(sub(x.sid).name)}<br><span class="mt">✔${x.ok} ✖${x.er} ▢${x.bl}</span></span><span class="chip ${x.pct < 60 ? 'bd2' : 'ac'}">${x.pct}%</span><button class="b g sm" onclick="startT('${x.sid}',null)">▶ Estudar</button></div>`).join('') : '');
-  return `<div class="card"><div class="row"><b class="gr">🎯 Foque nestes tópicos</b><span class="mt">abaixo de 80% · mín. 5 questões</span></div>${body}</div>`;
-}
-/* Comparar simulados */
-function cmpSim() {
-  const L = S.sim.filter(x => x.type == 'sim').sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.ts || 0) - (b.ts || 0));
-  if (L.length < 2) return toast('Registre pelo menos 2 simulados para comparar.');
-  const opt = id => L.map(x => `<option value="${x.id}" ${x.id == id ? 'selected' : ''}>${e(x.name)} · ${dfmt(x.date)}</option>`).join('');
-  mo(`<h3 style="margin:0">⚖ Comparar simulados</h3><div class="row"><select id="cp_a" class="gr" onchange="cmpDraw()">${opt(L[L.length - 2].id)}</select><span class="mt">×</span><select id="cp_b" class="gr" onchange="cmpDraw()">${opt(L[L.length - 1].id)}</select></div><div id="cp_out" style="overflow-x:auto"></div><div class="row"><button class="b" onclick="cl()">Fechar</button></div>`);
-  $('#mc').style.width = 'min(680px, 100%)';
-  cmpDraw();
-}
-function cmpDraw() {
-  const A = S.sim.find(x => x.id == $('#cp_a').value), B = S.sim.find(x => x.id == $('#cp_b').value), out = $('#cp_out');
-  if (!A || !B) { out.innerHTML = ''; return; }
-  const dl = (d, up, sf) => d == null ? '—' : d == 0 ? '<span class="mt">=</span>' : `<span style="color:var(--${(d > 0) == up ? 'ok' : 'bad'})">${d > 0 ? '▲ +' : '▼ '}${fmtN(d)}${sf || ''}</span>`;
-  const tot = x => (x.ok || 0) + (x.er || 0) + (x.bl || 0), ap = x => tot(x) ? x.ok / tot(x) * 100 : null;
-  const rw2 = (l, a, b, d) => `<tr><td>${l}</td><td>${a}</td><td>${b}</td><td>${d}</td></tr>`;
-  const df = (a, b) => a == null || b == null ? null : b - a;
-  let h = rw2('Nota', sNota(A), sNota(B), dl(df(spct(A), spct(B)), true, ' p.p.'));
-  h += rw2('Aproveitamento', ap(A) == null ? '—' : Math.round(ap(A)) + '%', ap(B) == null ? '—' : Math.round(ap(B)) + '%', dl(df(ap(A), ap(B)), true, ' p.p.'));
-  h += rw2('✔ Certas', A.ok || 0, B.ok || 0, dl((B.ok || 0) - (A.ok || 0), true));
-  h += rw2('✖ Erradas', A.er || 0, B.er || 0, dl((B.er || 0) - (A.er || 0), false));
-  h += rw2('▢ Em branco', A.bl || 0, B.bl || 0, dl((B.bl || 0) - (A.bl || 0), false));
-  h += rw2('Tempo (min)', A.min ?? '—', B.min ?? '—', dl(df(A.min, B.min), false));
-  const ba = simBy(A), bb = simBy(B), ks = [...new Set([...Object.keys(ba), ...Object.keys(bb)])].filter(k => sub(k));
-  const cell = a => a ? `${a[0]}✔ ${a[1]}✖ ${a[2]}▢ · ${Math.round(a[0] / ((a[0] + a[1] + a[2]) || 1) * 100)}%` : '—';
-  const pc = a => a ? a[0] / ((a[0] + a[1] + a[2]) || 1) * 100 : null;
-  const mh = ks.map(k => rw2(`<i class="dt" style="background:${sc(k)}"></i>${e(sub(k).name)}`, cell(ba[k]), cell(bb[k]), dl(df(pc(ba[k]), pc(bb[k])), true, ' p.p.'))).join('');
-  out.innerHTML = `<table style="margin-top:8px"><tr><th></th><th>${e(A.name)}<br><span class="mt">${dfmt(A.date)}</span></th><th>${e(B.name)}<br><span class="mt">${dfmt(B.date)}</span></th><th>Δ</th></tr>${h}${ks.length ? `<tr><th colspan="4" style="padding-top:12px">POR MATÉRIA</th></tr>${mh}` : ''}</table>${ks.length ? '' : '<p class="mt">Registre os acertos por matéria nos simulados para comparar matéria por matéria.</p>'}`;
-}
-/* Relatório (imprimir / salvar PDF) */
-const RPL = { w: 'Semana atual', 7: 'Últimos 7 dias', m: 'Mês atual', 30: 'Últimos 30 dias', all: 'Todo o período' };
-function repRange(per) {
-  const t = today();
-  if (per == 'w') return [wk(), t];
-  if (per == '7') return [dk(Date.now() - 6 * 864e5), t];
-  if (per == '30') return [dk(Date.now() - 29 * 864e5), t];
-  if (per == 'm') return [t.slice(0, 7) + '-01', t];
-  return ['0000-00-00', t];
-}
-function openReport() { $('#rp').style.display = 'block'; rpDraw(); }
-function closeReport() { $('#rp').style.display = 'none'; }
-function printReport() { try { window.print(); } catch (x) { toast('Não foi possível abrir a impressão.'); } }
-function rpDraw() {
-  const [a, b] = repRange(RP.per), ses = S.ses.filter(x => x.date >= a && x.date <= b);
-  const sec = ses.reduce((t, x) => t + x.sec, 0), ok = ses.reduce((t, x) => t + x.ok, 0), er = ses.reduce((t, x) => t + x.er, 0);
-  const days = new Set(ses.map(x => x.date)).size, pct = ok + er ? Math.round(ok / (ok + er) * 100) : null;
-  const rows = S.subs.map(s => { const l = ses.filter(x => x.sid == s.id); return { s, sec: l.reduce((t, x) => t + x.sec, 0), ok: l.reduce((t, x) => t + x.ok, 0), er: l.reduce((t, x) => t + x.er, 0) }; }).filter(r => r.sec || r.ok || r.er);
-  const mx = Math.max(1, ...rows.map(r => r.sec));
-  const sm = S.sim.filter(x => x.date >= a && x.date <= b).sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0);
-  const rv = S.rev.filter(r => r.date >= a && r.date <= b), rvD = rv.filter(r => r.done).length, rvL = rv.filter(r => !r.done && r.date < today()).length;
-  const wl = weakList(5).filter(x => x.pct < 80).slice(0, 5), wm = weakMat(5).filter(x => x.pct < 80).slice(0, 3);
-  const lim = ses.slice().sort((x, y) => y.ts - x.ts).slice(0, 80);
-  const per = a == '0000-00-00' ? 'Todo o período' : dfmt(a) + ' a ' + dfmt(b);
-  const tb = (hd, body) => `<table><tr>${hd.map(x => `<th>${x}</th>`).join('')}</tr>${body}</table>`;
-  $('#rp').innerHTML = `<div class="rp-page"><div class="rp-bar"><b>📄 Relatório de estudos</b><select onchange="RP.per=this.value;rpDraw()">${Object.entries(RPL).map(([k, n]) => `<option value="${k}" ${RP.per == k ? 'selected' : ''}>${n}</option>`).join('')}</select><span style="flex:1"></span><button class="b g" onclick="printReport()">🖨 Imprimir / Salvar PDF</button><button class="b" onclick="closeReport()">Fechar</button></div>
-  <h1>Relatório de estudos — PRF</h1><div class="rp-sub">luis.camposs · ${RPL[RP.per]} (${per}) · gerado em ${new Date().toLocaleDateString('pt-BR')}</div>
-  <div class="rp-k"><div><small>Tempo estudado</small><b>${fH(sec)}</b></div><div><small>Dias com estudo</small><b>${days}</b></div><div><small>Sessões</small><b>${ses.length}</b></div><div><small>Aproveitamento</small><b>${pct == null ? '—' : pct + '%'}</b><small>✔${ok} ✖${er}</small></div></div>
-  <h3>Tempo por matéria</h3>${rows.length ? tb(['Matéria', 'Tempo', ''], rows.slice().sort((x, y) => y.sec - x.sec).map(r => `<tr><td>${e(r.s.name)}</td><td>${fH(r.sec)}</td><td style="width:40%"><div class="rp-b"><i style="width:${r.sec / mx * 100}%;background:${sc(r.s.id)}"></i></div></td></tr>`).join('')) : '<p class="rp-sub">Sem sessões neste período.</p>'}
-  <h3>Questões por matéria</h3>${rows.some(r => r.ok + r.er) ? tb(['Matéria', '✔', '✖', 'Aproveitamento'], rows.filter(r => r.ok + r.er).map(r => `<tr><td>${e(r.s.name)}</td><td>${r.ok}</td><td>${r.er}</td><td>${Math.round(r.ok / (r.ok + r.er) * 100)}%</td></tr>`).join('')) : '<p class="rp-sub">Nenhuma questão registrada neste período.</p>'}
-  <h3>Simulados e redações</h3>${sm.length ? tb(['Data', 'Tipo', 'Nome', 'Nota', '✔ ✖ ▢'], sm.map(x => `<tr><td>${dfmt(x.date)}</td><td>${x.type == 'red' ? 'Redação' : 'Simulado'}</td><td>${e(x.name)}</td><td>${sNota(x)}</td><td>${x.type == 'red' ? '—' : `${x.ok || 0} ${x.er || 0} ${x.bl || 0}`}</td></tr>`).join('')) : '<p class="rp-sub">Nenhum registro neste período.</p>'}
-  <h3>Revisões</h3><p>${rvD} concluída(s) · ${rv.length - rvD} pendente(s)${rvL ? ` · <b>${rvL} atrasada(s)</b>` : ''} no período.</p>
-  <h3>Pontos a reforçar</h3>${wl.length || wm.length ? tb(['Item', 'Aproveitamento'], wl.map(x => `<tr><td>${e(x.label)}</td><td>${x.pct}% (✔${x.ok} ✖${x.er})</td></tr>`).join('') + wm.map(x => `<tr><td>${e(sub(x.sid).name)} <span class="rp-sub">(simulados)</span></td><td>${x.pct}% (✔${x.ok} ✖${x.er} ▢${x.bl})</td></tr>`).join('')) : '<p class="rp-sub">Nenhum ponto fraco identificado (mín. 5 questões por item).</p>'}
-  <h3>Sessões do período</h3>${lim.length ? tb(['Data', 'Matéria', 'Tópico', 'Tempo', '✔', '✖'], lim.map(x => `<tr><td>${dfmt(x.date)}</td><td>${e(sub(x.sid)?.name || '(removida)')}${x.rv ? ' - REVISÃO' : ''}</td><td>${e(tpcLabel(x.sid, x.tid))}</td><td>${x.q ? 'questões' : fH(x.sec)}</td><td>${x.ok}</td><td>${x.er}</td></tr>`).join('')) + (ses.length > lim.length ? `<p class="rp-sub">Mostrando as ${lim.length} mais recentes de ${ses.length}.</p>` : '') : '<p class="rp-sub">Sem sessões neste período.</p>'}</div>`;
+function streak() {
+  const ds = new Set(S.ses.filter(x => x.sec > 0).map(x => x.date));
+  let n = 0, d = new Date();
+  while (ds.has(dk(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
 }
 
-/* ===== IMPORTAR EDITAL ===== */
-const MODEL_TXT = `# MODELO DE IMPORTAÇÃO DE EDITAL — Comando PRF
-#
-# INSTRUÇÕES PARA A IA: converta o edital que eu enviar para EXATAMENTE este formato.
-# - Uma linha por item, sem numeração e sem marcadores.
-# - "MATÉRIA:" inicia uma matéria; "TÓPICO:" é um tópico da matéria acima; "SUBTÓPICO:" é um subtópico do tópico acima.
-# - Indente com 2 espaços por nível, como no exemplo.
-# - Mantenha o texto do edital, sem inventar itens e sem repetir matérias, tópicos ou subtópicos.
-# - Se um tópico não tiver subtópicos, não escreva linhas SUBTÓPICO para ele.
-# - Linhas que começam com # são comentários (apague-os na resposta).
-# - Entregue somente o resultado, dentro de um bloco de código de texto puro.
-#
-# EXEMPLO:
-
-MATÉRIA: Língua Portuguesa
-  TÓPICO: Compreensão e interpretação de textos
-    SUBTÓPICO: Tipologia textual
-    SUBTÓPICO: Gêneros textuais
-  TÓPICO: Ortografia oficial
-MATÉRIA: Direito Constitucional
-  TÓPICO: Direitos e garantias fundamentais
-    SUBTÓPICO: Direitos individuais e coletivos
-    SUBTÓPICO: Direitos sociais
-  TÓPICO: Organização do Estado
-`;
-const MODEL_JSON = JSON.stringify({
-  _instrucoes: ['Converta o edital enviado para este formato JSON, mantendo as chaves exatamente como no exemplo.', 'Cada matéria tem uma lista de tópicos; cada tópico tem uma lista de subtópicos (pode ser vazia).', 'Não invente itens, não repita nomes e entregue somente o JSON, dentro de um bloco de código.'],
-  materias: [
-    { nome: 'Língua Portuguesa', topicos: [{ nome: 'Compreensão e interpretação de textos', subtopicos: ['Tipologia textual', 'Gêneros textuais'] }, { nome: 'Ortografia oficial', subtopicos: [] }] },
-    { nome: 'Direito Constitucional', topicos: [{ nome: 'Direitos e garantias fundamentais', subtopicos: ['Direitos individuais e coletivos', 'Direitos sociais'] }, { nome: 'Organização do Estado', subtopicos: [] }] }
-  ]
-}, null, 2);
-function dlFile(name, text, mime) {
-  try {
-    const b = new Blob(['\uFEFF' + text], { type: (mime || 'text/plain') + ';charset=utf-8' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
-    toast('Modelo baixado');
-  } catch (x) { toast('Não foi possível baixar o arquivo.'); }
-}
-function parseEdital(raw) {
-  const txt = String(raw || '').replace(/^\uFEFF/, '').trim();
-  if (!txt) throw 'Nada para importar: escolha um arquivo ou cole o conteúdo.';
-  const nm = v => String(v == null ? '' : (typeof v == 'object' ? (v.nome || v.name || v.titulo || '') : v)).trim();
-  const out = [];
-  if (/^[\[{]/.test(txt)) {
-    let j; try { j = JSON.parse(txt); } catch (x) { throw 'JSON inválido: ' + x.message; }
-    const ms = Array.isArray(j) ? j : (j.materias || j['matérias'] || j.disciplinas || j.subjects || []);
-    if (!Array.isArray(ms)) throw 'Não encontrei a lista "materias" no JSON.';
-    ms.forEach(m => {
-      const n = nm(m); if (!n) return;
-      const tl = m.topicos || m['tópicos'] || m.topics || [];
-      out.push({ n, t: (Array.isArray(tl) ? tl : []).map(t => { const sl = t.subtopicos || t['subtópicos'] || t.subtopics || []; return { n: nm(t), s: (Array.isArray(sl) ? sl : []).map(nm).filter(Boolean) }; }).filter(t => t.n) });
-    });
-  } else {
-    let cm = null, ct = null;
-    txt.split(/\r?\n/).forEach((ln, i) => {
-      const l = ln.normalize('NFC').trim().replace(/^[-*•]\s+/, '');
-      if (!l || l[0] == '#' || l.startsWith('//')) return;
-      let k;
-      if ((k = l.match(/^(?:mat[eé]ria|disciplina)\s*:\s*(.+)$/i))) { cm = { n: k[1].trim(), t: [] }; out.push(cm); ct = null; }
-      else if ((k = l.match(/^subt[óo]pico\s*:\s*(.+)$/i))) { if (!ct) throw `Linha ${i + 1}: SUBTÓPICO sem um TÓPICO acima.`; ct.s.push(k[1].trim()); }
-      else if ((k = l.match(/^t[óo]pico\s*:\s*(.+)$/i))) { if (!cm) throw `Linha ${i + 1}: TÓPICO sem uma MATÉRIA acima.`; ct = { n: k[1].trim(), s: [] }; cm.t.push(ct); }
-      else throw `Linha ${i + 1}: não entendi "${l.slice(0, 50)}". Use MATÉRIA:, TÓPICO: ou SUBTÓPICO:.`;
-    });
-  }
-  if (!out.length) throw 'Nenhuma matéria encontrada.';
-  return out;
-}
-function mergeEdital(subs, cyc, data) {
-  const nr = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-  const c = { m: 0, t: 0, s: 0 };
-  data.forEach(m => {
-    let sb = subs.find(x => nr(x.name) == nr(m.n));
-    if (!sb) { sb = { id: U(), name: m.n, tp: [] }; subs.push(sb); cyc.push({ sid: sb.id, min: 90 }); c.m++; }
-    m.t.forEach(t => {
-      let tp = sb.tp.find(x => nr(x.name) == nr(t.n));
-      if (!tp) { tp = { id: U(), name: t.n, done: false, sub: [] }; sb.tp.push(tp); c.t++; }
-      if (!Array.isArray(tp.sub)) tp.sub = [];
-      t.s.forEach(n => { if (!tp.sub.find(x => nr(x.name) == nr(n))) { tp.sub.push({ id: U(), name: n, done: false }); c.s++; } });
-    });
-  });
-  return c;
-}
-function impEdital() {
-  mo(`<h3 style="margin:0">⬆ Importar edital</h3>
-  <p class="mt">Escolha o arquivo (.txt ou .json) no formato do modelo, ou cole o conteúdo abaixo. Nada é apagado: o que já existe é mantido e só o que faltar é adicionado.</p>
-  <input id="imp_f" type="file" accept=".txt,.json,.md,text/plain,application/json" onchange="impFile(this)">
-  <textarea id="imp_t" style="width:100%;height:150px;margin-top:8px" placeholder="MATÉRIA: Língua Portuguesa&#10;  TÓPICO: Ortografia oficial&#10;    SUBTÓPICO: Acentuação gráfica" oninput="impPv()"></textarea>
-  <div id="imp_pv" class="mt" style="margin:6px 0"></div>
-  <div class="row"><button class="b g" id="imp_go" onclick="impGo()" disabled>Importar</button><button class="b" onclick="cl()">Cancelar</button></div>`);
-}
-function impFile(inp) {
-  const f = inp.files && inp.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => { $('#imp_t').value = String(r.result || ''); impPv(); };
-  r.onerror = () => toast('Não consegui ler o arquivo.');
-  r.readAsText(f, 'utf-8');
-}
-function impPv() {
-  const pv = $('#imp_pv'), go = $('#imp_go'), t = $('#imp_t').value;
-  if (!t.trim()) { pv.textContent = ''; go.disabled = true; return; }
-  try {
-    const d = parseEdital(t), c = mergeEdital(JSON.parse(JSON.stringify(S.subs)), [], d), n = c.m + c.t + c.s;
-    pv.innerHTML = `Encontrei <b>${d.length}</b> matéria(s). Serão adicionadas: <b>${c.m}</b> matéria(s) nova(s), <b>${c.t}</b> tópico(s) e <b>${c.s}</b> subtópico(s).${n ? '' : ' Tudo isso já existe no seu edital.'}`;
-    go.disabled = !n;
-  } catch (x) { pv.innerHTML = `<span style="color:var(--bad)">${e(String(x && x.message ? x.message : x))}</span>`; go.disabled = true; }
-}
-function impGo() {
-  try {
-    const c = mergeEdital(S.subs, S.cyc, parseEdital($('#imp_t').value));
-    save(); cl(); render(); toast(`Importado: ${c.m} matéria(s), ${c.t} tópico(s), ${c.s} subtópico(s)`);
-  } catch (x) { toast(String(x && x.message ? x.message : x)); }
-}
-
-/* ===== INICIALIZAÇÃO ===== */
 if (S.th) document.documentElement.dataset.theme = S.th;
-if (S.acc == 'custom' && /^#[0-9a-f]{6}$/i.test(S.accHex || '')) applyCustomAccent(S.accHex);
-else if (S.acc && S.acc !== 'orig' && S.acc !== 'custom') document.documentElement.dataset.accent = S.acc;
-if (S.nav === 'left') document.documentElement.dataset.nav = 'left';
-if (!['v', 'c', 'e', 'r', 'p', 'h', 'm'].includes(S.tab)) S.tab = 'v';
 render(); ui(); sst('off');
 </script>
 </body>
