@@ -666,16 +666,27 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
 #md input, #md select { width: 100%; }
 #fl {
   position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  background: var(--pn); border: 1px solid var(--ac); border-radius: 10px; padding: 10px 12px;
-  z-index: 20; display: none; width: 244px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  background: color-mix(in srgb, var(--ac) 11%, var(--pn));
+  border: 1px solid color-mix(in srgb, var(--ac) 75%, var(--bd));
+  border-top: 3px solid var(--ac);
+  border-radius: 10px; padding: 10px 12px;
+  z-index: 20; display: none; width: 244px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px color-mix(in srgb, var(--ac) 20%, transparent);
 }
 #fs { position: fixed; inset: 0; background: var(--bg); z-index: 25; display: none; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
 .fs-wrap { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 28px; }
-.fs-ring { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 18px 0 26px; }
+.fs-ring {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 18px 0 26px;
+  padding: 22px 34px; border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--ac) 55%, transparent);
+  background: color-mix(in srgb, var(--ac) 10%, transparent);
+  box-shadow: 0 0 48px color-mix(in srgb, var(--ac) 22%, transparent);
+}
 .tm { font: 700 26px 'JetBrains Mono', monospace; color: var(--ac); margin: 6px 0; }
-.big { font-size: clamp(56px, 16vw, 150px); color: #e6edf3; margin: 0; line-height: 1.1; }
+.big { font-size: clamp(56px, 16vw, 150px); color: var(--ac); margin: 0; line-height: 1.1; }
 #fs .b { margin: 4px; padding: 9px 15px; }
 #fs .tm, #fs b { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); }
+#fs .tm.big { color: var(--ac); text-shadow: 0 0 36px color-mix(in srgb, var(--ac) 45%, transparent), 0 2px 12px rgba(0, 0, 0, 0.6); }
 .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-top: 8px; }
 .ach { background: var(--bg); border: 1px solid var(--bd); border-radius: 8px; padding: 10px; display: flex; gap: 8px; align-items: center; opacity: 0.48; transition: transform .15s, border-color .15s, opacity .15s; }
 .ach.on { opacity: 1; border-color: var(--ac); background: var(--ac-soft); }
@@ -728,7 +739,12 @@ body[data-tab=m]::before { background-image: radial-gradient(ellipse 50% 45% at 
 .nd.dr { z-index: 5; cursor: grabbing; transition: none; }
 .nd.dr .cr { transform: scale(1.2); box-shadow: 0 8px 22px rgba(0, 0, 0, .55); }
 .nd.ov .cr { outline: 2px dashed var(--ac); outline-offset: 4px; transform: scale(1.14); }
-.dg.ov, .edc.ov { border-color: var(--ac); background: var(--p2); }
+.dg.ov, .edc.ov { border-color: var(--ac); background: var(--p2); box-shadow: 0 0 0 2px var(--ac-soft); }
+.edc { cursor: grab; }
+.edc:active { cursor: grabbing; }
+.edc .hd { cursor: grab; touch-action: pan-y; }
+.edc .hd:active { cursor: grabbing; }
+.edc.drg { opacity: .55; cursor: grabbing; transform: scale(1.01); box-shadow: 0 12px 28px rgba(0, 0, 0, .45); }
 li.ov { outline: 1px dashed var(--ac); }
 @media(max-width:600px) { .hero { grid-template-columns: 1fr; } main { padding: 10px; } .hero h2 { font-size: 18px; } #fl { width: 215px; } .card { padding: 11px; } }
 @media(prefers-reduced-motion:reduce) { .rt, .rt2 { animation: none; } }
@@ -1097,10 +1113,13 @@ function fsc() { try { document.fullscreenElement ? document.exitFullscreen() : 
 function ui() {
   const t = S.t, f = $('#fl'), g = $('#fs');
   if (!t) { f.style.display = g.style.display = 'none'; document.title = 'luis.camposs · Comando PRF'; return; }
+  const ac = (getComputedStyle(document.documentElement).getPropertyValue('--ac') || '#c9a227').trim();
   const info = `<b>${e(sub(t.sid)?.name)}</b><br><span class="mt">${e(tpcLabel(t.sid, t.tid))}</span>`;
-  const bt = `<button class="b" onclick="pz()">${t.run ? '⏸ Pausar' : (t.acc ? '▶ Retomar' : '▶ Iniciar')}</button> <button class="b g" onclick="fin()">✔ Concluir</button> <button class="b r" onclick="cf('Cancelar esta sessão? O tempo será descartado.','S.t=null;save();ui()')">✖</button>`;
+  const bt = `<button class="b" style="border-color:color-mix(in srgb,var(--ac) 50%,var(--bd))" onclick="pz()">${t.run ? '⏸ Pausar' : (t.acc ? '▶ Retomar' : '▶ Iniciar')}</button> <button class="b g" onclick="fin()">✔ Concluir</button> <button class="b r" onclick="cf('Cancelar esta sessão? O tempo será descartado.','S.t=null;save();ui()')">✖</button>`;
   f.style.display = t.foco ? 'none' : 'block';
   g.style.display = t.foco ? 'flex' : 'none';
+  f.style.borderTopColor = ac;
+  f.style.borderColor = `color-mix(in srgb, ${ac} 65%, var(--bd))`;
   f.innerHTML = `${info}<div class="tm" data-t></div>${bt}<div class="row"><button class="b sm" onclick="foco(1)">⛶ Tela cheia</button></div>`;
   g.innerHTML = `<canvas id="fcv" style="position:absolute;inset:0;width:100%;height:100%"></canvas><div class="fs-wrap"><div class="chip ac" style="margin-bottom:6px">MODO FOCO</div>${info}<div class="fs-ring"><div class="tm big" data-t></div></div><div>${bt}</div><div style="margin-top:8px"><button class="b" onclick="foco(0)">🗗 Janela flutuante</button></div></div>`;
   fst(); tick();
@@ -1258,6 +1277,7 @@ function tgTheme() {
   const c = d.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   d.dataset.theme = S.th = c == 'dark' ? 'light' : 'dark';
   save();
+  if (S.t) ui();
 }
 function hexToRgb(hex) {
   const m = String(hex || '').trim().match(/^#?([0-9a-f]{6})$/i);
@@ -1288,6 +1308,7 @@ function applyAppearance() {
     if (acc === 'orig') delete root.dataset.accent;
     else root.dataset.accent = acc;
   }
+  if (S.t) ui();
 }
 function beep() {
   try {
@@ -1300,8 +1321,14 @@ function fst() {
   const cv = $('#fcv'); if (!cv || !S.t || !S.t.foco) return;
   const ctx = cv.getContext('2d');
   cv.width = cv.clientWidth || innerWidth; cv.height = cv.clientHeight || innerHeight;
+  const light = document.documentElement.dataset.theme === 'light';
+  const ac = (getComputedStyle(document.documentElement).getPropertyValue('--ac') || '#c9a227').trim();
+  const rgb = hexToRgb(ac) || [201, 162, 39];
+  const base = light ? [243, 245, 248] : [13, 17, 23];
+  const mix = k => base.map((v, i) => Math.round(v + (rgb[i] - v) * k)).join(',');
   const g = ctx.createRadialGradient(cv.width / 2, cv.height * .45, 40, cv.width / 2, cv.height * .5, Math.max(cv.width, cv.height) * .7);
-  g.addColorStop(0, '#1c2636'); g.addColorStop(1, '#090d12');
+  g.addColorStop(0, `rgb(${mix(light ? .16 : .24)})`);
+  g.addColorStop(1, `rgb(${base.join(',')})`);
   ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
 }
 function streak() {
@@ -1412,16 +1439,16 @@ const rw = (n, [o, r], ck, ind) => {
 /* ===== EDITAL PRF ===== */
 function E() {
   const ed = allEditalItems(), dn = ed.filter(x => x.done).length, p = ed.length ? Math.round(dn / ed.length * 100) : 0;
-  return hd2('📋', 'Edital Verticalizado — PRF', 'Organize matérias, tópicos e subtópicos.', `<span class="chip ok">${dn} estudados</span><span class="chip">${ed.length - dn} restantes</span>`, ring(p, p + '%', 'do edital', 'var(--ok)')) +
+  return hd2('📋', 'Edital Verticalizado — PRF', 'Organize matérias, tópicos e subtópicos. Clique e arraste uma matéria para reordenar.', `<span class="chip ok">${dn} estudados</span><span class="chip">${ed.length - dn} restantes</span>`, ring(p, p + '%', 'do edital', 'var(--ok)')) +
   `<div class="row"><input id="ns" placeholder="Nova matéria" class="gr"><button class="b" onclick="addS()">+ Matéria</button></div><div class="row"><input id="eq" class="gr" placeholder="🔍 Buscar matéria, tópico ou subtópico" value="${e(EQ)}" oninput="liveQ(this,'EQ')"></div>` +
   (S.subs.map(s => {
     const eqn = nrm(EQ), mS = !eqn || nrm(s.name).includes(eqn);
     const tpf = mS ? s.tp : s.tp.filter(t => nrm(t.name).includes(eqn) || (t.sub || []).some(st => nrm(st.name).includes(eqn)));
     if (eqn && !mS && !tpf.length) return '';
     const it = subItems(s), d = it.filter(t => t.done).length, n = it.length, o = eqn ? true : S.eo == s.id;
-    return `<div class="card" style="border-left:3px solid ${sc(s.id)}">
-      <div class="hd" onclick="S.eo=${o ? 'null' : `'${s.id}'`};render()">
-        <b class="gr">${o ? '▾' : '▸'} ${e(s.name)}</b><span class="mt">${d}/${n}</span>${bar(n ? d / n * 100 : 0, d == n && n ? 'ok' : '', d == n && n ? '' : sc(s.id))}
+    return `<div class="card edc" data-id="${s.id}" style="border-left:3px solid ${sc(s.id)}" onpointerdown="edp(event,'${s.id}')">
+      <div class="hd" onclick="if(EDX)return;S.eo=${o ? 'null' : `'${s.id}'`};render()">
+        <span class="grip" title="Clique e arraste para reordenar">⠿</span><b class="gr">${o ? '▾' : '▸'} ${e(s.name)}</b><span class="mt">${d}/${n}</span>${bar(n ? d / n * 100 : 0, d == n && n ? 'ok' : '', d == n && n ? '' : sc(s.id))}
       </div>
       ${o ? `<ul>${tpf.map(t => {
         const hasSub = t.sub && t.sub.length, tm = !eqn || mS || nrm(t.name).includes(eqn), op = !!TO[t.id] || (eqn && !tm);
@@ -1465,6 +1492,46 @@ function svSub(sid, tid) {
 const dT = (s, t) => { sub(s).tp = sub(s).tp.filter(x => x.id != t); save(); render(); };
 const dSub = (s, t, st) => { const tp = sub(s).tp.find(x => x.id == t); if (tp) tp.sub = tp.sub.filter(x => x.id != st); save(); render(); };
 const dS = id => { S.subs = S.subs.filter(s => s.id != id); S.cyc = S.cyc.filter(c => c.sid != id); save(); render(); };
+
+/* Arrastar matérias do edital */
+let EDG = null, EDX = false;
+function edp(ev, id) {
+  if (ev.button > 0) return;
+  if (ev.target.closest('button, input, select, textarea, label, .sublist, ul')) return;
+  EDG = { id, x0: ev.clientX, y0: ev.clientY, on: false, over: null, card: ev.currentTarget.closest('.edc') };
+  document.addEventListener('pointermove', edm);
+  document.addEventListener('pointerup', edu);
+  document.addEventListener('pointercancel', edu);
+}
+function edm(ev) {
+  if (!EDG) return;
+  if (!EDG.on) {
+    if (Math.hypot(ev.clientX - EDG.x0, ev.clientY - EDG.y0) < 8) return;
+    EDG.on = true; EDG.card.classList.add('drg'); document.body.style.userSelect = 'none';
+  }
+  ev.preventDefault();
+  if (ev.clientY < 80) window.scrollBy(0, -14);
+  else if (ev.clientY > innerHeight - 80) window.scrollBy(0, 14);
+  const t = document.elementFromPoint(ev.clientX, ev.clientY), c = t && t.closest('.edc');
+  document.querySelectorAll('.edc.ov').forEach(n => n.classList.remove('ov'));
+  EDG.over = c && c !== EDG.card ? c.dataset.id : null;
+  if (EDG.over) c.classList.add('ov');
+}
+function edu() {
+  document.removeEventListener('pointermove', edm);
+  document.removeEventListener('pointerup', edu);
+  document.removeEventListener('pointercancel', edu);
+  const d = EDG; EDG = null;
+  if (!d || !d.on) return;
+  d.card.classList.remove('drg');
+  document.body.style.userSelect = '';
+  EDX = true; setTimeout(() => { EDX = false; }, 80);
+  if (d.over && d.over != d.id) {
+    const a = S.subs.findIndex(x => x.id == d.id), b = S.subs.findIndex(x => x.id == d.over);
+    if (a >= 0 && b >= 0) { const [m] = S.subs.splice(a, 1); S.subs.splice(b, 0, m); save(); toast('Ordem das matérias atualizada'); }
+  }
+  render();
+}
 
 /* ===== REVISÕES & POST-ITS POR MATÉRIA (EDIÇÃO DIRETA NA PRÓPRIA PEÇA) ===== */
 let NOTE_FILTER = '';
