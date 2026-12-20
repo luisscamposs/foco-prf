@@ -1448,7 +1448,7 @@ function E() {
     const it = subItems(s), d = it.filter(t => t.done).length, n = it.length, o = eqn ? true : S.eo == s.id;
     return `<div class="card edc" data-id="${s.id}" style="border-left:3px solid ${sc(s.id)}" onpointerdown="edp(event,'${s.id}')">
       <div class="hd" onclick="if(EDX)return;S.eo=${o ? 'null' : `'${s.id}'`};render()">
-        <span class="grip" title="Clique e arraste para reordenar">⠿</span><b class="gr">${o ? '▾' : '▸'} ${e(s.name)}</b><span class="mt">${d}/${n}</span>${bar(n ? d / n * 100 : 0, d == n && n ? 'ok' : '', d == n && n ? '' : sc(s.id))}
+        <span class="grip" title="Clique e arraste para reordenar">⠿</span><b class="gr">${o ? '▾' : '▸'} ${e(s.name)}</b><span class="mt">${d}/${n}</span>${bar(n ? d / n * 100 : 0, d == n && n ? 'ok' : '', d == n && n ? '' : sc(s.id))}<button class="b x sm" title="Renomear matéria" onclick="event.stopPropagation();editS('${s.id}')">✎</button>
       </div>
       ${o ? `<ul>${tpf.map(t => {
         const hasSub = t.sub && t.sub.length, tm = !eqn || mS || nrm(t.name).includes(eqn), op = !!TO[t.id] || (eqn && !tm);
@@ -1458,12 +1458,14 @@ function E() {
             <b>${t.th ? '✅ ' : ''}${e(t.name)}</b>
           </span>
           ${[['th', 'Teoria'], ['rv', 'Revisão'], ['qs', 'Questões']].map(([k, lb]) => `<label class="ck"><input type="checkbox" ${t[k] ? 'checked' : ''} onchange="tk('${s.id}','${t.id}','${k}')">${lb}</label>`).join('')}
+          <button class="b sm" onclick="editT('${s.id}','${t.id}')" title="Editar nome do tópico">✎</button>
           <button class="b sm" onclick="addSub('${s.id}','${t.id}')" title="Adicionar subtópico">+ Sub</button>
           <button class="b sm" onclick="startT('${s.id}','${t.id}')">▶</button>
           <button class="b x sm" onclick="dT('${s.id}','${t.id}')">✕</button>
           ${op && hasSub ? `<div class="sublist">${t.sub.filter(st => tm || nrm(st.name).includes(eqn)).map(st => `<div class="subitem">
             <span class="gr">${st.th ? '✅ ' : '↳ '}${e(st.name)}</span>
             ${[['th', 'Teoria'], ['rv', 'Revisão'], ['qs', 'Questões']].map(([k, lb]) => `<label class="ck"><input type="checkbox" ${st[k] ? 'checked' : ''} onchange="tk('${s.id}','${st.id}','${k}')">${lb}</label>`).join('')}
+            <button class="b sm" onclick="editSub('${s.id}','${t.id}','${st.id}')" title="Editar nome do subtópico">✎</button>
             <button class="b sm" onclick="startT('${s.id}','${st.id}')">▶</button>
             <button class="b x sm" onclick="dSub('${s.id}','${t.id}','${st.id}')">✕</button>
           </div>`).join('')}</div>` : ''}
@@ -1473,6 +1475,7 @@ function E() {
         <input type="color" class="color-pick" value="${sc(s.id)}" onchange="scs('${s.id}',this.value)">
         <input id="nt" placeholder="Novo tópico" class="gr">
         <button class="b sm" onclick="addT('${s.id}')">+ Tópico</button>
+        <button class="b sm" onclick="editS('${s.id}')">✎ Renomear</button>
         <button class="b r sm" onclick="cf('Excluir a matéria e seus tópicos?','dS(\\'${s.id}\\')')">Excluir</button>
       </div>` : ''}
     </div>`;
@@ -1488,6 +1491,37 @@ function svSub(sid, tid) {
   const t = sub(sid).tp.find(x => x.id == tid);
   if (t) { t.sub = t.sub || []; t.sub.push({ id: U(), name: n, done: false }); TO[tid] = true; }
   save(); cl(); render();
+}
+function editS(sid) {
+  const s = sub(sid); if (!s) return;
+  mo(`<h3 style="margin:0">Renomear matéria</h3><input id="ed_s" value="${e(s.name)}" style="width:100%;margin:10px 0" onkeydown="if(event.key==='Enter')svEditS('${sid}')"><div class="row"><button class="b g" onclick="svEditS('${sid}')">Salvar</button><button class="b" onclick="cl()">Cancelar</button></div>`);
+  setTimeout(() => { const inp = $('#ed_s'); if (inp) { inp.focus(); inp.select(); } }, 20);
+}
+function svEditS(sid) {
+  const n = ($('#ed_s')?.value || '').trim(); if (!n) return toast('Informe um nome válido.');
+  const s = sub(sid); if (s) { s.name = n; save(); cl(); render(); toast('Matéria renomeada'); }
+}
+function editT(sid, tid) {
+  const s = sub(sid); const t = s && s.tp.find(x => x.id == tid); if (!t) return;
+  mo(`<h3 style="margin:0">Editar tópico</h3><input id="ed_t" value="${e(t.name)}" style="width:100%;margin:10px 0" onkeydown="if(event.key==='Enter')svEditT('${sid}','${tid}')"><div class="row"><button class="b g" onclick="svEditT('${sid}','${tid}')">Salvar</button><button class="b" onclick="cl()">Cancelar</button></div>`);
+  setTimeout(() => { const inp = $('#ed_t'); if (inp) { inp.focus(); inp.select(); } }, 20);
+}
+function svEditT(sid, tid) {
+  const n = ($('#ed_t')?.value || '').trim(); if (!n) return toast('Informe um nome válido.');
+  const s = sub(sid); const t = s && s.tp.find(x => x.id == tid);
+  if (t) { t.name = n; save(); cl(); render(); toast('Tópico atualizado'); }
+}
+function editSub(sid, tid, stid) {
+  const s = sub(sid); const t = s && s.tp.find(x => x.id == tid);
+  const st = t && (t.sub || []).find(x => x.id == stid); if (!st) return;
+  mo(`<h3 style="margin:0">Editar subtópico</h3><input id="ed_st" value="${e(st.name)}" style="width:100%;margin:10px 0" onkeydown="if(event.key==='Enter')svEditSub('${sid}','${tid}','${stid}')"><div class="row"><button class="b g" onclick="svEditSub('${sid}','${tid}','${stid}')">Salvar</button><button class="b" onclick="cl()">Cancelar</button></div>`);
+  setTimeout(() => { const inp = $('#ed_st'); if (inp) { inp.focus(); inp.select(); } }, 20);
+}
+function svEditSub(sid, tid, stid) {
+  const n = ($('#ed_st')?.value || '').trim(); if (!n) return toast('Informe um nome válido.');
+  const s = sub(sid); const t = s && s.tp.find(x => x.id == tid);
+  const st = t && (t.sub || []).find(x => x.id == stid);
+  if (st) { st.name = n; save(); cl(); render(); toast('Subtópico atualizado'); }
 }
 const dT = (s, t) => { sub(s).tp = sub(s).tp.filter(x => x.id != t); save(); render(); };
 const dSub = (s, t, st) => { const tp = sub(s).tp.find(x => x.id == t); if (tp) tp.sub = tp.sub.filter(x => x.id != st); save(); render(); };
